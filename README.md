@@ -152,9 +152,10 @@ in a SQL console, or `POST /api/refresh` with header `x-refresh-secret`
 
 The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its existing branch and detail tables.
 
-API endpoints: `GET /api/health`, `GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|inventoryProblems|metadata`
+API endpoints: `GET /api/health`, `GET /api/version`,
+`GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`
 and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001`,
-`POST /api/refresh` (secret-protected).
+`POST /api/refresh` (secret-protected). Full reference: [`docs/API.md`](docs/API.md).
 
 ### Hosting blockers deliberately removed
 
