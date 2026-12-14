@@ -38,6 +38,9 @@
   .muted { color:var(--muted); font-size:12px; }
   a { color:var(--accent); }
   footer { font-size:12px; line-height:1.6; }
+  h3 { font-size:14px; margin:0 0 12px; }
+  select { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:13px; }
+  .pref-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; font-size:13px; }
 </style>
 </head>
 <body>
@@ -69,6 +72,37 @@
       <div id="category-chart" class="muted">Loading&hellip;</div>
     </section>
   </div>
+
+  <section>
+    <h2>Product preference by branch &mdash; most &amp; least bought</h2>
+    <p class="muted">Ranked by net units sold over all 10 years (2016&ndash;2025) in <span id="pref-branch-name">&ndash;</span>.
+      &ldquo;Least bought&rdquo; means the lowest units among products that sold at least once in that branch
+      (products with zero sales there are excluded). Pick a branch to redraw all four charts and the table.</p>
+    <div class="pref-controls">
+      <label for="pref-branch">Branch:</label>
+      <select id="pref-branch" aria-label="Select branch for product preference charts"></select>
+    </div>
+    <div class="chart-grid">
+      <section class="chart">
+        <h3>Most bought products &mdash; units sold (Top 5)</h3>
+        <div id="pref-top-bars" class="muted">Loading&hellip;</div>
+      </section>
+      <section class="chart">
+        <h3>Top 5 share of units sold (pie)</h3>
+        <div id="pref-top-pie" class="muted">Loading&hellip;</div>
+      </section>
+      <section class="chart">
+        <h3>Least bought products &mdash; units sold (Bottom 5)</h3>
+        <div id="pref-least-bars" class="muted">Loading&hellip;</div>
+      </section>
+      <section class="chart">
+        <h3>Category revenue share in branch (pie)</h3>
+        <div id="pref-category-pie" class="muted">Loading&hellip;</div>
+      </section>
+    </div>
+    <table><thead><tr><th>Preference</th><th>Product</th><th>Category</th><th class="num">Units sold</th><th class="num">Sales lines</th><th class="num">Revenue inc. VAT</th><th class="num">Share of branch units %</th></tr></thead>
+    <tbody id="pref-body"><tr><td colspan="7" class="muted">Loading&hellip;</td></tr></tbody></table>
+  </section>
 
   <section>
     <h2>Revenue by branch (all 10 years)</h2>
@@ -221,6 +255,55 @@
       svg.appendChild(svgNode('text', { x: 508, y, fill: '#93a5b5', 'font-size': 12, 'text-anchor': 'end' }, (d.value / total * 100).toFixed(1) + '%'));
     });
   }
+  // Generic donut pie: slices are { name, value (proportion), tooltip }.
+  function renderSharePie(hostId, slices, ariaLabel, emptyMsg) {
+    const host = document.getElementById(hostId);
+    const data = slices.filter(d => Number(d.value) > 0);
+    const total = data.reduce((sum, d) => sum + Number(d.value), 0);
+    if (!data.length || !total) return chartEmpty(host, emptyMsg);
+    chartReady(host);
+    const svg = chartSvg(host, ariaLabel, '0 0 520 240');
+    const cx = 126, cy = 120, radius = 78, stroke = 34;
+    const circumference = 2 * Math.PI * radius;
+    let offset = 0;
+    data.forEach((d, i) => {
+      const length = circumference * Number(d.value) / total;
+      const circle = svgNode('circle', {
+        cx, cy, r: radius, fill: 'none', stroke: chartColors[i % chartColors.length], 'stroke-width': stroke,
+        'stroke-dasharray': length + ' ' + (circumference - length), 'stroke-dashoffset': -offset,
+        transform: 'rotate(-90 ' + cx + ' ' + cy + ')'
+      });
+      circle.appendChild(svgNode('title', {}, d.tooltip || d.name));
+      svg.appendChild(circle);
+      offset += length;
+      const y = 24 + i * Math.min(24, 192 / data.length);
+      svg.appendChild(svgNode('circle', { cx: 248, cy: y - 4, r: 5, fill: chartColors[i % chartColors.length] }));
+      const label = svgNode('text', { x: 262, y, fill: '#e8eef4', 'font-size': 12 }, d.name);
+      label.appendChild(svgNode('title', {}, d.name));
+      svg.appendChild(label);
+      svg.appendChild(svgNode('text', { x: 508, y, fill: '#93a5b5', 'font-size': 12, 'text-anchor': 'end' }, (Number(d.value) / total * 100).toFixed(1) + '%'));
+    });
+  }
+  // Horizontal bar list (product name | bar | units), like the branch bars.
+  function renderProductBars(hostId, rows, emptyMsg) {
+    const host = document.getElementById(hostId);
+    if (!rows.length) { host.className = 'muted'; host.textContent = emptyMsg; return; }
+    host.className = '';
+    const max = Math.max(...rows.map(r => Number(r.net_quantity) || 0), 1);
+    host.innerHTML = rows.map(r =>
+      '<div class="bar-row" title="' + r.product_name + ' · ' + r.category + ' · ' + ugx(r.sales_inc_tax) + '">' +
+      '<span>' + r.product_name + '</span>' +
+      '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+      (Math.max(Number(r.net_quantity) || 0, 0) / max * 100).toFixed(1) + '%"></span></span>' +
+      '<span class="num">' + fmt(r.net_quantity) + ' units</span></div>'
+    ).join('');
+  }
+  function productRow(r, preference) {
+    return '<tr><td>' + preference + '</td><td>' + r.product_name + '</td><td>' + r.category +
+      '</td><td class="num">' + fmt(r.net_quantity) + '</td><td class="num">' + fmt(r.sales_lines) +
+      '</td><td class="num">' + ugx(r.sales_inc_tax) + '</td><td class="num">' +
+      (r.qty_share_pct == null ? '–' : Number(r.qty_share_pct).toFixed(2)) + '</td></tr>';
+  }
   function showError(msg) {
     const el = document.getElementById('error');
     el.style.display = 'block';
@@ -252,6 +335,79 @@
     const data = await fetchJson('/api/olap?action=' + encodeURIComponent(action));
     return data.rows;
   }
+  async function getAction(action, extraQuery) {
+    const data = await fetchJson('/api/olap?action=' + encodeURIComponent(action) + (extraQuery || ''));
+    return data.rows;
+  }
+  // Redraws the whole product-preference section for one branch. Errors are
+  // shown inside the section only, so a failure here does not blank the
+  // rest of the dashboard that already loaded.
+  async function loadProductPreference(branchId) {
+    const sel = document.getElementById('pref-branch');
+    const opt = sel && branchId ? sel.querySelector('option[value="' + branchId + '"]') : null;
+    const branchLabel = opt ? opt.textContent : branchId;
+    document.getElementById('pref-branch-name').textContent = branchLabel;
+    ['pref-top-bars', 'pref-least-bars'].forEach(id => {
+      const el = document.getElementById(id);
+      el.className = 'muted'; el.textContent = 'Loading…';
+    });
+    ['pref-top-pie', 'pref-category-pie'].forEach(id => chartEmpty(document.getElementById(id), 'Loading…'));
+    document.getElementById('pref-body').innerHTML =
+      '<tr><td colspan="7" class="muted">Loading…</td></tr>';
+    try {
+      const suffix = '&branch=' + encodeURIComponent(branchId);
+      const [top, least, cats] = await Promise.all([
+        getAction('branchTopProducts', suffix),
+        getAction('branchLeastProducts', suffix),
+        getAction('branchCategoryShare', suffix)
+      ]);
+      renderProductBars('pref-top-bars', top, 'No product sales in this branch yet.');
+      renderProductBars('pref-least-bars', least, 'No product sales in this branch yet.');
+
+      // Pie of the Top 5's share of ALL units in the branch: slice values
+      // are qty_share_pct, plus an "All other products" remainder slice.
+      const topShares = top.map(r => Number(r.qty_share_pct) || 0);
+      const topShareTotal = topShares.reduce((s, v) => s + v, 0);
+      const pieSlices = top.map((r, i) => ({
+        name: r.product_name,
+        value: topShares[i],
+        tooltip: r.product_name + ': ' + topShares[i].toFixed(2) + '% of units (' + fmt(r.net_quantity) + ' units, ' + ugx(r.sales_inc_tax) + ')'
+      }));
+      if (topShareTotal > 0 && topShareTotal < 100) {
+        pieSlices.push({
+          name: 'All other products',
+          value: 100 - topShareTotal,
+          tooltip: 'All other products: ' + (100 - topShareTotal).toFixed(2) + '% of units'
+        });
+      }
+      renderSharePie('pref-top-pie', pieSlices,
+        'Pie chart of the top 5 products share of units sold in ' + branchLabel,
+        'No product sales in this branch yet.');
+
+      const catTotal = cats.reduce((s, r) => s + (Number(r.sales_inc_tax) || 0), 0);
+      renderSharePie('pref-category-pie', cats.map(r => ({
+        name: String(r.category),
+        value: Number(r.sales_inc_tax) || 0,
+        tooltip: r.category + ': ' + ugx(r.sales_inc_tax) +
+          (catTotal ? ' (' + (Number(r.sales_inc_tax) / catTotal * 100).toFixed(1) + '%)' : '')
+      })), 'Pie chart of category revenue share in ' + branchLabel,
+        'No category revenue in this branch yet.');
+
+      document.getElementById('pref-body').innerHTML =
+        top.map(r => productRow(r, 'Most bought #' + r.qty_rank)).join('') +
+        least.map(r => productRow(r, 'Least bought #' + r.qty_rank)).join('') ||
+        '<tr><td colspan="7" class="muted">No product sales in this branch yet.</td></tr>';
+    } catch (e) {
+      ['pref-top-bars', 'pref-least-bars'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = 'muted'; el.textContent = 'Could not load: ' + e.message;
+      });
+      ['pref-top-pie', 'pref-category-pie'].forEach(id =>
+        chartEmpty(document.getElementById(id), 'Could not load: ' + e.message));
+      document.getElementById('pref-body').innerHTML =
+        '<tr><td colspan="7" class="muted">Could not load product preference: ' + e.message + '</td></tr>';
+    }
+  }
   async function init() {
     try {
       const health = await fetchJson('/api/health');
@@ -281,6 +437,19 @@
         (Number(b.sales_inc_tax) / maxRev * 100).toFixed(1) + '%"></span></span>' +
         '<span class="num">' + ugx(b.sales_inc_tax) + '</span></div>'
       ).join('');
+
+      const prefSel = document.getElementById('pref-branch');
+      branches.forEach(b => {
+        const o = document.createElement('option');
+        o.value = b.branch_id;
+        o.textContent = b.branch_name + ' (' + b.branch_id + ')';
+        prefSel.appendChild(o);
+      });
+      const initialBranch = branches.some(b => b.branch_id === 'BR001')
+        ? 'BR001' : (branches[0] && branches[0].branch_id) || 'BR001';
+      prefSel.value = initialBranch;
+      prefSel.addEventListener('change', () => loadProductPreference(prefSel.value));
+      await loadProductPreference(initialBranch);
 
       document.getElementById('yearly-body').innerHTML = yearly.map(r =>
         '<tr><td>' + r.calendar_year + '</td><td class="num">' + fmt(r.transactions) +
