@@ -54,6 +54,13 @@ const ACTIONS = {
       return [year, branch];
     },
   },
+  supplierPerformance: {
+    sql: `SELECT supplier_id, supplier_name, city, country, payment_terms_days,
+                 supplier_rating, purchase_lines, purchase_orders,
+                 branches_supplied, units_purchased, spend_inc_tax,
+                 avg_unit_cost, last_received_date
+          FROM dw.vw_supplier_performance ORDER BY spend_inc_tax DESC`,
+  },
   inventoryProblems: {
     sql: `SELECT branch_name, product_sku, product_name, category,
                  quantity_on_hand, reorder_level, inventory_value, stock_status
