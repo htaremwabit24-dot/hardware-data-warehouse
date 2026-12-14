@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware Business — Data Warehouse Dashboard</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a222c; --ink:#e8eef4; --muted:#93a5b5; --accent:#f5a524; --line:#2b3844; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 24px; border-bottom:1px solid var(--line); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; }
+  main { padding:20px 24px 40px; display:grid; gap:20px; max-width:1200px; margin:0 auto; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .card .value { font-size:22px; font-weight:700; margin-top:4px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; overflow-x:auto; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar-row { display:grid; grid-template-columns:180px 1fr 130px; gap:10px; align-items:center; font-size:13px; margin:6px 0; }
+  .bar-track { background:#243140; border-radius:6px; height:16px; overflow:hidden; }
+  .bar-fill { background:var(--accent); height:100%; }
+  #error { display:none; background:#3a1d1d; border:1px solid #7a3333; color:#ffd9d9; border-radius:10px; padding:14px 16px; font-size:13px; }
+  .muted { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hardware Business Data Warehouse</h1>
+  <div class="sub">6 branches &middot; 10 years (2016&ndash;2025) &middot; OLAP dashboard served by Vercel functions over the warehouse views &amp; data marts</div>
+</header>
+<main>
+  <div id="error"></div>
+
+  <div class="cards">
+    <div class="card"><div class="label">Branches</div><div class="value" id="k-branches">&ndash;</div></div>
+    <div class="card"><div class="label">Sales lines</div><div class="value" id="k-lines">&ndash;</div></div>
+    <div class="card"><div class="label">Revenue (incl. VAT, UGX)</div><div class="value" id="k-revenue">&ndash;</div></div>
+    <div class="card"><div class="label">Stock problems now</div><div class="value" id="k-stock">&ndash;</div></div>
+  </div>
+
+  <section>
+    <h2>Revenue by branch (all 10 years)</h2>
+    <div id="branch-bars" class="muted">Loading&hellip;</div>
+  </section>
+
+  <section>
+    <h2>Revenue by year</h2>
+    <table><thead><tr><th>Year</th><th class="num">Transactions</th><th class="num">Revenue inc. VAT</th><th class="num">Profit</th></tr></thead>
+    <tbody id="yearly-body"><tr><td colspan="4" class="muted">Loading&hellip;</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Category profitability</h2>
+    <table><thead><tr><th>Category</th><th class="num">Revenue inc. VAT</th><th class="num">Profit</th><th class="num">Margin %</th></tr></thead>
+    <tbody id="category-body"><tr><td colspan="4" class="muted">Loading&hellip;</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Top stock problems (latest snapshot)</h2>
+    <table><thead><tr><th>Branch</th><th>Product</th><th>Category</th><th class="num">On hand</th><th class="num">Reorder</th><th class="num">Stock value</th><th>Status</th></tr></thead>
+    <tbody id="stock-body"><tr><td colspan="7" class="muted">Loading&hellip;</td></tr></tbody></table>
+  </section>
+
+  <p class="muted">Data pipeline: POS/ERP extracts &rarr; staging &rarr; ETL (SCD1/2/3, junk &amp; role-playing dimensions) &rarr; star-schema warehouse &rarr; data marts / OLAP aggregates &rarr; this dashboard. Metadata &amp; lineage live in the <code>meta</code> schema. SQL: <code>sql/08_bi_queries.sql</code> has the full OLAP query set (roll-up, drill-down, slice/dice, cube).</p>
+</main>
+<script>
+  const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('en-US', {maximumFractionDigits: 0});
+  const ugx = (n) => n == null ? '–' : 'UGX ' + fmt(n);
+  function showError(msg) {
+    const el = document.getElementById('error');
+    el.style.display = 'block';
+    el.textContent = 'Could not load warehouse data: ' + msg + ' (Check DATABASE_URL in Vercel environment variables — see README "Deploy on Vercel".)';
+  }
+  async function get(action) {
+    const r = await fetch('/api/olap?action=' + encodeURIComponent(action));
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j.rows;
+  }
+  async function init() {
+    try {
+      const health = await (await fetch('/api/health')).json();
+      if (!health.ok) throw new Error(health.error || 'health check failed');
+      document.getElementById('k-branches').textContent = health.branches;
+      document.getElementById('k-lines').textContent = fmt(health.sales_lines);
+
+      const [branches, yearly, categories, stock] = await Promise.all([
+        get('branchSummary'), get('yearlyTrend'), get('category'), get('inventoryProblems')
+      ]);
+
+      const totalRevenue = yearly.reduce((s, r) => s + Number(r.revenue_inc_tax || 0), 0);
+      document.getElementById('k-revenue').textContent = ugx(totalRevenue);
+      document.getElementById('k-stock').textContent = stock.length;
+
+      const maxRev = Math.max(...branches.map(b => Number(b.sales_inc_tax || 0)), 1);
+      document.getElementById('branch-bars').innerHTML = branches.map(b =>
+        '<div class="bar-row"><span>' + b.branch_name + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+        (Number(b.sales_inc_tax) / maxRev * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="num">' + ugx(b.sales_inc_tax) + '</span></div>'
+      ).join('');
+
+      document.getElementById('yearly-body').innerHTML = yearly.map(r =>
+        '<tr><td>' + r.calendar_year + '</td><td class="num">' + fmt(r.transactions) +
+        '</td><td class="num">' + ugx(r.revenue_inc_tax) + '</td><td class="num">' + ugx(r.profit_amount) + '</td></tr>'
+      ).join('');
+
+      document.getElementById('category-body').innerHTML = categories.map(r =>
+        '<tr><td>' + r.category + '</td><td class="num">' + ugx(r.sales_inc_tax) +
+        '</td><td class="num">' + ugx(r.profit_amount) + '</td><td class="num">' +
+        (r.margin_pct == null ? '–' : Number(r.margin_pct).toFixed(1)) + '</td></tr>'
+      ).join('');
+
+      document.getElementById('stock-body').innerHTML = stock.slice(0, 10).map(r =>
+        '<tr><td>' + r.branch_name + '</td><td>' + r.product_name + '</td><td>' + r.category +
+        '</td><td class="num">' + fmt(r.quantity_on_hand) + '</td><td class="num">' + fmt(r.reorder_level) +
+        '</td><td class="num">' + ugx(r.inventory_value) + '</td><td>' + r.stock_status + '</td></tr>'
+      ).join('') || '<tr><td colspan="7" class="muted">No stock problems in latest snapshot.</td></tr>';
+    } catch (e) {
+      showError(e.message);
+    }
+  }
+  init();
+</script>
+</body>
+</html>

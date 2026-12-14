@@ -1,0 +1,94 @@
+// GET /api/olap?action=<name>[&year=2025&branch=BR001]
+// Allowlisted OLAP actions over the warehouse views/marts. All user input
+// is validated against strict allowlists/regexes and bound as parameters;
+// no SQL is ever built from raw request text.
+const { query } = require('./_db');
+
+const ACTIONS = {
+  branchSummary: {
+    sql: `SELECT branch_id, branch_name, city, region, transactions,
+                 sales_inc_tax, profit_amount, margin_pct, revenue_share_pct, revenue_rank
+          FROM dw.vw_branch_performance_summary ORDER BY revenue_rank`,
+  },
+  yearlyTrend: {
+    sql: `SELECT d.calendar_year,
+                 COUNT(DISTINCT f.transaction_id) AS transactions,
+                 SUM(f.sales_inc_tax) AS revenue_inc_tax,
+                 SUM(f.profit_amount) AS profit_amount
+          FROM dw.fact_sales f JOIN dw.dim_date d USING (date_key)
+          GROUP BY 1 ORDER BY 1`,
+  },
+  category: {
+    sql: `SELECT category, sales_inc_tax, profit_amount, margin_pct
+          FROM dw.vw_category_profitability ORDER BY sales_inc_tax DESC`,
+  },
+  topProducts: {
+    sql: `SELECT product_sku, product_name, category, sales_inc_tax, profit_amount, margin_pct
+          FROM dw.vw_top_products ORDER BY profit_amount DESC LIMIT 10`,
+  },
+  rollup: {
+    // OLAP roll-up: year -> region -> branch with subtotals
+    sql: `SELECT COALESCE(d.calendar_year::text, 'All years') AS year_label,
+                 COALESCE(b.region, 'All regions') AS region,
+                 COALESCE(b.branch_name, 'All branches') AS branch_name,
+                 SUM(f.sales_inc_tax) AS revenue_inc_tax
+          FROM dw.fact_sales f
+          JOIN dw.dim_date d USING (date_key)
+          JOIN dw.dim_branch b USING (branch_key)
+          GROUP BY ROLLUP (d.calendar_year, b.region, b.branch_name)
+          ORDER BY GROUPING(d.calendar_year), d.calendar_year,
+                   GROUPING(b.region), b.region, branch_name
+          LIMIT 500`,
+  },
+  monthlyBranch: {
+    // OLAP slice against the pre-aggregated cube materialized view.
+    // year: 2016-2025, branch: BR001..BR006 or ALL
+    sql: `SELECT calendar_year, month_number, month_name, branch_id, branch_name,
+                 transactions, sales_inc_tax, profit_amount
+          FROM dw.mv_sales_monthly_branch_category
+          WHERE calendar_year = $1 AND ($2 = 'ALL' OR branch_id = $2)
+          ORDER BY branch_id, month_number`,
+    params: (q) => {
+      const year = /^20(1[6-9]|2[0-5])$/.test(q.year || '') ? Number(q.year) : 2025;
+      const branch = /^BR00[1-6]$/.test(q.branch || '') ? q.branch : 'ALL';
+      return [year, branch];
+    },
+  },
+  inventoryProblems: {
+    sql: `SELECT branch_name, product_sku, product_name, category,
+                 quantity_on_hand, reorder_level, inventory_value, stock_status
+          FROM dw.vw_inventory_current
+          WHERE stock_status <> 'OK'
+          ORDER BY inventory_value DESC LIMIT 100`,
+  },
+  metadata: {
+    sql: `SELECT procedure_name, status, rows_affected, started_at, finished_at
+          FROM meta.vw_etl_run_history LIMIT 10`,
+  },
+};
+
+module.exports = async (req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+  const action = (req.query && req.query.action) || 'branchSummary';
+  const spec = ACTIONS[action];
+  if (!spec) {
+    return res.status(400).json({
+      ok: false,
+      error: 'Unknown action. Valid actions: ' + Object.keys(ACTIONS).join(', '),
+    });
+  }
+  try {
+    const params = spec.params ? spec.params(req.query || {}) : [];
+    const { rows } = await query(spec.sql, params);
+    res.status(200).json({ ok: true, action, rows });
+  } catch (err) {
+    const missing = err.code === 'NO_DATABASE_URL';
+    res.status(missing ? 500 : 502).json({
+      ok: false,
+      error: missing
+        ? 'DATABASE_URL is not configured. Set it in Vercel > Settings > Environment Variables (see README).'
+        : 'Query failed: ' + err.message,
+    });
+  }
+};

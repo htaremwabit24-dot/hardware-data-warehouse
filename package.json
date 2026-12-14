@@ -1,0 +1,14 @@
+{
+  "name": "hardware-data-warehouse",
+  "version": "1.2.0",
+  "private": true,
+  "description": "6-branch hardware business data warehouse (PostgreSQL star schema, OLAP marts) with a zero-build Vercel dashboard/API",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "migrate": "node scripts/migrate.mjs",
+    "check": "node --check api/_db.js && node --check api/health.js && node --check api/olap.js && node --check api/refresh.js && node --check scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}
