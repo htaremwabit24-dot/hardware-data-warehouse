@@ -54,6 +54,11 @@ const ACTIONS = {
       return [year, branch];
     },
   },
+  paymentChannelMix: {
+    sql: `SELECT payment_name, channel_name, transactions,
+                 sales_inc_tax, share_pct
+          FROM dw.vw_payment_channel_mix ORDER BY sales_inc_tax DESC`,
+  },
   customerSegments: {
     sql: `SELECT customer_type, segment, loyalty_member, customers,
                  transactions, sales_lines, sales_inc_tax, avg_basket_inc_tax
