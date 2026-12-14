@@ -24,6 +24,11 @@ function getPool() {
     idleTimeoutMillis: 30000,
     ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
   });
+  // Idle clients can drop (e.g. Neon suspends a compute pod); without a
+  // listener pg raises an unhandled 'error' and crashes the invocation.
+  globalThis.__dwPool.on('error', (err) => {
+    console.error('Unexpected idle Postgres client error:', err.message);
+  });
   return globalThis.__dwPool;
 }
 
