@@ -3,7 +3,8 @@
 GitHub: <https://github.com/htaremwabit24-dot/hardware-data-warehouse> ·
 Deploy guide: [`docs/VERCEL_DEPLOYMENT.md`](docs/VERCEL_DEPLOYMENT.md) ·
 Git workflow: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) ·
-API reference: [`docs/API.md`](docs/API.md)
+API reference: [`docs/API.md`](docs/API.md) ·
+Power BI report guide: [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md)
 
 A PostgreSQL star-schema warehouse for a hardware shop with **six branches**
 (BR001 Kampala Road HQ, BR002 Ntinda, BR003 Mukono, BR004 Jinja, BR005 Mbarara,
@@ -152,6 +153,7 @@ in a SQL console, or `POST /api/refresh` with header `x-refresh-secret`
 
 The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its existing branch and detail tables.
 It also has a per-branch **product preference** section (branch selector, all 10 years, ranked by net units sold): bar graphs of the most-bought (Top 5) and least-bought (Bottom 5, among products sold at least once there) products in the selected branch, a pie of the Top 5's share of that branch's units (plus “All other products”), a pie of category revenue share in the branch, and a combined most/least comparison table. Backed by the `branchTopProducts` / `branchLeastProducts` / `branchCategoryShare` API actions and `dw.vw_branch_product_performance` (SQL Q24–Q26 in `sql/08_bi_queries.sql`).
+The same graphs are generated in **Power BI Desktop** from `powerbi/data/*.csv` (`dw.vw_powerbi_*` views in `sql/12_powerbi_datasets.sql`, DAX in `powerbi/measures.dax`) — build steps in [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md).
 
 API endpoints: `GET /api/health`, `GET /api/version`,
 `GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`
@@ -188,6 +190,9 @@ time, so no build-time DATABASE_URL is needed); destructive schema reset in
 | `sql/11_metadata.sql` | source registry, lineage, dictionary, catalog views |
 | `api/*.js`, `index.html` | Vercel dashboard + serverless OLAP API |
 | `scripts/migrate.mjs` | hosted-database build runner (`npm run migrate`) |
+| `sql/12_powerbi_datasets.sql` | flat Power BI datasets (branch×product ranks/shares, branch×category, monthly) |
+| `powerbi/data/*.csv`, `powerbi/measures.dax` | CSV exports of the Power BI views + DAX measures for the report |
+| `docs/POWERBI_GUIDE.md` | step-by-step Power BI Desktop report build (most/least-bought graphs & pies per branch) |
 | `docs/ERD.md`, `docs/DATA_DICTIONARY.md` | diagrams and column dictionary |
 | `docs/VERCEL_DEPLOYMENT.md` | step-by-step GitHub → Neon → Vercel import/deploy guide |
 | `docs/GIT_WORKFLOW.md` | how to make commits (daily loop, message format, undo) |
