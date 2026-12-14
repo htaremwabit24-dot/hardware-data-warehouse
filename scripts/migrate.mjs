@@ -9,6 +9,8 @@
 //   * works against remote serverless Postgres (Neon/Supabase) via URL
 //   * no local PostgreSQL installation or PATH needed
 //   * 08_bi_queries.sql is intentionally NOT run (SELECT-only reporting)
+//   * 12_powerbi_datasets.sql runs after 07 (Power BI views, see
+//     docs/POWERBI_GUIDE.md)
 //
 // Safety: 01_schemas_and_staging.sql drops/recreates schemas. If the
 // target database already contains fact_sales rows, the run is refused
@@ -27,6 +29,7 @@ const FILES = [
   '05_create_facts.sql',
   '06_etl_load.sql',   // includes the initial 10-year ETL load
   '07_views.sql',      // views + OLAP materialized view
+  '12_powerbi_datasets.sql', // Power BI flat datasets (needs 07 views)
   '10_data_marts.sql', // data marts (initial build)
   '11_metadata.sql',   // lineage / dictionary / catalog views
   '09_data_quality_checks.sql',

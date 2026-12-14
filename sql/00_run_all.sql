@@ -8,7 +8,7 @@
 --
 -- HOSTED path (Vercel/Neon): do NOT use this file. Use the Node runner:
 --   npm install && DIRECT_URL=<unpooled connection string> npm run migrate
--- (scripts/migrate.mjs runs 01-07, 10, 11, 09; 08 is reporting-only.)
+-- (scripts/migrate.mjs runs 01-07, 12, 10, 11, 09; 08 is reporting-only.)
 -- =====================================================================
 \set ON_ERROR_STOP on
 \echo === 01 schemas + staging ===
@@ -29,6 +29,8 @@
 \ir 10_data_marts.sql
 \echo === 11 metadata ===
 \ir 11_metadata.sql
+\echo === 12 Power BI datasets ===
+\ir 12_powerbi_datasets.sql
 \echo === 09 data-quality checks ===
 \ir 09_data_quality_checks.sql
 \echo === 08 BI / OLAP queries (reporting output follows) ===
