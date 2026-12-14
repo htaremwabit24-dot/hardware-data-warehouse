@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hardware business data warehouse dashboard: 6 branches, 10 years (2016-2025), OLAP sales, purchasing and inventory analytics in UGX.">
+<meta name="theme-color" content="#0f1419">
+<meta property="og:title" content="Hardware Business — Data Warehouse Dashboard">
+<meta property="og:description" content="6 branches · 10 years (2016-2025) · OLAP dashboard over a PostgreSQL star-schema warehouse.">
+<meta property="og:type" content="website">
 <title>Hardware Business — Data Warehouse Dashboard</title>
 <style>
   :root { --bg:#0f1419; --card:#1a222c; --ink:#e8eef4; --muted:#93a5b5; --accent:#f5a524; --line:#2b3844; }
@@ -31,6 +36,8 @@
   .chart-empty { min-height:220px; display:grid; place-items:center; }
   #error { display:none; background:#3a1d1d; border:1px solid #7a3333; color:#ffd9d9; border-radius:10px; padding:14px 16px; font-size:13px; }
   .muted { color:var(--muted); font-size:12px; }
+  a { color:var(--accent); }
+  footer { font-size:12px; line-height:1.6; }
 </style>
 </head>
 <body>
@@ -87,6 +94,18 @@
   </section>
 
   <p class="muted">Data pipeline: POS/ERP extracts &rarr; staging &rarr; ETL (SCD1/2/3, junk &amp; role-playing dimensions) &rarr; star-schema warehouse &rarr; data marts / OLAP aggregates &rarr; this dashboard. Metadata &amp; lineage live in the <code>meta</code> schema. SQL: <code>sql/08_bi_queries.sql</code> has the full OLAP query set (roll-up, drill-down, slice/dice, cube).</p>
+
+  <footer class="muted">
+    API:
+    <a href="/api/health">/api/health</a> ·
+    <a href="/api/version">/api/version</a> ·
+    <a href="/api/olap?action=branchSummary">/api/olap?action=branchSummary</a> ·
+    <a href="/api/olap?action=monthlyBranch&amp;year=2025&amp;branch=BR001">monthlyBranch slice</a>
+    — full reference in <code>docs/API.md</code> in the
+    <a href="https://github.com/htaremwabit24-dot/hardware-data-warehouse">GitHub repo</a>.
+    Amounts in UGX (VAT 18% included where stated); fiscal year starts 1 July.
+  </footer>
+  <noscript><p>This dashboard needs JavaScript to query the warehouse API; the underlying data and SQL are in the GitHub repository.</p></noscript>
 </main>
 <script>
   const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('en-US', {maximumFractionDigits: 0});
