@@ -25,6 +25,10 @@
   .bar-row { display:grid; grid-template-columns:180px 1fr 130px; gap:10px; align-items:center; font-size:13px; margin:6px 0; }
   .bar-track { background:#243140; border-radius:6px; height:16px; overflow:hidden; }
   .bar-fill { background:var(--accent); height:100%; }
+  .chart-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:14px; }
+  .chart { min-width:0; }
+  .chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .chart-empty { min-height:220px; display:grid; place-items:center; }
   #error { display:none; background:#3a1d1d; border:1px solid #7a3333; color:#ffd9d9; border-radius:10px; padding:14px 16px; font-size:13px; }
   .muted { color:var(--muted); font-size:12px; }
 </style>
@@ -42,6 +46,21 @@
     <div class="card"><div class="label">Sales lines</div><div class="value" id="k-lines">&ndash;</div></div>
     <div class="card"><div class="label">Revenue (incl. VAT, UGX)</div><div class="value" id="k-revenue">&ndash;</div></div>
     <div class="card"><div class="label">Stock problems now</div><div class="value" id="k-stock">&ndash;</div></div>
+  </div>
+
+  <div class="chart-grid">
+    <section class="chart">
+      <h2>Revenue trend by year</h2>
+      <div id="revenue-chart" class="muted">Loading&hellip;</div>
+    </section>
+    <section class="chart">
+      <h2>Sales transactions by year</h2>
+      <div id="transactions-chart" class="muted">Loading&hellip;</div>
+    </section>
+    <section class="chart">
+      <h2>Revenue share by category</h2>
+      <div id="category-chart" class="muted">Loading&hellip;</div>
+    </section>
   </div>
 
   <section>
@@ -72,6 +91,117 @@
 <script>
   const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('en-US', {maximumFractionDigits: 0});
   const ugx = (n) => n == null ? '–' : 'UGX ' + fmt(n);
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const chartColors = ['#f5a524', '#55b6a9', '#7b9cff', '#dd79ad', '#9d83df', '#8ebc5a', '#e37d58', '#55a8d4'];
+  function svgNode(name, attrs, text) {
+    const node = document.createElementNS(svgNS, name);
+    Object.entries(attrs || {}).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function chartSvg(host, label, viewBox) {
+    host.replaceChildren();
+    const svg = svgNode('svg', { viewBox, role: 'img', 'aria-label': label });
+    host.appendChild(svg);
+    return svg;
+  }
+  function chartEmpty(host, message) {
+    host.className = 'chart-empty muted';
+    host.textContent = message;
+  }
+  function chartReady(host) {
+    host.className = '';
+  }
+  function compact(n) {
+    const value = Number(n) || 0;
+    if (value >= 1000000000) return (value / 1000000000).toFixed(1) + 'B';
+    if (value >= 1000000) return (value / 1000000).toFixed(1) + 'M';
+    if (value >= 1000) return (value / 1000).toFixed(0) + 'K';
+    return fmt(value);
+  }
+  function renderRevenueChart(rows) {
+    const host = document.getElementById('revenue-chart');
+    const data = rows.map(r => ({ year: r.calendar_year, value: Number(r.revenue_inc_tax) || 0 }));
+    if (!data.length) return chartEmpty(host, 'No yearly revenue data available.');
+    chartReady(host);
+    const svg = chartSvg(host, 'Line chart showing yearly revenue including VAT', '0 0 720 280');
+    const left = 72, right = 700, top = 20, bottom = 220;
+    const max = Math.max(...data.map(d => d.value), 1);
+    for (let i = 0; i <= 4; i++) {
+      const y = bottom - (bottom - top) * i / 4;
+      svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
+      svg.appendChild(svgNode('text', { x: left - 10, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
+    }
+    const points = data.map((d, i) => ({
+      x: data.length === 1 ? (left + right) / 2 : left + (right - left) * i / (data.length - 1),
+      y: bottom - (bottom - top) * d.value / max,
+      ...d
+    }));
+    svg.appendChild(svgNode('polyline', {
+      points: points.map(p => p.x + ',' + p.y).join(' '),
+      fill: 'none', stroke: '#f5a524', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+    }));
+    points.forEach(p => {
+      const circle = svgNode('circle', { cx: p.x, cy: p.y, r: 4, fill: '#f5a524', stroke: '#1a222c', 'stroke-width': 2 });
+      circle.appendChild(svgNode('title', {}, p.year + ': ' + ugx(p.value)));
+      svg.appendChild(circle);
+      svg.appendChild(svgNode('text', { x: p.x, y: 246, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(p.year)));
+    });
+  }
+  function renderTransactionsChart(rows) {
+    const host = document.getElementById('transactions-chart');
+    const data = rows.map(r => ({ year: r.calendar_year, value: Number(r.transactions) || 0 }));
+    if (!data.length) return chartEmpty(host, 'No yearly transaction data available.');
+    chartReady(host);
+    const svg = chartSvg(host, 'Bar chart showing sales transactions by year', '0 0 720 280');
+    const left = 58, right = 700, top = 20, bottom = 220;
+    const max = Math.max(...data.map(d => d.value), 1);
+    for (let i = 0; i <= 4; i++) {
+      const y = bottom - (bottom - top) * i / 4;
+      svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
+      svg.appendChild(svgNode('text', { x: left - 9, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
+    }
+    const step = (right - left) / data.length;
+    const width = Math.min(38, step * 0.62);
+    data.forEach((d, i) => {
+      const height = (bottom - top) * d.value / max;
+      const x = left + step * i + (step - width) / 2;
+      const rect = svgNode('rect', { x, y: bottom - height, width, height, rx: 3, fill: chartColors[0] });
+      rect.appendChild(svgNode('title', {}, d.year + ': ' + fmt(d.value) + ' transactions'));
+      svg.appendChild(rect);
+      svg.appendChild(svgNode('text', { x: x + width / 2, y: 246, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(d.year)));
+    });
+  }
+  function renderCategoryChart(rows) {
+    const host = document.getElementById('category-chart');
+    const data = rows.map(r => ({ name: String(r.category), value: Number(r.sales_inc_tax) || 0 }))
+      .filter(d => d.value > 0);
+    const total = data.reduce((sum, d) => sum + d.value, 0);
+    if (!data.length || !total) return chartEmpty(host, 'No category revenue data available.');
+    chartReady(host);
+    const svg = chartSvg(host, 'Pie chart showing revenue share by category', '0 0 520 240');
+    const cx = 126, cy = 120, radius = 78, stroke = 34;
+    const circumference = 2 * Math.PI * radius;
+    let offset = 0;
+    data.forEach((d, i) => {
+      const length = circumference * d.value / total;
+      const circle = svgNode('circle', {
+        cx, cy, r: radius, fill: 'none', stroke: chartColors[i % chartColors.length], 'stroke-width': stroke,
+        'stroke-dasharray': length + ' ' + (circumference - length), 'stroke-dashoffset': -offset,
+        transform: 'rotate(-90 ' + cx + ' ' + cy + ')'
+      });
+      circle.appendChild(svgNode('title', {}, d.name + ': ' + ugx(d.value) + ' (' + (d.value / total * 100).toFixed(1) + '%)'));
+      svg.appendChild(circle);
+      offset += length;
+
+      const y = 24 + i * Math.min(24, 192 / data.length);
+      svg.appendChild(svgNode('circle', { cx: 248, cy: y - 4, r: 5, fill: chartColors[i % chartColors.length] }));
+      const label = svgNode('text', { x: 262, y, fill: '#e8eef4', 'font-size': 12 }, d.name);
+      label.appendChild(svgNode('title', {}, d.name));
+      svg.appendChild(label);
+      svg.appendChild(svgNode('text', { x: 508, y, fill: '#93a5b5', 'font-size': 12, 'text-anchor': 'end' }, (d.value / total * 100).toFixed(1) + '%'));
+    });
+  }
   function showError(msg) {
     const el = document.getElementById('error');
     el.style.display = 'block';
@@ -93,6 +223,10 @@
       const [branches, yearly, categories, stock] = await Promise.all([
         get('branchSummary'), get('yearlyTrend'), get('category'), get('inventoryProblems')
       ]);
+
+      renderRevenueChart(yearly);
+      renderTransactionsChart(yearly);
+      renderCategoryChart(categories);
 
       const totalRevenue = yearly.reduce((s, r) => s + Number(r.revenue_inc_tax || 0), 0);
       document.getElementById('k-revenue').textContent = ugx(totalRevenue);
