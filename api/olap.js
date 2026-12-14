@@ -54,6 +54,15 @@ const ACTIONS = {
       return [year, branch];
     },
   },
+  monthlyCategory: {
+    // Roll-up of the OLAP cube slice: year x category totals from the MV.
+    sql: `SELECT calendar_year, category, SUM(sales_lines) AS sales_lines,
+                 SUM(transactions) AS transactions, SUM(net_quantity) AS net_quantity,
+                 SUM(sales_ex_tax) AS sales_ex_tax, SUM(sales_inc_tax) AS sales_inc_tax,
+                 SUM(profit_amount) AS profit_amount
+          FROM dw.mv_sales_monthly_branch_category
+          GROUP BY 1, 2 ORDER BY 1, sales_inc_tax DESC`,
+  },
   paymentChannelMix: {
     sql: `SELECT payment_name, channel_name, transactions,
                  sales_inc_tax, share_pct
