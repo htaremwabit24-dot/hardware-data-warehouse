@@ -191,3 +191,32 @@ FROM dw.fact_sales f
 JOIN dw.dim_date d USING (date_key)
 JOIN dw.dim_sales_channel ch USING (channel_key)
 GROUP BY 1 ORDER BY revenue_2025 DESC;
+
+-- Q24. Most-bought products per branch (top 5 by net units sold)
+WITH ranked AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY branch_id ORDER BY net_quantity DESC, sales_inc_tax DESC) AS qty_rank
+    FROM dw.vw_branch_product_performance)
+SELECT branch_id, branch_name, qty_rank, product_name, category,
+       net_quantity, sales_lines, sales_inc_tax, profit_amount
+FROM ranked WHERE qty_rank <= 5
+ORDER BY branch_id, qty_rank;
+
+-- Q25. Least-bought products per branch (bottom 5 by net units, among
+-- products that have sold at least once in that branch)
+WITH ranked AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY branch_id ORDER BY net_quantity ASC, sales_lines ASC) AS qty_rank
+    FROM dw.vw_branch_product_performance)
+SELECT branch_id, branch_name, qty_rank, product_name, category,
+       net_quantity, sales_lines, sales_inc_tax, profit_amount
+FROM ranked WHERE qty_rank <= 5
+ORDER BY branch_id, net_quantity ASC;
+
+-- Q26. Category revenue share per branch (pie-chart data per branch)
+WITH agg AS (
+    SELECT branch_id, branch_name, category, SUM(net_quantity) AS net_quantity,
+           SUM(sales_inc_tax) AS sales_inc_tax, SUM(profit_amount) AS profit_amount
+    FROM dw.vw_branch_product_performance
+    GROUP BY 1, 2, 3)
+SELECT branch_id, branch_name, category, net_quantity, sales_inc_tax, profit_amount,
+       round(sales_inc_tax * 100.0 / NULLIF(SUM(sales_inc_tax) OVER (PARTITION BY branch_id), 0), 2) AS revenue_share_pct
+FROM agg ORDER BY branch_id, sales_inc_tax DESC;

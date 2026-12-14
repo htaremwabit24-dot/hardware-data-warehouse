@@ -163,6 +163,26 @@ FROM dw.fact_sales f
 JOIN dw.dim_sales_junk j USING (junk_key)
 GROUP BY 1,2,3,4,5,6;
 
+-- Per-branch product performance: units sold is the customer-preference
+-- measure (returns are signed negative rows, so SUM(quantity_sold) is net).
+-- Powers the dashboard's most/least-bought product charts (see Q24/Q25 in 08).
+CREATE OR REPLACE VIEW dw.vw_branch_product_performance AS
+SELECT b.branch_id, b.branch_name, b.city, b.region,
+       p.product_sku, p.product_name, p.category, p.subcategory,
+       COUNT(*) AS sales_lines,
+       COUNT(DISTINCT f.transaction_id) AS transactions,
+       SUM(f.quantity_sold) AS net_quantity,
+       SUM(f.sales_ex_tax) AS sales_ex_tax,
+       SUM(f.sales_inc_tax) AS sales_inc_tax,
+       SUM(f.profit_amount) AS profit_amount,
+       CASE WHEN SUM(f.sales_ex_tax) <> 0
+            THEN SUM(f.profit_amount) / SUM(f.sales_ex_tax) * 100 END AS margin_pct
+FROM dw.fact_sales f
+JOIN dw.dim_branch b USING (branch_key)
+JOIN dw.dim_product p USING (product_key)
+WHERE p.product_sku <> 'UNKNOWN' AND b.branch_id <> 'UNKNOWN'
+GROUP BY 1,2,3,4,5,6,7,8;
+
 -- ---------------------------------------------------------------------
 -- OLAP aggregate (MOLAP-style pre-aggregation): month x branch x category
 -- ---------------------------------------------------------------------
