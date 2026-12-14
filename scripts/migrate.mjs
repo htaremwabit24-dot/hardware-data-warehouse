@@ -65,21 +65,23 @@ try {
     }
   }
 
+  const buildStarted = Date.now();
   for (const file of FILES) {
     const sqlText = await readFile(path.join(sqlDir, file), 'utf8');
+    const started = Date.now();
     process.stdout.write('Running ' + file + ' ... ');
     await client.query('BEGIN');
     try {
       await client.query(sqlText);
       await client.query('COMMIT');
-      console.log('OK');
+      console.log('OK (' + ((Date.now() - started) / 1000).toFixed(1) + 's)');
     } catch (err) {
       await client.query('ROLLBACK');
       console.error('\nFAILED ' + file + ': ' + err.message);
       process.exit(1);
     }
   }
-  console.log('Warehouse build complete.');
+  console.log('Warehouse build complete in ' + ((Date.now() - buildStarted) / 1000).toFixed(1) + 's.');
 } finally {
   await client.end();
 }
