@@ -35,15 +35,17 @@ Good commits are small slices of real work, in dependency order. For this wareho
 | 2 | `docs(git): add git workflow guide` | `docs/GIT_WORKFLOW.md` |
 | 3 | `docs(vercel): add GitHub to Vercel import guide` | `docs/VERCEL_DEPLOYMENT.md` |
 | 4 | `docs(readme): link repo and deployment guides` | `README.md` |
-| 5 | `feat(health): include service name and checked_at` | `api/health.js` |
-| 6 | `fix(db): handle idle pool errors` | `api/_db.js` |
-| 7 | `fix(olap): reject non-GET requests with 405` | `api/olap.js` |
-| 8–11 | `feat(olap): add <action> action` (one per endpoint) | `api/olap.js` |
-| 12 | `feat(api): add GET /api/version endpoint` | `api/version.js`, `package.json` |
-| 13 | `fix(refresh): use timing-safe secret comparison` | `api/refresh.js` |
-| 14 | `feat(migrate): log elapsed time per SQL file` | `scripts/migrate.mjs` |
-| 15–17 | `feat(dashboard): ...` (head meta, footer, date range) | `index.html` |
-| 18 | `docs(api): document all API endpoints` | `docs/API.md` |
+| 5 | `feat(dashboard): add yearly revenue/transactions/category charts` | `index.html` |
+| 6 | `feat(health): include service name and checked_at` | `api/health.js` |
+| 7 | `fix(db): handle idle pool errors` | `api/_db.js` |
+| 8 | `fix(olap): reject non-GET requests with 405` | `api/olap.js` |
+| 9–12 | `feat(olap): add <action> action` — `supplierPerformance`, `customerSegments`, `paymentChannelMix`, `monthlyCategory` (one commit each) | `api/olap.js` |
+| 13 | `feat(api): add GET /api/version endpoint` | `api/version.js`, `package.json` |
+| 14 | `fix(refresh): use timing-safe secret comparison` | `api/refresh.js` |
+| 15 | `feat(migrate): log elapsed time per SQL file` | `scripts/migrate.mjs` |
+| 16 | `feat(dashboard): SEO/OG meta, API footer links, noscript` | `index.html` |
+| 17 | `feat(dashboard): show warehouse date range from /api/health` | `index.html` |
+| 18 | `docs(api): document all API endpoints` | `docs/API.md` (+ this table) |
 | 19 | `docs(erd): add deployment topology` | `docs/ERD.md` |
 | 20 | `chore(release): bump version to 1.3.0` | `package.json`, `README.md` |
 
