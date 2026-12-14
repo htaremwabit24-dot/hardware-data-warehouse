@@ -224,18 +224,37 @@
   function showError(msg) {
     const el = document.getElementById('error');
     el.style.display = 'block';
-    el.textContent = 'Could not load warehouse data: ' + msg + ' (Check DATABASE_URL in Vercel environment variables — see README "Deploy on Vercel".)';
+    el.textContent = 'Could not load warehouse data: ' + msg;
+  }
+  async function fetchJson(url) {
+    const response = await fetch(url);
+    const contentType = response.headers.get('content-type') || '';
+    const body = await response.text();
+    if (!contentType.toLowerCase().includes('application/json')) {
+      if (contentType.toLowerCase().includes('text/html') || /^\s*</.test(body)) {
+        throw new Error('The server returned an HTML page for ' + url + ' (HTTP ' + response.status +
+          '). The warehouse API is not available at this deployment. Deploy the project on Vercel with the repository root as the project root so /api/* functions are published.');
+      }
+      throw new Error('The server returned a non-JSON response for ' + url + ' (HTTP ' + response.status + ').');
+    }
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch (error) {
+      throw new Error('The server returned invalid JSON for ' + url + ' (HTTP ' + response.status + ').');
+    }
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || ('Request to ' + url + ' failed (HTTP ' + response.status + ').'));
+    }
+    return data;
   }
   async function get(action) {
-    const r = await fetch('/api/olap?action=' + encodeURIComponent(action));
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error || ('HTTP ' + r.status));
-    return j.rows;
+    const data = await fetchJson('/api/olap?action=' + encodeURIComponent(action));
+    return data.rows;
   }
   async function init() {
     try {
-      const health = await (await fetch('/api/health')).json();
-      if (!health.ok) throw new Error(health.error || 'health check failed');
+      const health = await fetchJson('/api/health');
       document.getElementById('k-branches').textContent = health.branches;
       document.getElementById('k-lines').textContent = fmt(health.sales_lines);
       const rangeEl = document.getElementById('k-range');
