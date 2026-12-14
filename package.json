@@ -6,7 +6,7 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "migrate": "node scripts/migrate.mjs",
-    "check": "node --check api/_db.js && node --check api/health.js && node --check api/olap.js && node --check api/refresh.js && node --check scripts/migrate.mjs"
+    "check": "node --check api/_db.js && node --check api/health.js && node --check api/olap.js && node --check api/refresh.js && node --check api/version.js && node --check scripts/migrate.mjs"
   },
   "dependencies": {
     "pg": "^8.13.0"
