@@ -69,6 +69,9 @@ const ACTIONS = {
 
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
+  if (req.method && req.method !== 'GET') {
+    return res.status(405).json({ ok: false, error: 'GET required' });
+  }
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
   const action = (req.query && req.query.action) || 'branchSummary';
   const spec = ACTIONS[action];
