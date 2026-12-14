@@ -1,0 +1,64 @@
+-- Power BI measures for the hardware warehouse product-preference report.
+-- Prerequisites (see docs/POWERBI_GUIDE.md):
+--   * Tables renamed to: branch_product, branch_category,
+--     monthly_branch_sales, branch_summary
+--     (from powerbi/data/*.csv or dw.vw_powerbi_* views in PostgreSQL).
+--   * Create each measure with Modeling > New measure, paste the expression
+--     (keep the name before =, Power BI adds the table prefix itself).
+--   * Suggested formats: units = #,##0 ; money = #,##0 ; shares = 0.00%.
+
+-- ── Totals (branch_product grain: one row per branch x product) ──────────
+Total Units Sold =
+SUM ( branch_product[net_quantity] )
+
+Total Revenue Inc VAT =
+SUM ( branch_product[sales_inc_tax] )
+
+Total Profit =
+SUM ( branch_product[profit_amount] )
+
+Overall Margin % =
+DIVIDE ( [Total Profit], SUM ( branch_product[sales_ex_tax] ) )
+
+-- ── Most / least bought (rank-based, so column types do not matter) ───────
+-- qty_rank_in_branch: 1 = most units in the branch (COUNT per branch = 48).
+Top 5 Units =
+CALCULATE ( [Total Units Sold], branch_product[qty_rank_in_branch] <= 5 )
+
+Least 5 Units =
+CALCULATE ( [Total Units Sold], branch_product[qty_rank_in_branch] >= 44 )
+
+Top 5 Share of Branch Units % =
+DIVIDE (
+    [Top 5 Units],
+    CALCULATE (
+        [Total Units Sold],
+        ALL ( branch_product[product_name], branch_product[product_sku],
+              branch_product[category], branch_product[subcategory] )
+    )
+)
+
+-- Per-product share: use in visuals grouped by branch + product, where the
+-- filter context is a single branch-product row.
+Product Share of Branch Units % =
+MAX ( branch_product[qty_share_pct_of_branch] ) / 100
+
+Product Units Rank =
+MAX ( branch_product[qty_rank_in_branch] )
+
+-- ── Calculated column (table branch_product): groups the donut chart ─────
+-- Modeling > New column, on branch_product:
+-- Top5 or Other =
+-- IF ( branch_product[qty_rank_in_branch] <= 5,
+--      branch_product[product_name], "All other products" )
+
+-- ── Category table (branch_category grain: branch x category) ────────────
+Category Revenue =
+SUM ( branch_category[sales_inc_tax] )
+
+Category Revenue Share % =
+MAX ( branch_category[revenue_share_pct_of_branch] ) / 100
+
+-- ── Monthly trend (monthly_branch_sales) ─────────────────────────────────
+Monthly Revenue =
+SUM ( monthly_branch_sales[sales_inc_tax] )
