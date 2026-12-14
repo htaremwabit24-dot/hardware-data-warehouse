@@ -54,6 +54,11 @@ const ACTIONS = {
       return [year, branch];
     },
   },
+  customerSegments: {
+    sql: `SELECT customer_type, segment, loyalty_member, customers,
+                 transactions, sales_lines, sales_inc_tax, avg_basket_inc_tax
+          FROM dw.vw_customer_segment_summary ORDER BY sales_inc_tax DESC`,
+  },
   supplierPerformance: {
     sql: `SELECT supplier_id, supplier_name, city, country, payment_terms_days,
                  supplier_rating, purchase_lines, purchase_orders,
