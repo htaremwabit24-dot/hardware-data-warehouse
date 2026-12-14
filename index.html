@@ -43,7 +43,7 @@
 <body>
 <header>
   <h1>Hardware Business Data Warehouse</h1>
-  <div class="sub">6 branches &middot; 10 years (2016&ndash;2025) &middot; OLAP dashboard served by Vercel functions over the warehouse views &amp; data marts</div>
+  <div class="sub">6 branches &middot; 10 years (<span id="k-range">2016&ndash;2025</span>) &middot; OLAP dashboard served by Vercel functions over the warehouse views &amp; data marts</div>
 </header>
 <main>
   <div id="error"></div>
@@ -238,6 +238,10 @@
       if (!health.ok) throw new Error(health.error || 'health check failed');
       document.getElementById('k-branches').textContent = health.branches;
       document.getElementById('k-lines').textContent = fmt(health.sales_lines);
+      const rangeEl = document.getElementById('k-range');
+      if (rangeEl && health.first_date && health.last_date) {
+        rangeEl.textContent = health.first_date + ' to ' + health.last_date;
+      }
 
       const [branches, yearly, categories, stock] = await Promise.all([
         get('branchSummary'), get('yearlyTrend'), get('category'), get('inventoryProblems')
