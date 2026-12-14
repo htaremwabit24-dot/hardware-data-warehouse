@@ -4,6 +4,27 @@
 // no SQL is ever built from raw request text.
 const { query } = require('./_db');
 
+// Shared branch selector for the per-branch product-preference actions:
+// BR001..BR006 or ALL (default), validated exactly like monthlyBranch.
+function branchParam(q) {
+  return /^BR00[1-6]$/.test((q && q.branch) || '') ? q.branch : 'ALL';
+}
+
+// Per-branch product aggregates (units sold is the "preference" measure:
+// returns are signed negative rows, so SUM(quantity_sold) is net units).
+const BRANCH_PRODUCT_AGG = `
+  SELECT b.branch_id, b.branch_name, p.product_sku, p.product_name, p.category,
+         COUNT(*) AS sales_lines,
+         SUM(f.quantity_sold) AS net_quantity,
+         SUM(f.sales_inc_tax) AS sales_inc_tax,
+         SUM(f.profit_amount) AS profit_amount
+  FROM dw.fact_sales f
+  JOIN dw.dim_branch b USING (branch_key)
+  JOIN dw.dim_product p USING (product_key)
+  WHERE p.product_sku <> 'UNKNOWN' AND b.branch_id <> 'UNKNOWN'
+    AND ($1 = 'ALL' OR b.branch_id = $1)
+  GROUP BY 1, 2, 3, 4, 5`;
+
 const ACTIONS = {
   branchSummary: {
     sql: `SELECT branch_id, branch_name, city, region, transactions,
@@ -53,6 +74,51 @@ const ACTIONS = {
       const branch = /^BR00[1-6]$/.test(q.branch || '') ? q.branch : 'ALL';
       return [year, branch];
     },
+  },
+  branchTopProducts: {
+    // Most-bought products per branch: top 5 by net units, with each
+    // product's share of that branch's total units (for pie charts).
+    sql: `WITH agg AS (${BRANCH_PRODUCT_AGG}),
+          ranked AS (
+            SELECT *, ROW_NUMBER() OVER (PARTITION BY branch_id ORDER BY net_quantity DESC, sales_inc_tax DESC) AS qty_rank,
+                   round(net_quantity * 100.0 / NULLIF(SUM(net_quantity) OVER (PARTITION BY branch_id), 0), 2) AS qty_share_pct
+            FROM agg)
+          SELECT branch_id, branch_name, qty_rank, product_sku, product_name, category,
+                 sales_lines, net_quantity, sales_inc_tax, profit_amount, qty_share_pct
+          FROM ranked WHERE qty_rank <= 5
+          ORDER BY branch_id, qty_rank`,
+    params: (q) => [branchParam(q)],
+  },
+  branchLeastProducts: {
+    // Least-bought products per branch: bottom 5 by net units among
+    // products that have sold at least once in that branch.
+    sql: `WITH agg AS (${BRANCH_PRODUCT_AGG}),
+          ranked AS (
+            SELECT *, ROW_NUMBER() OVER (PARTITION BY branch_id ORDER BY net_quantity ASC, sales_lines ASC) AS qty_rank,
+                   round(net_quantity * 100.0 / NULLIF(SUM(net_quantity) OVER (PARTITION BY branch_id), 0), 2) AS qty_share_pct
+            FROM agg)
+          SELECT branch_id, branch_name, qty_rank, product_sku, product_name, category,
+                 sales_lines, net_quantity, sales_inc_tax, profit_amount, qty_share_pct
+          FROM ranked WHERE qty_rank <= 5
+          ORDER BY branch_id, net_quantity ASC`,
+    params: (q) => [branchParam(q)],
+  },
+  branchCategoryShare: {
+    // Category revenue share within each branch (for per-branch pie charts).
+    sql: `WITH agg AS (
+            SELECT b.branch_id, b.branch_name, p.category,
+                   SUM(f.sales_inc_tax) AS sales_inc_tax,
+                   SUM(f.profit_amount) AS profit_amount,
+                   SUM(f.quantity_sold) AS net_quantity
+            FROM dw.fact_sales f
+            JOIN dw.dim_branch b USING (branch_key)
+            JOIN dw.dim_product p USING (product_key)
+            WHERE b.branch_id <> 'UNKNOWN' AND ($1 = 'ALL' OR b.branch_id = $1)
+            GROUP BY 1, 2, 3)
+          SELECT branch_id, branch_name, category, sales_inc_tax, profit_amount, net_quantity,
+                 round(sales_inc_tax * 100.0 / NULLIF(SUM(sales_inc_tax) OVER (PARTITION BY branch_id), 0), 2) AS revenue_share_pct
+          FROM agg ORDER BY branch_id, sales_inc_tax DESC`,
+    params: (q) => [branchParam(q)],
   },
   monthlyCategory: {
     // Roll-up of the OLAP cube slice: year x category totals from the MV.
