@@ -89,6 +89,38 @@ const ACTIONS = {
           ORDER BY branch_id, qty_rank`,
     params: (q) => [branchParam(q)],
   },
+  branchProducts: {
+    // Every product sold in the selected branch, ranked by net units.
+    sql: `SELECT branch_id, branch_name, product_sku, product_name, category,
+                 sales_lines, net_quantity, sales_inc_tax, profit_amount
+          FROM (${BRANCH_PRODUCT_AGG}) products
+          WHERE sales_lines > 0
+          ORDER BY net_quantity DESC, sales_inc_tax DESC, product_name`,
+    params: (q) => [branchParam(q)],
+  },
+  branchDailyTrend: {
+    // Return every calendar day in the year, including no-sale days as zero.
+    sql: `WITH daily_sales AS (
+            SELECT d.full_date, SUM(f.sales_inc_tax) AS sales_inc_tax,
+                   COUNT(DISTINCT f.transaction_id) AS transactions
+            FROM dw.fact_sales f
+            JOIN dw.dim_date d USING (date_key)
+            JOIN dw.dim_branch b USING (branch_key)
+            WHERE b.branch_id = $2 AND d.calendar_year = $1
+            GROUP BY d.full_date
+          )
+          SELECT to_char(d.full_date, 'YYYY-MM-DD') AS sales_date,
+                 COALESCE(s.sales_inc_tax, 0) AS sales_inc_tax,
+                 COALESCE(s.transactions, 0) AS transactions
+          FROM dw.dim_date d
+          LEFT JOIN daily_sales s USING (full_date)
+          WHERE d.calendar_year = $1
+          ORDER BY d.full_date`,
+    params: (q) => [
+      /^20(1[6-9]|2[0-5])$/.test(q.year || '') ? Number(q.year) : 2025,
+      /^BR00[1-6]$/.test(q.branch || '') ? q.branch : 'BR001',
+    ],
+  },
   branchLeastProducts: {
     // Least-bought products per branch: bottom 5 by net units among
     // products that have sold at least once in that branch.

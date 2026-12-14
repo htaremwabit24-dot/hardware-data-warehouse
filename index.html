@@ -300,15 +300,21 @@
     </div>
 
     <section>
-      <h2>Product preference by branch &mdash; most &amp; least bought</h2>
+      <h2>Branch details &mdash; products sold &amp; daily sales trends</h2>
       <p class="muted">Ranked by net units sold over all 10 years (2016&ndash;2025) in <span
           id="pref-branch-name">&ndash;</span>.
         &ldquo;Least bought&rdquo; means the lowest units among products that sold at least once in that branch
-        (products with zero sales there are excluded). Pick a branch to redraw all four charts and the table.</p>
+        (products with zero sales there are excluded). Pick a branch to view its products and daily sales.</p>
       <div class="pref-controls">
         <label for="pref-branch">Branch:</label>
         <select id="pref-branch" aria-label="Select branch for product preference charts"></select>
+        <label for="daily-year">Sales year:</label>
+        <select id="daily-year" aria-label="Select year for daily branch sales trend"></select>
       </div>
+      <section class="chart">
+        <h3>Daily sales trend &mdash; revenue including VAT</h3>
+        <div id="branch-daily-chart" class="muted">Loading&hellip;</div>
+      </section>
       <div class="chart-grid">
         <section class="chart">
           <h3>Most bought products &mdash; units sold (Top 5)</h3>
@@ -342,6 +348,24 @@
         <tbody id="pref-body">
           <tr>
             <td colspan="7" class="muted">Loading&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Products sold in this branch</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th class="num">Sales lines</th>
+            <th class="num">Net units sold</th>
+            <th class="num">Revenue inc. VAT</th>
+            <th class="num">Profit</th>
+          </tr>
+        </thead>
+        <tbody id="branch-products-body">
+          <tr>
+            <td colspan="6" class="muted">Loading&hellip;</td>
           </tr>
         </tbody>
       </table>
@@ -516,6 +540,50 @@
         svg.appendChild(svgNode('text', { x: x + width / 2, y: 246, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(d.year)));
       });
     }
+    function renderDailySalesChart(rows, branchLabel, year) {
+      const host = document.getElementById('branch-daily-chart');
+      const data = rows.map(r => ({
+        date: String(r.sales_date),
+        value: Number(r.sales_inc_tax) || 0,
+        transactions: Number(r.transactions) || 0
+      }));
+      if (!data.length) return chartEmpty(host, 'No daily sales data available for this branch and year.');
+      chartReady(host);
+      const svg = chartSvg(host,
+        'Daily revenue trend for ' + branchLabel + ' in ' + year, '0 0 720 300');
+      const left = 72, right = 700, top = 20, bottom = 230;
+      const max = Math.max(...data.map(d => d.value), 1);
+      for (let i = 0; i <= 4; i++) {
+        const y = bottom - (bottom - top) * i / 4;
+        svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
+        svg.appendChild(svgNode('text', { x: left - 10, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
+      }
+      const points = data.map((d, i) => ({
+        x: data.length === 1 ? (left + right) / 2 : left + (right - left) * i / (data.length - 1),
+        y: bottom - (bottom - top) * d.value / max,
+        ...d
+      }));
+      svg.appendChild(svgNode('polyline', {
+        points: points.map(p => p.x + ',' + p.y).join(' '),
+        fill: 'none', stroke: '#f5a524', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+      }));
+      points.forEach((p, i) => {
+        if (p.date.slice(8, 10) === '01') {
+          const month = Number(p.date.slice(5, 7)) - 1;
+          svg.appendChild(svgNode('text', {
+            x: p.x, y: 258, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle'
+          }, new Date(Date.UTC(2020, month, 1)).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })));
+        }
+        if (i % 7 === 0 || i === points.length - 1) {
+          const circle = svgNode('circle', {
+            cx: p.x, cy: p.y, r: 2.5, fill: '#f5a524', stroke: '#1a222c', 'stroke-width': 1
+          });
+          circle.appendChild(svgNode('title', {}, p.date + ': ' + ugx(p.value) +
+            ' · ' + fmt(p.transactions) + ' transactions'));
+          svg.appendChild(circle);
+        }
+      });
+    }
     function renderCategoryChart(rows) {
       const host = document.getElementById('category-chart');
       const data = rows.map(r => ({ name: String(r.category), value: Number(r.sales_inc_tax) || 0 }))
@@ -685,15 +753,24 @@
       ['pref-top-pie', 'pref-category-pie'].forEach(id => chartEmpty(document.getElementById(id), 'Loading…'));
       document.getElementById('pref-body').innerHTML =
         '<tr><td colspan="7" class="muted">Loading…</td></tr>';
+      document.getElementById('branch-products-body').innerHTML =
+        '<tr><td colspan="6" class="muted">Loading…</td></tr>';
       try {
         const suffix = '&branch=' + encodeURIComponent(branchId);
-        const [top, least, cats] = await Promise.all([
+        const [top, least, cats, products] = await Promise.all([
           getAction('branchTopProducts', suffix),
           getAction('branchLeastProducts', suffix),
-          getAction('branchCategoryShare', suffix)
+          getAction('branchCategoryShare', suffix),
+          getAction('branchProducts', suffix)
         ]);
         renderProductBars('pref-top-bars', top, 'No product sales in this branch yet.');
         renderProductBars('pref-least-bars', least, 'No product sales in this branch yet.');
+        document.getElementById('branch-products-body').innerHTML = products.map(r =>
+          '<tr><td>' + r.product_name + '</td><td>' + r.category + '</td><td class="num">' +
+          fmt(r.sales_lines) + '</td><td class="num">' + fmt(r.net_quantity) +
+          '</td><td class="num">' + ugx(r.sales_inc_tax) + '</td><td class="num">' +
+          ugx(r.profit_amount) + '</td></tr>'
+        ).join('') || '<tr><td colspan="6" class="muted">No products sold in this branch.</td></tr>';
 
         // Pie of the Top 5's share of ALL units in the branch: slice values
         // are qty_share_pct, plus an "All other products" remainder slice.
@@ -737,6 +814,22 @@
           chartEmpty(document.getElementById(id), 'Could not load: ' + e.message));
         document.getElementById('pref-body').innerHTML =
           '<tr><td colspan="7" class="muted">Could not load product preference: ' + e.message + '</td></tr>';
+        document.getElementById('branch-products-body').innerHTML =
+          '<tr><td colspan="6" class="muted">Could not load products: ' + e.message + '</td></tr>';
+      }
+    }
+    async function loadBranchDailyTrend(branchId, year) {
+      const host = document.getElementById('branch-daily-chart');
+      chartEmpty(host, 'Loading daily sales…');
+      const branchSelect = document.getElementById('pref-branch');
+      const option = branchSelect.querySelector('option[value="' + branchId + '"]');
+      const branchLabel = option ? option.textContent : branchId;
+      try {
+        const rows = await getAction('branchDailyTrend',
+          '&branch=' + encodeURIComponent(branchId) + '&year=' + encodeURIComponent(year));
+        renderDailySalesChart(rows, branchLabel, year);
+      } catch (e) {
+        chartEmpty(host, 'Could not load daily sales: ' + e.message);
       }
     }
     async function init() {
@@ -772,17 +865,33 @@
         ).join('');
 
         const prefSel = document.getElementById('pref-branch');
-        branches.forEach(b => {
+        const branchOptions = branches.slice().sort((a, b) => a.branch_id.localeCompare(b.branch_id));
+        branchOptions.forEach(b => {
           const o = document.createElement('option');
           o.value = b.branch_id;
           o.textContent = b.branch_name + ' (' + b.branch_id + ')';
           prefSel.appendChild(o);
         });
-        const initialBranch = branches.some(b => b.branch_id === 'BR001')
+        const initialBranch = branchOptions.some(b => b.branch_id === 'BR001')
           ? 'BR001' : (branches[0] && branches[0].branch_id) || 'BR001';
         prefSel.value = initialBranch;
-        prefSel.addEventListener('change', () => loadProductPreference(prefSel.value));
+        const yearSelect = document.getElementById('daily-year');
+        const firstYear = Number(String(health.first_date).slice(0, 4));
+        const lastYear = Number(String(health.last_date).slice(0, 4));
+        for (let year = firstYear; year <= lastYear; year++) {
+          const option = document.createElement('option');
+          option.value = String(year);
+          option.textContent = String(year);
+          yearSelect.appendChild(option);
+        }
+        yearSelect.value = String(lastYear);
+        prefSel.addEventListener('change', () => {
+          loadProductPreference(prefSel.value);
+          loadBranchDailyTrend(prefSel.value, yearSelect.value);
+        });
+        yearSelect.addEventListener('change', () => loadBranchDailyTrend(prefSel.value, yearSelect.value));
         await loadProductPreference(initialBranch);
+        await loadBranchDailyTrend(initialBranch, yearSelect.value);
 
         document.getElementById('yearly-body').innerHTML = yearly.map(r =>
           '<tr><td>' + r.calendar_year + '</td><td class="num">' + fmt(r.transactions) +

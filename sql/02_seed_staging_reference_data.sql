@@ -13,12 +13,12 @@
 -- ---- Six branches ----------------------------------------------------
 INSERT INTO staging.branch_src
     (branch_id, branch_name, city, region, address, manager_name, phone, email, opening_date) VALUES
- ('BR001','Kampala Road (Head Office)','Kampala','Central',  'Plot 12 Kampala Road','David Kato',        '+256 414 000 001','kampala@hardwareshop.example','2009-03-02'),
- ('BR002','Ntinda Branch',             'Kampala','Central',  'Ntinda Shopping Centre, Plot 4','Peter Mugisha','+256 414 000 002','ntinda@hardwareshop.example','2011-06-12'),
- ('BR003','Mukono Branch',             'Mukono', 'Central',  'Mukono Town, Main Street','Samuel Wasswa',  '+256 414 000 003','mukono@hardwareshop.example','2012-01-20'),
- ('BR004','Jinja Branch',              'Jinja',  'Eastern',  'Jinja Main Street, Plot 27','Joseph Okello', '+256 414 000 004','jinja@hardwareshop.example','2013-09-07'),
- ('BR005','Mbarara Branch',            'Mbarara','Western',  'High Street, Mbarara Town','Kenneth Tumusiime','+256 414 000 005','mbarara@hardwareshop.example','2014-11-15'),
- ('BR006','Gulu Branch',               'Gulu',   'Northern', 'Gulu Main Street, Plot 9','Robert Lugoloobi','+256 414 000 006','gulu@hardwareshop.example','2015-04-25');
+ ('BR001','Mbarara Branch',  'Mbarara',  'Western','High Street, Mbarara Town','David Kato',       '+256 414 000 001','mbarara@hardwareshop.example','2009-03-02'),
+ ('BR002','Ntungamo Branch', 'Ntungamo', 'Western','Ntungamo Town Centre',     'Peter Mugisha',    '+256 414 000 002','ntungamo@hardwareshop.example','2011-06-12'),
+ ('BR003','Sheema Branch',   'Sheema',   'Western','Sheema Town Centre',       'Samuel Wasswa',    '+256 414 000 003','sheema@hardwareshop.example','2012-01-20'),
+ ('BR004','Kabale Branch',   'Kabale',   'Western','Kabale Main Street',       'Joseph Okello',    '+256 414 000 004','kabale@hardwareshop.example','2013-09-07'),
+ ('BR005','Ibanda Branch',   'Ibanda',   'Western','Ibanda Town Centre',       'Kenneth Tumusiime','+256 414 000 005','ibanda@hardwareshop.example','2014-11-15'),
+ ('BR006','Isingiro Branch', 'Isingiro', 'Western','Isingiro Town Centre',     'Robert Lugoloobi', '+256 414 000 006','isingiro@hardwareshop.example','2015-04-25');
 
 -- ---- Payment methods & sales channels --------------------------------
 INSERT INTO staging.payment_method_src (payment_code, payment_name) VALUES

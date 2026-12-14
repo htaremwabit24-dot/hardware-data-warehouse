@@ -7,8 +7,8 @@ API reference: [`docs/API.md`](docs/API.md) ·
 Power BI report guide: [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md)
 
 A PostgreSQL star-schema warehouse for a hardware shop with **six branches**
-(BR001 Kampala Road HQ, BR002 Ntinda, BR003 Mukono, BR004 Jinja, BR005 Mbarara,
-BR006 Gulu), holding **10 years of records (2016-2025)**:
+(BR001 Mbarara, BR002 Ntungamo, BR003 Sheema, BR004 Kabale, BR005 Ibanda,
+BR006 Isingiro), holding **10 years of records (2016-2025)**:
 
 | Object | Rows (verified seed) |
 |---|---|
@@ -151,14 +151,15 @@ Refreshing OLAP/marts after new data lands: `CALL etl.refresh_olap_mv(); CALL et
 in a SQL console, or `POST /api/refresh` with header `x-refresh-secret`
 (Vercel Cron can call it on a schedule; the endpoint is disabled without the secret).
 
-The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its existing branch and detail tables.
-It also has a per-branch **product preference** section (branch selector, all 10 years, ranked by net units sold): bar graphs of the most-bought (Top 5) and least-bought (Bottom 5, among products sold at least once there) products in the selected branch, a pie of the Top 5's share of that branch's units (plus “All other products”), a pie of category revenue share in the branch, and a combined most/least comparison table. Backed by the `branchTopProducts` / `branchLeastProducts` / `branchCategoryShare` API actions and `dw.vw_branch_product_performance` (SQL Q24–Q26 in `sql/08_bi_queries.sql`).
+The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its branch and detail tables.
+The branch selector provides the selected branch's daily revenue trend by year, a complete products-sold table, and product preference charts: most-bought (Top 5) and least-bought (Bottom 5, among products sold at least once), the Top 5 share of units, category revenue share, and a most/least comparison table. Backed by the `branchDailyTrend`, `branchProducts`, `branchTopProducts`, `branchLeastProducts`, and `branchCategoryShare` API actions.
 The same graphs are generated in **Power BI Desktop** from `powerbi/data/*.csv` (`dw.vw_powerbi_*` views in `sql/12_powerbi_datasets.sql`, DAX in `powerbi/measures.dax`) — build steps in [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md).
 
 API endpoints: `GET /api/health`, `GET /api/version`,
 `GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`
 and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001` plus per-branch product preference
-`branchTopProducts|branchLeastProducts|branchCategoryShare` (each takes `&branch=BR001`, default ALL),
+`branchTopProducts|branchLeastProducts|branchCategoryShare|branchProducts` (each takes `&branch=BR001`, default ALL),
+`branchDailyTrend` (takes `&branch=BR001&year=2025`),
 `POST /api/refresh` (secret-protected). Full reference: [`docs/API.md`](docs/API.md).
 
 ### Hosting blockers deliberately removed

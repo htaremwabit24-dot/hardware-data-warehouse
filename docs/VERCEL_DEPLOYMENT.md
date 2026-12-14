@@ -53,7 +53,7 @@ Quick sanity check in the Neon SQL editor:
 
 ```sql
 SELECT * FROM dw.vw_branch_performance_summary ORDER BY revenue_rank;
--- expect 6 branches: BR001 Kampala Road HQ … BR006 Gulu
+-- expect 6 branches: BR001 Mbarara … BR006 Isingiro
 ```
 
 ## Step 3 — Import the repo into Vercel
@@ -103,6 +103,7 @@ auto-deploys). Env-var changes only apply to *new* deployments, hence the redepl
    Other actions: `yearlyTrend`, `category`, `topProducts`, `rollup`, `monthlyBranch&year=2025&branch=BR001`,
    `supplierPerformance`, `customerSegments`, `paymentChannelMix`, `monthlyCategory`,
    `branchTopProducts&branch=BR001`, `branchLeastProducts&branch=BR001`, `branchCategoryShare&branch=BR001`,
+   `branchProducts&branch=BR001`, `branchDailyTrend&branch=BR001&year=2025`,
    `inventoryProblems`, `metadata`. See `docs/API.md`.
 5. Refresh test (optional, proves `REFRESH_SECRET` works):
    `POST /api/refresh` with header `x-refresh-secret: <your secret>` → `{"ok":true,…}`.

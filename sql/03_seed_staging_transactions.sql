@@ -12,7 +12,7 @@ SELECT setseed(0.42);
 
 -- ---------------------------------------------------------------------
 -- Sales: year-weighted transaction headers, then 1-4 lines each.
--- Branch weights: BR001 28%, BR002 20%, BR003 16%, BR004 14%, BR005 12%, BR006 10%
+-- Branch weights: Mbarara 28%, Ntungamo 20%, Sheema 16%, Kabale 14%, Ibanda 12%, Isingiro 10%
 -- Year weights:   2016:4% 2017:6% 2018:7% 2019:8% 2020:9% 2021:10%
 --                 2022:11% 2023:12% 2024:14% 2025:19%   (cumulative below)
 -- ---------------------------------------------------------------------
