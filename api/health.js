@@ -17,6 +17,8 @@ module.exports = async (req, res) => {
     const r = rows[0];
     res.status(200).json({
       ok: true,
+      service: 'hardware-data-warehouse',
+      checked_at: new Date().toISOString(),
       branches: Number(r.branches),
       sales_lines: Number(r.sales_lines),
       purchase_lines: Number(r.purchase_lines),
