@@ -136,3 +136,20 @@ role-playing (`dim_date` x3 roles) · parent-child (`dim_employee.manager_key`).
 Data marts (`mart_sales`, `mart_inventory`, `mart_purchasing`, `mart_finance`)
 are dependent marts: aggregate tables keyed to the same conformed
 `dw.dim_*` surrogate keys, so every mart reconciles with the core warehouse.
+
+## Deployment topology (GitHub → Vercel → Neon)
+
+```mermaid
+flowchart LR
+    DEV["Developer<br/>git push main"] --> GH["GitHub repo<br/>htaremwabit24-dot/<br/>hardware-data-warehouse"]
+    GH -->|auto-deploy on push| VC["Vercel project<br/>index.html (static)<br/>api/*.js (functions, 60s)"]
+    VC -->|"DATABASE_URL<br/>(pooled, sslmode=require)"| NEON[("Neon PostgreSQL<br/>hardware_dw: dw / staging /<br/>etl / meta / marts")]
+    MIG["npm run migrate<br/>(local, one-off load)"] -->|"DIRECT_URL (unpooled)"| NEON
+    NEON --> VC
+    VC --> USER["Browser dashboard"]
+```
+
+Vercel hosts functions only — the database stays in Neon. Local `npm run migrate`
+(`scripts/migrate.mjs`) loads the warehouse once via the direct connection;
+the deployed functions then read through the pooled connection. Full steps:
+`docs/VERCEL_DEPLOYMENT.md`; endpoints: `docs/API.md`.
