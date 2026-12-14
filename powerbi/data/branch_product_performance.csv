@@ -1,0 +1,289 @@
+branch_id,branch_name,city,region,product_sku,product_name,category,subcategory,sales_lines,transactions,net_quantity,sales_ex_tax,sales_inc_tax,profit_amount,margin_pct,qty_rank_in_branch,is_top5_by_units,is_bottom5_by_units,qty_share_pct_of_branch,revenue_share_pct_of_branch
+BR001,Kampala Road (Head Office),Kampala,Central,HW-T005,Tape Measure 5m,Power & Hand Tools,Measuring,595,587,1907,38139133.83,45004177.95,17304244.28,45.37136149219149689300,1,t,f,2.50,0.76
+BR001,Kampala Road (Head Office),Kampala,Central,HW-H003,Nails 4 inch 1kg,Hardware & Fittings,Fasteners,538,534,1879,15687183.37,18510876.27,6200517.46,39.52600867698023217500,2,t,f,2.46,0.31
+BR001,Kampala Road (Head Office),Kampala,Central,HW-PT003,Primer Undercoat 20L,Paints & Finishes,Paint,562,550,1823,243047941.73,286796571.28,97393455.50,40.07170552721388808300,3,t,f,2.39,4.87
+BR001,Kampala Road (Head Office),Kampala,Central,HW-S002,Work Gloves Pair,Safety & PPE,Hand Protection,563,552,1758,20621996.97,24333956.45,9397524.06,45.57038813297818072600,4,t,f,2.30,0.41
+BR001,Kampala Road (Head Office),Kampala,Central,HW-E005,Extension Socket 4-gang,Electrical,Sockets,532,525,1740,42417567.83,50052730.13,18073032.14,42.60742202955298486300,5,t,f,2.28,0.85
+BR001,Kampala Road (Head Office),Kampala,Central,HW-PT002,Gloss Paint Blue 4L,Paints & Finishes,Paint,539,537,1686,106936887.27,126185527.01,43131787.35,40.33387211009662671700,6,f,f,2.21,2.14
+BR001,Kampala Road (Head Office),Kampala,Central,HW-B004,Roofing Sheet 32g x 3m,Building Materials,Roofing,505,498,1677,84733245.41,99985229.56,33672643.46,39.73958898548932613100,7,f,f,2.19,1.70
+BR001,Kampala Road (Head Office),Kampala,Central,HW-E006,Wall Switch Double,Electrical,Switches,553,542,1677,22789372.56,26891459.52,10234013.49,44.90695592015895324900,8,f,f,2.19,0.46
+BR001,Kampala Road (Head Office),Kampala,Central,HW-B006,Concrete Admixture 1L,Building Materials,Admixtures,548,544,1673,38656855.97,45615090.06,15033191.00,38.88880930116676532200,9,f,f,2.19,0.77
+BR001,Kampala Road (Head Office),Kampala,Central,HW-PT004,Paint Roller Set,Paints & Finishes,Accessories,514,504,1668,37443215.78,44182994.68,16149653.47,43.13105360631500759400,10,f,f,2.18,0.75
+BR001,Kampala Road (Head Office),Kampala,Central,HW-B005,Building Sand,Building Materials,Aggregates,513,505,1665,88404995.14,104317894.14,28757817.09,32.52962917362137643600,11,f,f,2.18,1.77
+BR001,Kampala Road (Head Office),Kampala,Central,HW-P003,Ball Valve 1/2 inch,Plumbing & Sanitation,Valves,529,526,1661,36631252.20,43224877.66,15779448.65,43.07646531941378733400,12,f,f,2.17,0.73
+BR001,Kampala Road (Head Office),Kampala,Central,HW-B001,Cement 50kg Bag,Building Materials,Cement,518,512,1653,49906198.91,58889314.71,7492445.97,15.01305676176971739600,13,f,f,2.16,1.00
+BR001,Kampala Road (Head Office),Kampala,Central,HW-H001,Door Hinges Pair,Hardware & Fittings,Hinges,531,523,1652,26675856.02,31477510.11,11135528.49,41.74384687655845280000,14,f,f,2.16,0.53
+BR001,Kampala Road (Head Office),Kampala,Central,HW-P002,Copper Pipe 15mm x 3m,Plumbing & Sanitation,Pipes,540,531,1649,159399001.02,188090821.17,65043694.04,40.80558449161101273300,15,f,f,2.16,3.19
+BR001,Kampala Road (Head Office),Kampala,Central,HW-G002,Garden Spade,Garden & Outdoor,Hand Tools,532,527,1640,53149260.93,62716127.86,22255159.59,41.87294272880117733000,16,f,f,2.15,1.06
+BR001,Kampala Road (Head Office),Kampala,Central,HW-H006,Tower Bolt 8 inch,Hardware & Fittings,Door Fittings,518,508,1636,20114154.69,23734702.65,8477333.78,42.14611009337922119800,17,f,f,2.14,0.40
+BR001,Kampala Road (Head Office),Kampala,Central,HW-G004,Wheelbarrow,Garden & Outdoor,Equipment,532,526,1628,180385586.25,212854991.91,72336961.98,40.10129827099752544700,18,f,f,2.13,3.61
+BR001,Kampala Road (Head Office),Kampala,Central,HW-E002,LED Bulb 9W,Electrical,Lighting,533,523,1628,18745625.65,22119838.33,7929204.28,42.29895778378568015400,19,f,f,2.13,0.38
+BR001,Kampala Road (Head Office),Kampala,Central,HW-P001,PVC Pipe 110mm x 4m,Plumbing & Sanitation,Pipes,567,558,1626,80111201.75,94531218.05,32303185.35,40.32293193005309023500,20,f,f,2.13,1.60
+BR001,Kampala Road (Head Office),Kampala,Central,HW-T006,Screwdriver Set 12 piece,Power & Hand Tools,Hand Tools,540,531,1608,66576297.90,78560031.65,30407031.59,45.67245784028492818900,21,f,f,2.10,1.33
+BR001,Kampala Road (Head Office),Kampala,Central,HW-G001,Garden Hose 15m,Garden & Outdoor,Irrigation,527,521,1607,69720176.81,82269808.70,28441285.50,40.79347873357752604900,22,f,f,2.10,1.40
+BR001,Kampala Road (Head Office),Kampala,Central,HW-S005,Dust Mask Pack of 10,Safety & PPE,Respiratory,536,525,1604,24369908.54,28756492.11,9434971.58,38.71566265631951362300,23,f,f,2.10,0.49
+BR001,Kampala Road (Head Office),Kampala,Central,HW-P004,Ceramic Wash Basin,Plumbing & Sanitation,Sanitaryware,509,505,1597,302993874.16,357532771.44,124041352.56,40.93856778586166779800,24,f,f,2.09,6.07
+BR001,Kampala Road (Head Office),Kampala,Central,HW-B003,Concrete Block 6 inch,Building Materials,Masonry,500,494,1595,9248883.53,10913682.56,3588204.93,38.79608731541676144300,25,f,f,2.09,0.19
+BR001,Kampala Road (Head Office),Kampala,Central,HW-PT006,Waterproof Sealant 5L,Paints & Finishes,Sealants,523,510,1589,79415502.14,93710292.48,32188633.02,40.53192657934127620200,26,f,f,2.08,1.59
+BR001,Kampala Road (Head Office),Kampala,Central,HW-PT001,Emulsion Paint White 20L,Paints & Finishes,Paint,504,494,1574,306454641.84,361616477.36,122870941.87,40.09433211135725964200,27,f,f,2.06,6.14
+BR001,Kampala Road (Head Office),Kampala,Central,HW-H004,Wood Screws Box 500 piece,Hardware & Fittings,Fasteners,514,507,1569,31057386.52,36647716.18,12720535.18,40.95816359759816648000,28,f,f,2.05,0.62
+BR001,Kampala Road (Head Office),Kampala,Central,HW-H005,Door Handle Set,Hardware & Fittings,Door Fittings,499,490,1543,57134681.50,67418924.16,23194817.45,40.59673886516721021700,29,f,f,2.02,1.14
+BR001,Kampala Road (Head Office),Kampala,Central,HW-T003,Angle Grinder 100mm,Power & Hand Tools,Power Tools,521,511,1542,198078895.75,233733097.06,82313611.71,41.55597263319254948900,30,f,f,2.02,3.97
+BR001,Kampala Road (Head Office),Kampala,Central,HW-T004,Adjustable Wrench Set 8 inch,Power & Hand Tools,Hand Tools,519,512,1540,91095864.50,107493120.04,39269942.52,43.10837021586199448200,31,f,f,2.02,1.82
+BR001,Kampala Road (Head Office),Kampala,Central,HW-B002,Clay Brick,Building Materials,Masonry,509,500,1536,959144.87,1131791.01,407969.14,42.53467362026343319800,32,f,f,2.01,0.02
+BR001,Kampala Road (Head Office),Kampala,Central,HW-PT005,Paint Brush Set 6 piece,Paints & Finishes,Accessories,515,504,1533,26162749.83,30872044.78,11002423.15,42.05377195245687979700,33,f,f,2.01,0.52
+BR001,Kampala Road (Head Office),Kampala,Central,HW-T002,Cordless Drill Driver 18V,Power & Hand Tools,Power Tools,485,483,1532,339394243.98,400485208.00,139216171.76,41.01901379570945309200,34,f,f,2.00,6.80
+BR001,Kampala Road (Head Office),Kampala,Central,HW-G005,Pruning Shears,Garden & Outdoor,Hand Tools,519,512,1532,33780212.21,39860650.53,14141589.69,41.86353123564347199800,35,f,f,2.00,0.68
+BR001,Kampala Road (Head Office),Kampala,Central,HW-H002,Padlock 50mm,Hardware & Fittings,Security,501,497,1530,28921499.39,34127369.30,11671217.49,40.35481470934899547800,36,f,f,2.00,0.58
+BR001,Kampala Road (Head Office),Kampala,Central,HW-S004,Reflective Jacket,Safety & PPE,High Visibility,546,538,1521,55576083.80,65579779.08,22342533.67,40.20170573803546769500,37,f,f,1.99,1.11
+BR001,Kampala Road (Head Office),Kampala,Central,HW-G006,Electric Lawn Mower,Garden & Outdoor,Equipment,529,520,1493,617399033.88,728530860.07,244965301.73,39.67698170671455537900,38,f,f,1.95,12.37
+BR001,Kampala Road (Head Office),Kampala,Central,HW-E003,Circuit Breaker 32A,Electrical,Protection,502,496,1488,46505513.55,54876506.03,19520165.33,41.97387328926722496100,39,f,f,1.95,0.93
+BR001,Kampala Road (Head Office),Kampala,Central,HW-S003,Safety Boots Size 42,Safety & PPE,Footwear,520,512,1483,129554302.75,152874077.29,51858600.33,40.02846623324519416600,40,f,f,1.94,2.59
+BR001,Kampala Road (Head Office),Kampala,Central,HW-E001,Copper Cable 2.5mm2 x 100m,Electrical,Cables,494,490,1472,370827542.33,437576500.04,153883733.11,41.49738504942511237100,41,f,f,1.93,7.43
+BR001,Kampala Road (Head Office),Kampala,Central,HW-P005,Shower Head Set,Plumbing & Sanitation,Sanitaryware,480,474,1457,68117792.45,80378995.18,28689454.62,42.11741688643052906200,42,f,f,1.91,1.36
+BR001,Kampala Road (Head Office),Kampala,Central,HW-S006,Ear Muffs,Safety & PPE,Hearing Protection,516,509,1451,35929345.28,42396627.48,15376611.16,42.79680311502742751900,43,f,f,1.90,0.72
+BR001,Kampala Road (Head Office),Kampala,Central,HW-S001,Safety Helmet,Safety & PPE,Head Protection,513,509,1444,41931103.90,49478702.47,17214546.11,41.05435943459623537400,44,f,t,1.89,0.84
+BR001,Kampala Road (Head Office),Kampala,Central,HW-E004,Distribution Board 12-way,Electrical,Protection,504,501,1439,133672828.55,157733937.87,55309684.03,41.37690855349226467800,45,f,t,1.88,2.68
+BR001,Kampala Road (Head Office),Kampala,Central,HW-T001,Claw Hammer 16oz,Power & Hand Tools,Hand Tools,524,517,1415,35003446.99,41304067.50,14933975.78,42.66430041666019361400,46,f,t,1.85,0.70
+BR001,Kampala Road (Head Office),Kampala,Central,HW-P006,Water Pump 0.5 HP,Plumbing & Sanitation,Pumps,526,519,1407,395042674.85,466150356.36,159717885.49,40.43053970071608328200,47,f,t,1.84,7.91
+BR001,Kampala Road (Head Office),Kampala,Central,HW-G003,Hand Saw,Garden & Outdoor,Hand Tools,492,484,1392,34072454.47,40205496.38,14513751.46,42.59673007349388058300,48,f,t,1.82,0.68
+BR002,Ntinda Branch,Kampala,Central,HW-P004,Ceramic Wash Basin,Plumbing & Sanitation,Sanitaryware,400,396,1393,265613550.00,313423988.93,107728089.47,40.55820550947043176100,1,t,f,2.45,7.02
+BR002,Ntinda Branch,Kampala,Central,HW-P003,Ball Valve 1/2 inch,Plumbing & Sanitation,Valves,407,397,1354,30103089.35,35521645.51,12927112.47,42.94281002092564296900,2,t,f,2.38,0.80
+BR002,Ntinda Branch,Kampala,Central,HW-E006,Wall Switch Double,Electrical,Switches,392,388,1337,18177148.57,21449035.43,8117459.67,44.65749750979781973600,3,t,f,2.35,0.48
+BR002,Ntinda Branch,Kampala,Central,HW-PT003,Primer Undercoat 20L,Paints & Finishes,Paint,418,411,1333,176124382.19,207826771.05,71379718.38,40.52801633279642620300,4,t,f,2.34,4.65
+BR002,Ntinda Branch,Kampala,Central,HW-PT002,Gloss Paint Blue 4L,Paints & Finishes,Paint,413,406,1310,82697399.21,97582931.08,33247942.14,40.20433829553803690900,5,t,f,2.30,2.18
+BR002,Ntinda Branch,Kampala,Central,HW-T005,Tape Measure 5m,Power & Hand Tools,Measuring,427,420,1294,26966199.16,31820115.09,12216239.10,45.30204285563839171800,6,f,f,2.27,0.71
+BR002,Ntinda Branch,Kampala,Central,HW-PT006,Waterproof Sealant 5L,Paints & Finishes,Sealants,410,407,1276,64365488.90,75951276.93,26101278.03,40.55166592543352840100,7,f,f,2.24,1.70
+BR002,Ntinda Branch,Kampala,Central,HW-S001,Safety Helmet,Safety & PPE,Head Protection,377,374,1276,37589314.32,44355390.98,15459475.35,41.12731405098958453100,8,f,f,2.24,0.99
+BR002,Ntinda Branch,Kampala,Central,HW-S005,Dust Mask Pack of 10,Safety & PPE,Respiratory,408,400,1272,19301861.84,22776196.98,7430814.25,38.49791440637521421600,9,f,f,2.23,0.51
+BR002,Ntinda Branch,Kampala,Central,HW-E001,Copper Cable 2.5mm2 x 100m,Electrical,Cables,383,378,1265,310275088.76,366124604.70,125887031.46,40.57271628318653679600,10,f,f,2.22,8.20
+BR002,Ntinda Branch,Kampala,Central,HW-B003,Concrete Block 6 inch,Building Materials,Masonry,406,397,1262,7362590.45,8687856.72,2805339.47,38.10261468502570314800,11,f,f,2.22,0.19
+BR002,Ntinda Branch,Kampala,Central,HW-PT005,Paint Brush Set 6 piece,Paints & Finishes,Accessories,378,375,1258,21809715.12,25735463.80,9201204.36,42.18855821533536839700,12,f,f,2.21,0.58
+BR002,Ntinda Branch,Kampala,Central,HW-B002,Clay Brick,Building Materials,Masonry,408,404,1258,771087.82,909883.71,328649.80,42.62157843447715203200,13,f,f,2.21,0.02
+BR002,Ntinda Branch,Kampala,Central,HW-B004,Roofing Sheet 32g x 3m,Building Materials,Roofing,395,391,1255,61249438.22,72274337.15,24119789.68,39.37960964370784722000,14,f,f,2.20,1.62
+BR002,Ntinda Branch,Kampala,Central,HW-E005,Extension Socket 4-gang,Electrical,Sockets,376,369,1252,29851168.41,35224378.88,12859250.64,43.07788044803034227400,15,f,f,2.20,0.79
+BR002,Ntinda Branch,Kampala,Central,HW-E002,LED Bulb 9W,Electrical,Lighting,389,386,1252,14789152.95,17451200.52,6247769.81,42.24562306660030857300,16,f,f,2.20,0.39
+BR002,Ntinda Branch,Kampala,Central,HW-P001,PVC Pipe 110mm x 4m,Plumbing & Sanitation,Pipes,421,411,1241,58901563.49,69503844.90,23723316.27,40.27620807387841378300,17,f,f,2.18,1.56
+BR002,Ntinda Branch,Kampala,Central,HW-T004,Adjustable Wrench Set 8 inch,Power & Hand Tools,Hand Tools,392,385,1235,73297762.44,86491359.75,31417772.89,42.86320870397363797100,18,f,f,2.17,1.94
+BR002,Ntinda Branch,Kampala,Central,HW-B001,Cement 50kg Bag,Building Materials,Cement,389,383,1223,37205638.22,43902653.14,5939819.87,15.96483800352343478800,19,f,f,2.15,0.98
+BR002,Ntinda Branch,Kampala,Central,HW-P005,Shower Head Set,Plumbing & Sanitation,Sanitaryware,369,364,1213,55771557.90,65810438.41,23580418.75,42.28036590313716160300,20,f,f,2.13,1.47
+BR002,Ntinda Branch,Kampala,Central,HW-H001,Door Hinges Pair,Hardware & Fittings,Hinges,412,404,1208,19715384.78,23264154.05,8257807.82,41.88509588905928520300,21,f,f,2.12,0.52
+BR002,Ntinda Branch,Kampala,Central,HW-B006,Concrete Admixture 1L,Building Materials,Admixtures,395,386,1202,26731567.41,31543249.64,10364293.24,38.77173785223991846700,22,f,f,2.11,0.71
+BR002,Ntinda Branch,Kampala,Central,HW-H006,Tower Bolt 8 inch,Hardware & Fittings,Door Fittings,363,357,1197,14436808.65,17035434.17,6189838.92,42.87539628780769356500,23,f,f,2.10,0.38
+BR002,Ntinda Branch,Kampala,Central,HW-P002,Copper Pipe 15mm x 3m,Plumbing & Sanitation,Pipes,357,353,1191,114515283.57,135128034.62,47824909.55,41.76290540359703708700,24,f,f,2.09,3.03
+BR002,Ntinda Branch,Kampala,Central,HW-E003,Circuit Breaker 32A,Electrical,Protection,395,393,1190,39379294.47,46467567.58,16471760.20,41.82847971679265080500,25,f,f,2.09,1.04
+BR002,Ntinda Branch,Kampala,Central,HW-B005,Building Sand,Building Materials,Aggregates,404,396,1189,62238839.04,73441829.96,20299335.99,32.61522275014466593800,26,f,f,2.09,1.64
+BR002,Ntinda Branch,Kampala,Central,HW-G004,Wheelbarrow,Garden & Outdoor,Equipment,351,347,1181,133465712.93,157489541.33,53868856.39,40.36156943038478998800,27,f,f,2.07,3.53
+BR002,Ntinda Branch,Kampala,Central,HW-G002,Garden Spade,Garden & Outdoor,Hand Tools,400,395,1177,37342830.43,44064539.96,15540197.74,41.61494338017698033400,28,f,f,2.07,0.99
+BR002,Ntinda Branch,Kampala,Central,HW-PT001,Emulsion Paint White 20L,Paints & Finishes,Paint,393,391,1171,218705515.34,258072508.13,87060434.71,39.80715098778176062100,29,f,f,2.06,5.78
+BR002,Ntinda Branch,Kampala,Central,HW-T002,Cordless Drill Driver 18V,Power & Hand Tools,Power Tools,377,374,1159,263208689.15,310586253.20,108174621.26,41.09842331168343953600,30,f,f,2.03,6.95
+BR002,Ntinda Branch,Kampala,Central,HW-E004,Distribution Board 12-way,Electrical,Protection,384,379,1143,106269302.66,125397777.11,43472032.83,40.90742269109004803600,31,f,f,2.01,2.81
+BR002,Ntinda Branch,Kampala,Central,HW-G005,Pruning Shears,Garden & Outdoor,Hand Tools,382,379,1138,24612134.88,29042319.21,10312655.00,41.90069268789900277000,32,f,f,2.00,0.65
+BR002,Ntinda Branch,Kampala,Central,HW-T003,Angle Grinder 100mm,Power & Hand Tools,Power Tools,378,371,1135,146463034.58,172826380.86,59955912.79,40.93586682942261894500,33,f,f,1.99,3.87
+BR002,Ntinda Branch,Kampala,Central,HW-G006,Electric Lawn Mower,Garden & Outdoor,Equipment,364,353,1132,464882789.43,548561691.61,184835417.97,39.75957427820237728900,34,f,f,1.99,12.28
+BR002,Ntinda Branch,Kampala,Central,HW-H004,Wood Screws Box 500 piece,Hardware & Fittings,Fasteners,415,407,1129,22541472.33,26598937.17,9269252.62,41.12088369517786507400,35,f,f,1.98,0.60
+BR002,Ntinda Branch,Kampala,Central,HW-PT004,Paint Roller Set,Paints & Finishes,Accessories,336,333,1123,24885744.26,29365178.24,10694102.77,42.97280667305226096500,36,f,f,1.97,0.66
+BR002,Ntinda Branch,Kampala,Central,HW-P006,Water Pump 0.5 HP,Plumbing & Sanitation,Pumps,369,361,1116,292548012.93,345206655.17,117293006.94,40.09359207921385350700,37,f,f,1.96,7.73
+BR002,Ntinda Branch,Kampala,Central,HW-H002,Padlock 50mm,Hardware & Fittings,Security,373,368,1106,20879449.80,24637750.80,8506020.14,40.73871783728707257400,38,f,f,1.94,0.55
+BR002,Ntinda Branch,Kampala,Central,HW-T001,Claw Hammer 16oz,Power & Hand Tools,Hand Tools,398,386,1102,27760981.03,32757957.63,11739908.36,42.28924167814252492200,39,f,f,1.93,0.73
+BR002,Ntinda Branch,Kampala,Central,HW-S006,Ear Muffs,Safety & PPE,Hearing Protection,409,402,1098,27794660.53,32797699.44,11853573.05,42.64694306018207015700,40,f,f,1.93,0.73
+BR002,Ntinda Branch,Kampala,Central,HW-G001,Garden Hose 15m,Garden & Outdoor,Irrigation,359,351,1095,46932593.19,55380460.08,19048405.54,40.58673140622170679600,41,f,f,1.92,1.24
+BR002,Ntinda Branch,Kampala,Central,HW-S003,Safety Boots Size 42,Safety & PPE,Footwear,366,362,1071,92268130.57,108876394.13,36818037.39,39.90330915187198205300,42,f,f,1.88,2.44
+BR002,Ntinda Branch,Kampala,Central,HW-T006,Screwdriver Set 12 piece,Power & Hand Tools,Hand Tools,382,380,1066,42644543.04,50320560.87,19177375.00,44.97029076384259457200,43,f,f,1.87,1.13
+BR002,Ntinda Branch,Kampala,Central,HW-S004,Reflective Jacket,Safety & PPE,High Visibility,407,400,1044,39663962.22,46803475.56,15877768.79,40.03071781364761495600,44,f,t,1.83,1.05
+BR002,Ntinda Branch,Kampala,Central,HW-G003,Hand Saw,Garden & Outdoor,Hand Tools,369,366,1031,25392917.34,29963642.35,10734481.24,42.27352492141810752700,45,f,t,1.81,0.67
+BR002,Ntinda Branch,Kampala,Central,HW-H005,Door Handle Set,Hardware & Fittings,Door Fittings,354,353,1023,38072820.97,44925928.78,15302243.70,40.19204070026124990900,46,f,t,1.80,1.01
+BR002,Ntinda Branch,Kampala,Central,HW-S002,Work Gloves Pair,Safety & PPE,Hand Protection,350,348,1010,11194714.93,13209763.66,5108242.26,45.63083822983958734900,47,f,t,1.77,0.30
+BR002,Ntinda Branch,Kampala,Central,HW-H003,Nails 4 inch 1kg,Hardware & Fittings,Fasteners,368,363,968,8258431.12,9744948.75,3312609.64,40.11185165639548253600,48,f,t,1.70,0.22
+BR003,Mukono Branch,Mukono,Central,HW-B001,Cement 50kg Bag,Building Materials,Cement,321,313,1109,33529502.44,39564812.95,5185313.46,15.46492814582905573200,1,t,f,2.56,1.18
+BR003,Mukono Branch,Mukono,Central,HW-B003,Concrete Block 6 inch,Building Materials,Masonry,336,329,1045,5900176.80,6962208.69,2279428.09,38.63321671987863143400,2,t,f,2.42,0.21
+BR003,Mukono Branch,Mukono,Central,HW-PT001,Emulsion Paint White 20L,Paints & Finishes,Paint,284,281,1044,192313246.79,226929631.15,76667522.71,39.86596034838854170600,3,t,f,2.41,6.75
+BR003,Mukono Branch,Mukono,Central,HW-PT002,Gloss Paint Blue 4L,Paints & Finishes,Paint,344,338,1044,66819631.52,78847165.17,27027378.57,40.44826042165519562300,4,t,f,2.41,2.34
+BR003,Mukono Branch,Mukono,Central,HW-P006,Water Pump 0.5 HP,Plumbing & Sanitation,Pumps,311,308,1040,286519105.71,338092544.77,115572551.24,40.33676949870722811300,5,t,f,2.41,10.05
+BR003,Mukono Branch,Mukono,Central,HW-E005,Extension Socket 4-gang,Electrical,Sockets,330,325,1032,25287135.51,29838819.92,10927171.09,43.21237209995083385400,6,f,f,2.39,0.89
+BR003,Mukono Branch,Mukono,Central,HW-B002,Clay Brick,Building Materials,Masonry,287,282,1021,645312.79,761469.10,279988.89,43.38808936360923514300,7,f,f,2.36,0.02
+BR003,Mukono Branch,Mukono,Central,HW-T004,Adjustable Wrench Set 8 inch,Power & Hand Tools,Hand Tools,312,310,1007,58418525.33,68933859.86,24834989.36,42.51218122968664810000,8,f,f,2.33,2.05
+BR003,Mukono Branch,Mukono,Central,HW-S004,Reflective Jacket,Safety & PPE,High Visibility,325,320,999,37226688.18,43927491.94,15219602.76,40.88357977591118609100,9,f,f,2.31,1.31
+BR003,Mukono Branch,Mukono,Central,HW-S005,Dust Mask Pack of 10,Safety & PPE,Respiratory,299,293,995,15329884.63,18089263.91,5968881.27,38.93624390570511423300,10,f,f,2.30,0.54
+BR003,Mukono Branch,Mukono,Central,HW-H004,Wood Screws Box 500 piece,Hardware & Fittings,Fasteners,284,279,989,20169129.10,23799572.34,8349902.11,41.39941823268908522200,11,f,f,2.29,0.71
+BR003,Mukono Branch,Mukono,Central,HW-H006,Tower Bolt 8 inch,Hardware & Fittings,Door Fittings,321,315,987,12316884.23,14533923.40,5231354.05,42.47303094120257067600,12,f,f,2.28,0.43
+BR003,Mukono Branch,Mukono,Central,HW-P002,Copper Pipe 15mm x 3m,Plumbing & Sanitation,Pipes,299,292,981,95719723.45,112949273.63,39323533.00,41.08195425422533437100,13,f,f,2.27,3.36
+BR003,Mukono Branch,Mukono,Central,HW-S006,Ear Muffs,Safety & PPE,Hearing Protection,306,301,979,23985353.24,28302716.82,10118547.49,42.18636010382142698000,14,f,f,2.26,0.84
+BR003,Mukono Branch,Mukono,Central,HW-S003,Safety Boots Size 42,Safety & PPE,Footwear,312,306,974,83959595.48,99072322.59,32772619.12,39.03379826050586398100,15,f,f,2.25,2.95
+BR003,Mukono Branch,Mukono,Central,HW-PT006,Waterproof Sealant 5L,Paints & Finishes,Sealants,307,304,955,46965033.83,55418739.90,19054029.95,40.57067225581087162600,16,f,f,2.21,1.65
+BR003,Mukono Branch,Mukono,Central,HW-G005,Pruning Shears,Garden & Outdoor,Hand Tools,298,291,946,20244901.26,23888983.58,8491379.21,41.94329772690627585700,17,f,f,2.19,0.71
+BR003,Mukono Branch,Mukono,Central,HW-P005,Shower Head Set,Plumbing & Sanitation,Sanitaryware,290,287,942,42250529.46,49855624.77,17489282.19,41.39423200970225190600,18,f,f,2.18,1.48
+BR003,Mukono Branch,Mukono,Central,HW-PT005,Paint Brush Set 6 piece,Paints & Finishes,Accessories,298,294,929,16118271.38,19019560.35,6820845.35,42.31747430722313598400,19,f,f,2.15,0.57
+BR003,Mukono Branch,Mukono,Central,HW-P003,Ball Valve 1/2 inch,Plumbing & Sanitation,Valves,302,297,923,20596871.36,24304308.24,8831282.83,42.87681694779492956900,20,f,f,2.13,0.72
+BR003,Mukono Branch,Mukono,Central,HW-S001,Safety Helmet,Safety & PPE,Head Protection,293,290,922,27737981.77,32730818.46,11279934.00,40.66602283299431269300,21,f,f,2.13,0.97
+BR003,Mukono Branch,Mukono,Central,HW-T001,Claw Hammer 16oz,Power & Hand Tools,Hand Tools,307,307,913,22391803.41,26422328.05,9620831.24,42.96586149779885013700,22,f,f,2.11,0.79
+BR003,Mukono Branch,Mukono,Central,HW-H001,Door Hinges Pair,Hardware & Fittings,Hinges,332,325,905,14498416.70,17108131.78,6057488.17,41.78034260803112384000,23,f,f,2.09,0.51
+BR003,Mukono Branch,Mukono,Central,HW-P001,PVC Pipe 110mm x 4m,Plumbing & Sanitation,Pipes,312,305,880,44437075.64,52435749.20,18029147.52,40.57230873170032932400,24,f,f,2.04,1.56
+BR003,Mukono Branch,Mukono,Central,HW-B004,Roofing Sheet 32g x 3m,Building Materials,Roofing,287,284,873,41800697.12,49324822.60,16634211.72,39.79410121378377624500,25,f,f,2.02,1.47
+BR003,Mukono Branch,Mukono,Central,HW-H003,Nails 4 inch 1kg,Hardware & Fittings,Fasteners,306,299,872,7445580.81,8785785.35,2978987.90,40.01014797930854772400,26,f,f,2.02,0.26
+BR003,Mukono Branch,Mukono,Central,HW-G002,Garden Spade,Garden & Outdoor,Hand Tools,295,288,870,29214174.48,34472725.95,12324359.48,42.18623219505054451900,27,f,f,2.01,1.02
+BR003,Mukono Branch,Mukono,Central,HW-PT003,Primer Undercoat 20L,Paints & Finishes,Paint,303,299,869,111863911.13,131999415.15,45058153.82,40.27943718831422911300,28,f,f,2.01,3.92
+BR003,Mukono Branch,Mukono,Central,HW-E001,Copper Cable 2.5mm2 x 100m,Electrical,Cables,301,298,866,214012703.26,252534989.84,89159328.68,41.66076467511464113600,29,f,f,2.00,7.51
+BR003,Mukono Branch,Mukono,Central,HW-E006,Wall Switch Double,Electrical,Switches,275,274,864,12029672.55,14195013.67,5367230.08,44.61659332531042168700,30,f,f,2.00,0.42
+BR003,Mukono Branch,Mukono,Central,HW-B005,Building Sand,Building Materials,Aggregates,291,287,862,45534007.84,53730129.33,14909038.77,32.74264550221063958100,31,f,f,1.99,1.60
+BR003,Mukono Branch,Mukono,Central,HW-G004,Wheelbarrow,Garden & Outdoor,Equipment,288,282,858,98757957.51,116534389.85,40411986.34,40.92023302112943830200,32,f,f,1.98,3.46
+BR003,Mukono Branch,Mukono,Central,HW-T003,Angle Grinder 100mm,Power & Hand Tools,Power Tools,282,280,847,109212330.77,128870550.41,45294578.04,41.47386812519357057600,33,f,f,1.96,3.83
+BR003,Mukono Branch,Mukono,Central,HW-T006,Screwdriver Set 12 piece,Power & Hand Tools,Hand Tools,328,325,845,34937302.22,41226016.64,15983613.49,45.74942103242910322200,34,f,f,1.95,1.23
+BR003,Mukono Branch,Mukono,Central,HW-H002,Padlock 50mm,Hardware & Fittings,Security,306,302,845,15597892.01,18405512.73,6299641.93,40.38777756610458800100,35,f,f,1.95,0.55
+BR003,Mukono Branch,Mukono,Central,HW-E002,LED Bulb 9W,Electrical,Lighting,299,299,832,9870967.58,11647741.72,4182553.18,42.37227147290458429400,36,f,f,1.92,0.35
+BR003,Mukono Branch,Mukono,Central,HW-T005,Tape Measure 5m,Power & Hand Tools,Measuring,300,297,830,17187486.36,20281233.83,7708571.83,44.84990805834158055400,37,f,f,1.92,0.60
+BR003,Mukono Branch,Mukono,Central,HW-G006,Electric Lawn Mower,Garden & Outdoor,Equipment,325,318,816,343044590.92,404792617.30,136298931.43,39.73213250920656726200,38,f,f,1.89,12.03
+BR003,Mukono Branch,Mukono,Central,HW-G003,Hand Saw,Garden & Outdoor,Hand Tools,277,276,808,19806311.02,23371447.00,8353681.71,42.17686827983578741200,39,f,f,1.87,0.69
+BR003,Mukono Branch,Mukono,Central,HW-T002,Cordless Drill Driver 18V,Power & Hand Tools,Power Tools,301,296,800,173542448.75,204780089.62,70173305.30,40.43581602394555355100,40,f,f,1.85,6.09
+BR003,Mukono Branch,Mukono,Central,HW-E003,Circuit Breaker 32A,Electrical,Protection,291,288,796,26438377.02,31197284.93,11177552.26,42.27775499057468240900,41,f,f,1.84,0.93
+BR003,Mukono Branch,Mukono,Central,HW-PT004,Paint Roller Set,Paints & Finishes,Accessories,303,301,793,17995407.69,21234581.08,7640607.26,42.45865051585280311000,42,f,f,1.83,0.63
+BR003,Mukono Branch,Mukono,Central,HW-P004,Ceramic Wash Basin,Plumbing & Sanitation,Sanitaryware,296,294,789,153459894.03,181082674.96,63005808.29,41.05685637817718229800,43,f,f,1.82,5.38
+BR003,Mukono Branch,Mukono,Central,HW-E004,Distribution Board 12-way,Electrical,Protection,288,287,784,70548427.02,83247143.74,29069176.05,41.20457007745769581000,44,f,t,1.81,2.47
+BR003,Mukono Branch,Mukono,Central,HW-G001,Garden Hose 15m,Garden & Outdoor,Irrigation,284,283,767,32819412.47,38726906.77,13280353.96,40.46493511161871204600,45,f,t,1.77,1.15
+BR003,Mukono Branch,Mukono,Central,HW-S002,Work Gloves Pair,Safety & PPE,Hand Protection,284,282,762,9004811.99,10625678.18,4096634.70,45.49383934444587998600,46,f,t,1.76,0.32
+BR003,Mukono Branch,Mukono,Central,HW-H005,Door Handle Set,Hardware & Fittings,Door Fittings,283,278,741,27310333.69,32226193.72,10971049.26,40.17178766298699150000,47,f,t,1.71,0.96
+BR003,Mukono Branch,Mukono,Central,HW-B006,Concrete Admixture 1L,Building Materials,Admixtures,272,270,693,15676833.60,18498663.64,6106019.15,38.94931403749798046000,48,f,t,1.60,0.55
+BR004,Jinja Branch,Jinja,Eastern,HW-PT004,Paint Roller Set,Paints & Finishes,Accessories,280,276,970,21649768.00,25546726.34,9246868.39,42.71116618894022328600,1,t,f,2.61,0.84
+BR004,Jinja Branch,Jinja,Eastern,HW-G006,Electric Lawn Mower,Garden & Outdoor,Equipment,287,282,922,380102378.44,448520806.55,151291572.18,39.80284806449368451900,2,t,f,2.48,14.79
+BR004,Jinja Branch,Jinja,Eastern,HW-T001,Claw Hammer 16oz,Power & Hand Tools,Hand Tools,248,240,922,22450859.92,26492014.78,9513301.06,42.37388275504415511900,3,t,f,2.48,0.87
+BR004,Jinja Branch,Jinja,Eastern,HW-T002,Cordless Drill Driver 18V,Power & Hand Tools,Power Tools,240,236,911,201723720.90,238033990.80,83828345.47,41.55601785253406953200,4,t,f,2.46,7.85
+BR004,Jinja Branch,Jinja,Eastern,HW-P006,Water Pump 0.5 HP,Plumbing & Sanitation,Pumps,273,269,897,251923102.89,297269261.51,102550824.72,40.70719340289243449900,5,t,f,2.42,9.81
+BR004,Jinja Branch,Jinja,Eastern,HW-S003,Safety Boots Size 42,Safety & PPE,Footwear,251,251,889,74135303.38,87479657.93,29799855.64,40.19657879762493257600,6,f,f,2.40,2.89
+BR004,Jinja Branch,Jinja,Eastern,HW-P005,Shower Head Set,Plumbing & Sanitation,Sanitaryware,259,257,873,40799066.58,48142898.57,17275396.92,42.34262782979580607800,7,f,f,2.35,1.59
+BR004,Jinja Branch,Jinja,Eastern,HW-B003,Concrete Block 6 inch,Building Materials,Masonry,252,249,873,5124842.77,6047314.40,1949683.21,38.04376636514840825100,8,f,f,2.35,0.20
+BR004,Jinja Branch,Jinja,Eastern,HW-G001,Garden Hose 15m,Garden & Outdoor,Irrigation,266,264,859,36269490.68,42797999.08,14744049.88,40.65138385891444781700,9,f,f,2.31,1.41
+BR004,Jinja Branch,Jinja,Eastern,HW-G004,Wheelbarrow,Garden & Outdoor,Equipment,252,249,855,95574140.54,112777485.85,38349229.08,40.12511005939933718400,10,f,f,2.30,3.72
+BR004,Jinja Branch,Jinja,Eastern,HW-P002,Copper Pipe 15mm x 3m,Plumbing & Sanitation,Pipes,260,259,855,80236398.12,94678949.83,32538702.68,40.55354358172427892600,11,f,f,2.30,3.12
+BR004,Jinja Branch,Jinja,Eastern,HW-PT003,Primer Undercoat 20L,Paints & Finishes,Paint,240,236,841,107476903.58,126822746.20,44038251.88,40.97461911639490498200,12,f,f,2.27,4.18
+BR004,Jinja Branch,Jinja,Eastern,HW-P003,Ball Valve 1/2 inch,Plumbing & Sanitation,Valves,253,251,835,18047893.21,21296513.91,7714439.38,42.74426543994383486300,13,f,f,2.25,0.70
+BR004,Jinja Branch,Jinja,Eastern,HW-E004,Distribution Board 12-way,Electrical,Protection,261,258,830,78072195.45,92125190.69,32586499.37,41.73893046323958602100,14,f,f,2.24,3.04
+BR004,Jinja Branch,Jinja,Eastern,HW-B006,Concrete Admixture 1L,Building Materials,Admixtures,262,260,826,19698384.77,23244094.03,7751924.21,39.35309570054661898000,15,f,f,2.23,0.77
+BR004,Jinja Branch,Jinja,Eastern,HW-S002,Work Gloves Pair,Safety & PPE,Hand Protection,245,243,822,9728866.47,11480062.48,4461653.57,45.85995278851843466600,16,f,f,2.22,0.38
+BR004,Jinja Branch,Jinja,Eastern,HW-PT001,Emulsion Paint White 20L,Paints & Finishes,Paint,263,256,819,159321984.61,187999941.94,64859994.36,40.71000905416100314800,17,f,f,2.21,6.20
+BR004,Jinja Branch,Jinja,Eastern,HW-G003,Hand Saw,Garden & Outdoor,Hand Tools,257,255,818,20578039.23,24282086.33,8860467.97,43.05788258524959571700,18,f,f,2.20,0.80
+BR004,Jinja Branch,Jinja,Eastern,HW-H001,Door Hinges Pair,Hardware & Fittings,Hinges,248,243,801,12960188.14,15293022.03,5364901.02,41.39524027002280848100,19,f,f,2.16,0.50
+BR004,Jinja Branch,Jinja,Eastern,HW-H002,Padlock 50mm,Hardware & Fittings,Security,263,259,799,14688146.37,17332012.72,6056616.31,41.23472191406273411200,20,f,f,2.15,0.57
+BR004,Jinja Branch,Jinja,Eastern,HW-S001,Safety Helmet,Safety & PPE,Head Protection,255,253,796,23067027.80,27219092.79,9436438.60,40.90877542532809536900,21,f,f,2.15,0.90
+BR004,Jinja Branch,Jinja,Eastern,HW-H005,Door Handle Set,Hardware & Fittings,Door Fittings,259,255,779,29506021.03,34817104.71,11911605.31,40.37008344123721381400,22,f,f,2.10,1.15
+BR004,Jinja Branch,Jinja,Eastern,HW-E003,Circuit Breaker 32A,Electrical,Protection,262,256,777,25893337.49,30554138.31,10701723.71,41.33002829060951617000,23,f,f,2.09,1.01
+BR004,Jinja Branch,Jinja,Eastern,HW-S005,Dust Mask Pack of 10,Safety & PPE,Respiratory,257,251,772,11668327.25,13768626.16,4512289.27,38.67126086989032639600,24,f,f,2.08,0.45
+BR004,Jinja Branch,Jinja,Eastern,HW-B004,Roofing Sheet 32g x 3m,Building Materials,Roofing,259,255,760,37893596.56,44714444.07,15157401.75,39.99990269068299807700,25,f,f,2.05,1.47
+BR004,Jinja Branch,Jinja,Eastern,HW-PT005,Paint Brush Set 6 piece,Paints & Finishes,Accessories,223,218,758,12812500.34,15118750.40,5440899.95,42.46555945847490998000,26,f,f,2.04,0.50
+BR004,Jinja Branch,Jinja,Eastern,HW-P004,Ceramic Wash Basin,Plumbing & Sanitation,Sanitaryware,263,261,752,143743797.21,169617680.77,59312381.05,41.26256729071140975200,27,f,f,2.03,5.59
+BR004,Jinja Branch,Jinja,Eastern,HW-E006,Wall Switch Double,Electrical,Switches,256,253,742,9846545.06,11618923.20,4384401.69,44.52731047574163033400,28,f,f,2.00,0.38
+BR004,Jinja Branch,Jinja,Eastern,HW-E005,Extension Socket 4-gang,Electrical,Sockets,257,254,736,18166948.57,21436999.26,7653530.90,42.12887415027233712300,29,f,f,1.98,0.71
+BR004,Jinja Branch,Jinja,Eastern,HW-H003,Nails 4 inch 1kg,Hardware & Fittings,Fasteners,241,236,734,6305660.64,7440679.49,2507794.40,39.77052593176026041300,30,f,f,1.98,0.25
+BR004,Jinja Branch,Jinja,Eastern,HW-E002,LED Bulb 9W,Electrical,Lighting,242,240,733,8706133.88,10273237.95,3652654.70,41.95495670461709003700,31,f,f,1.98,0.34
+BR004,Jinja Branch,Jinja,Eastern,HW-P001,PVC Pipe 110mm x 4m,Plumbing & Sanitation,Pipes,239,238,732,36952558.51,43604019.03,15117518.91,40.91061490616120263900,32,f,f,1.97,1.44
+BR004,Jinja Branch,Jinja,Eastern,HW-T005,Tape Measure 5m,Power & Hand Tools,Measuring,250,245,730,14679521.20,17321835.04,6681126.58,45.51324589524077937900,33,f,f,1.97,0.57
+BR004,Jinja Branch,Jinja,Eastern,HW-T006,Screwdriver Set 12 piece,Power & Hand Tools,Hand Tools,252,251,727,28818012.74,34005255.02,13014990.89,45.16269392835309017900,34,f,f,1.96,1.12
+BR004,Jinja Branch,Jinja,Eastern,HW-B001,Cement 50kg Bag,Building Materials,Cement,251,247,726,21437007.20,25295668.52,3250209.79,15.16167699939010143200,35,f,f,1.96,0.83
+BR004,Jinja Branch,Jinja,Eastern,HW-PT006,Waterproof Sealant 5L,Paints & Finishes,Sealants,256,251,725,35454161.44,41835910.59,14297156.78,40.32575077031634343500,36,f,f,1.95,1.38
+BR004,Jinja Branch,Jinja,Eastern,HW-B005,Building Sand,Building Materials,Aggregates,256,252,724,37804009.96,44608731.81,12200196.76,32.27222925004223546700,37,f,f,1.95,1.47
+BR004,Jinja Branch,Jinja,Eastern,HW-PT002,Gloss Paint Blue 4L,Paints & Finishes,Paint,259,258,709,44875813.17,52953459.53,18312981.78,40.80813357214536241900,38,f,f,1.91,1.75
+BR004,Jinja Branch,Jinja,Eastern,HW-T004,Adjustable Wrench Set 8 inch,Power & Hand Tools,Hand Tools,231,227,682,38964003.82,45977524.46,16442591.61,42.19944050400721883500,39,f,f,1.84,1.52
+BR004,Jinja Branch,Jinja,Eastern,HW-S006,Ear Muffs,Safety & PPE,Hearing Protection,249,245,679,16854236.81,19887999.41,7159479.69,42.47881272056245660400,40,f,f,1.83,0.66
+BR004,Jinja Branch,Jinja,Eastern,HW-H004,Wood Screws Box 500 piece,Hardware & Fittings,Fasteners,243,243,666,13667214.89,16127313.62,5653034.88,41.36201066199815930500,41,f,f,1.79,0.53
+BR004,Jinja Branch,Jinja,Eastern,HW-H006,Tower Bolt 8 inch,Hardware & Fittings,Door Fittings,252,250,662,7859463.58,9274167.09,3290448.06,41.86606409594177418400,42,f,f,1.78,0.31
+BR004,Jinja Branch,Jinja,Eastern,HW-T003,Angle Grinder 100mm,Power & Hand Tools,Power Tools,239,234,646,82422595.73,97258662.92,33998978.08,41.24958426615667082200,43,f,f,1.74,3.21
+BR004,Jinja Branch,Jinja,Eastern,HW-G005,Pruning Shears,Garden & Outdoor,Hand Tools,234,231,643,13943241.36,16453024.82,5759967.11,41.31010115426991360600,44,f,t,1.73,0.54
+BR004,Jinja Branch,Jinja,Eastern,HW-S004,Reflective Jacket,Safety & PPE,High Visibility,261,257,636,24311652.03,28687749.44,9915063.56,40.78317486514304968000,45,f,t,1.71,0.95
+BR004,Jinja Branch,Jinja,Eastern,HW-B002,Clay Brick,Building Materials,Masonry,218,217,626,376797.18,444620.59,159419.74,42.30916484035257376400,46,f,t,1.69,0.01
+BR004,Jinja Branch,Jinja,Eastern,HW-G002,Garden Spade,Garden & Outdoor,Hand Tools,252,245,619,20025996.46,23630675.83,8426646.75,42.07853909707522239300,47,f,t,1.67,0.78
+BR004,Jinja Branch,Jinja,Eastern,HW-E001,Copper Cable 2.5mm2 x 100m,Electrical,Cables,244,243,618,152663852.91,180143346.43,61187903.15,40.08015124973436647400,48,f,t,1.67,5.94
+BR005,Mbarara Branch,Mbarara,Western,HW-S005,Dust Mask Pack of 10,Safety & PPE,Respiratory,224,221,860,12962971.35,15296306.18,4916699.80,37.92880248863621842400,1,t,f,2.61,0.58
+BR005,Mbarara Branch,Mbarara,Western,HW-E004,Distribution Board 12-way,Electrical,Protection,262,258,825,75181757.84,88714474.27,31177981.87,41.47014218043721123000,2,t,f,2.50,3.37
+BR005,Mbarara Branch,Mbarara,Western,HW-S001,Safety Helmet,Safety & PPE,Head Protection,228,228,822,24811340.41,29277381.70,10261216.80,41.35696270510360548500,3,t,f,2.50,1.11
+BR005,Mbarara Branch,Mbarara,Western,HW-T006,Screwdriver Set 12 piece,Power & Hand Tools,Hand Tools,243,240,807,32682179.78,38564972.24,14633428.64,44.77494689309245333300,4,t,f,2.45,1.47
+BR005,Mbarara Branch,Mbarara,Western,HW-G001,Garden Hose 15m,Garden & Outdoor,Irrigation,221,218,798,31947884.58,37698503.76,12818892.39,40.12438556894273091800,5,t,f,2.42,1.43
+BR005,Mbarara Branch,Mbarara,Western,HW-B003,Concrete Block 6 inch,Building Materials,Masonry,241,238,793,4573042.78,5396190.50,1750168.00,38.27141105380168781200,6,f,f,2.41,0.21
+BR005,Mbarara Branch,Mbarara,Western,HW-S003,Safety Boots Size 42,Safety & PPE,Footwear,255,252,750,63201730.90,74578042.54,25095135.54,39.70640547757529849600,7,f,f,2.28,2.84
+BR005,Mbarara Branch,Mbarara,Western,HW-H004,Wood Screws Box 500 piece,Hardware & Fittings,Fasteners,197,194,749,15719706.92,18549254.14,6446292.78,41.00771606497610198400,8,f,f,2.27,0.71
+BR005,Mbarara Branch,Mbarara,Western,HW-S004,Reflective Jacket,Safety & PPE,High Visibility,238,234,745,26822644.08,31650720.03,10852305.29,40.45949108384843467700,9,f,f,2.26,1.20
+BR005,Mbarara Branch,Mbarara,Western,HW-E006,Wall Switch Double,Electrical,Switches,224,221,739,9880183.67,11658616.84,4466377.67,45.20541134839044950700,10,f,f,2.24,0.44
+BR005,Mbarara Branch,Mbarara,Western,HW-P006,Water Pump 0.5 HP,Plumbing & Sanitation,Pumps,239,234,734,213784226.80,252265387.65,88903368.75,41.58556039458005514600,11,f,f,2.23,9.59
+BR005,Mbarara Branch,Mbarara,Western,HW-PT004,Paint Roller Set,Paints & Finishes,Accessories,227,225,733,15907457.72,18770800.03,6884519.68,43.27856657663334025200,12,f,f,2.23,0.71
+BR005,Mbarara Branch,Mbarara,Western,HW-PT001,Emulsion Paint White 20L,Paints & Finishes,Paint,240,236,727,139951118.46,165142319.86,55438965.36,39.61309203530605353000,13,f,f,2.21,6.28
+BR005,Mbarara Branch,Mbarara,Western,HW-T005,Tape Measure 5m,Power & Hand Tools,Measuring,209,208,727,15049186.23,17758039.73,6841498.91,45.46092264020045953000,14,f,f,2.21,0.68
+BR005,Mbarara Branch,Mbarara,Western,HW-T002,Cordless Drill Driver 18V,Power & Hand Tools,Power Tools,206,201,722,154882958.47,182761891.02,63241054.90,40.83151272723748611600,15,f,f,2.19,6.95
+BR005,Mbarara Branch,Mbarara,Western,HW-B005,Building Sand,Building Materials,Aggregates,237,234,720,39465971.97,46569847.01,12780150.40,32.38270784187150478000,16,f,f,2.19,1.77
+BR005,Mbarara Branch,Mbarara,Western,HW-G006,Electric Lawn Mower,Garden & Outdoor,Equipment,223,218,712,288885843.42,340885295.27,114692051.40,39.70151324904268304800,17,f,f,2.16,12.96
+BR005,Mbarara Branch,Mbarara,Western,HW-PT002,Gloss Paint Blue 4L,Paints & Finishes,Paint,218,217,708,42810885.13,50516844.45,17382989.92,40.60413576410444097700,18,f,f,2.15,1.92
+BR005,Mbarara Branch,Mbarara,Western,HW-PT005,Paint Brush Set 6 piece,Paints & Finishes,Accessories,232,231,702,11728385.01,13839494.35,4892264.57,41.71302839929536044500,19,f,f,2.13,0.53
+BR005,Mbarara Branch,Mbarara,Western,HW-G002,Garden Spade,Garden & Outdoor,Hand Tools,240,238,701,23116951.60,27278002.85,9648093.27,41.73601016666920737100,20,f,f,2.13,1.04
+BR005,Mbarara Branch,Mbarara,Western,HW-P005,Shower Head Set,Plumbing & Sanitation,Sanitaryware,226,220,700,31432508.67,37090360.23,13261111.90,42.18916167088104075300,21,f,f,2.12,1.41
+BR005,Mbarara Branch,Mbarara,Western,HW-S006,Ear Muffs,Safety & PPE,Hearing Protection,229,227,698,17884070.71,21103203.52,7634458.71,42.68859609088405354400,22,f,f,2.12,0.80
+BR005,Mbarara Branch,Mbarara,Western,HW-P004,Ceramic Wash Basin,Plumbing & Sanitation,Sanitaryware,241,238,697,134225601.64,158386209.90,55161216.03,41.09589776914931025500,23,f,f,2.12,6.02
+BR005,Mbarara Branch,Mbarara,Western,HW-H003,Nails 4 inch 1kg,Hardware & Fittings,Fasteners,237,234,692,6106806.62,7206031.84,2435519.79,39.88205197170628599300,24,f,f,2.10,0.27
+BR005,Mbarara Branch,Mbarara,Western,HW-H005,Door Handle Set,Hardware & Fittings,Door Fittings,232,231,686,26191738.30,30906251.28,10624766.98,40.56533727660221773100,25,f,f,2.08,1.18
+BR005,Mbarara Branch,Mbarara,Western,HW-H001,Door Hinges Pair,Hardware & Fittings,Hinges,218,216,682,11057890.19,13048310.40,4556627.10,41.20702070382921753400,26,f,f,2.07,0.50
+BR005,Mbarara Branch,Mbarara,Western,HW-E001,Copper Cable 2.5mm2 x 100m,Electrical,Cables,221,219,681,172573711.85,203636979.99,72501345.53,42.01181324361715060400,27,f,f,2.07,7.74
+BR005,Mbarara Branch,Mbarara,Western,HW-T004,Adjustable Wrench Set 8 inch,Power & Hand Tools,Hand Tools,231,227,681,40235295.12,47477648.24,17081392.58,42.45375243068429617100,28,f,f,2.07,1.81
+BR005,Mbarara Branch,Mbarara,Western,HW-E003,Circuit Breaker 32A,Electrical,Protection,212,211,679,22381773.20,26410492.39,9251894.42,41.33673564344758886200,29,f,f,2.06,1.00
+BR005,Mbarara Branch,Mbarara,Western,HW-P002,Copper Pipe 15mm x 3m,Plumbing & Sanitation,Pipes,219,219,675,64291756.47,75864272.62,26664467.04,41.47416170289615358500,30,f,f,2.05,2.88
+BR005,Mbarara Branch,Mbarara,Western,HW-G004,Wheelbarrow,Garden & Outdoor,Equipment,215,212,668,72647100.74,85723578.86,29133409.26,40.10264547826468429000,31,f,f,2.03,3.26
+BR005,Mbarara Branch,Mbarara,Western,HW-PT006,Waterproof Sealant 5L,Paints & Finishes,Sealants,222,220,654,31780833.23,37501383.21,12586648.05,39.60452502585313745700,32,f,f,1.99,1.43
+BR005,Mbarara Branch,Mbarara,Western,HW-H002,Padlock 50mm,Hardware & Fittings,Security,216,213,654,12225288.16,14425840.01,4976563.48,40.70712620323216986600,33,f,f,1.99,0.55
+BR005,Mbarara Branch,Mbarara,Western,HW-B002,Clay Brick,Building Materials,Masonry,230,230,650,392798.51,463502.25,165301.72,42.08308223979770188000,34,f,f,1.97,0.02
+BR005,Mbarara Branch,Mbarara,Western,HW-E005,Extension Socket 4-gang,Electrical,Sockets,258,254,642,15901252.95,18763478.51,6746915.44,42.43008686934949990800,35,f,f,1.95,0.71
+BR005,Mbarara Branch,Mbarara,Western,HW-T001,Claw Hammer 16oz,Power & Hand Tools,Hand Tools,218,218,638,15848489.47,18701217.64,6784932.14,42.81122281617668891900,36,f,f,1.94,0.71
+BR005,Mbarara Branch,Mbarara,Western,HW-G005,Pruning Shears,Garden & Outdoor,Hand Tools,229,228,637,13409088.18,15822724.06,5612838.22,41.85846304129532542200,37,f,f,1.93,0.60
+BR005,Mbarara Branch,Mbarara,Western,HW-E002,LED Bulb 9W,Electrical,Lighting,214,206,619,7144353.94,8430337.67,2938729.12,41.13358807080602168500,38,f,f,1.88,0.32
+BR005,Mbarara Branch,Mbarara,Western,HW-PT003,Primer Undercoat 20L,Paints & Finishes,Paint,203,201,616,83491046.10,98519434.40,33679168.28,40.33865887805662552400,39,f,f,1.87,3.75
+BR005,Mbarara Branch,Mbarara,Western,HW-T003,Angle Grinder 100mm,Power & Hand Tools,Power Tools,212,210,609,77621622.64,91593514.62,32181497.66,41.45944978405568667700,40,f,f,1.85,3.48
+BR005,Mbarara Branch,Mbarara,Western,HW-B004,Roofing Sheet 32g x 3m,Building Materials,Roofing,246,243,608,29745195.49,35099330.68,12014911.02,40.39277880704894973900,41,f,f,1.85,1.33
+BR005,Mbarara Branch,Mbarara,Western,HW-G003,Hand Saw,Garden & Outdoor,Hand Tools,216,213,607,15111410.01,17831463.71,6470939.55,42.82154706753271397700,42,f,f,1.84,0.68
+BR005,Mbarara Branch,Mbarara,Western,HW-P003,Ball Valve 1/2 inch,Plumbing & Sanitation,Valves,221,217,605,13108962.71,15468576.01,5556774.51,42.38912439472489734500,43,f,f,1.84,0.59
+BR005,Mbarara Branch,Mbarara,Western,HW-P001,PVC Pipe 110mm x 4m,Plumbing & Sanitation,Pipes,221,219,597,29687304.89,35031019.78,12096493.35,40.74635065332129581500,44,f,t,1.81,1.33
+BR005,Mbarara Branch,Mbarara,Western,HW-H006,Tower Bolt 8 inch,Hardware & Fittings,Door Fittings,200,196,593,7392283.23,8722894.28,3170539.27,42.88985109679029438400,45,f,t,1.80,0.33
+BR005,Mbarara Branch,Mbarara,Western,HW-B006,Concrete Admixture 1L,Building Materials,Admixtures,212,209,581,13209414.29,15587108.83,5179040.56,39.20719303898825630700,46,f,t,1.76,0.59
+BR005,Mbarara Branch,Mbarara,Western,HW-S002,Work Gloves Pair,Safety & PPE,Hand Protection,199,195,546,6236841.96,7359473.57,2866763.37,45.96498337437429631500,47,f,t,1.66,0.28
+BR005,Mbarara Branch,Mbarara,Western,HW-B001,Cement 50kg Bag,Building Materials,Cement,204,200,473,14255422.94,16821399.03,2418592.30,16.96612096448960215800,48,f,t,1.44,0.64
+BR006,Gulu Branch,Gulu,Northern,HW-T001,Claw Hammer 16oz,Power & Hand Tools,Hand Tools,205,201,742,18532696.67,21868582.06,7756792.95,41.85463717515212533800,1,t,f,2.65,1.00
+BR006,Gulu Branch,Gulu,Northern,HW-T002,Cordless Drill Driver 18V,Power & Hand Tools,Power Tools,203,202,708,153069504.09,180622014.80,62788312.77,41.01947879381804822800,2,t,f,2.53,8.28
+BR006,Gulu Branch,Gulu,Northern,HW-B005,Building Sand,Building Materials,Aggregates,186,184,693,37705405.56,44492378.64,12426324.45,32.95634741343967657900,3,t,f,2.48,2.04
+BR006,Gulu Branch,Gulu,Northern,HW-H002,Padlock 50mm,Hardware & Fittings,Security,226,221,691,12308141.56,14523607.09,4879904.36,39.64777571180291169800,4,t,f,2.47,0.67
+BR006,Gulu Branch,Gulu,Northern,HW-PT002,Gloss Paint Blue 4L,Paints & Finishes,Paint,203,201,669,42530945.44,50186515.62,16952504.96,39.85922434740025849800,5,t,f,2.39,2.30
+BR006,Gulu Branch,Gulu,Northern,HW-E001,Copper Cable 2.5mm2 x 100m,Electrical,Cables,201,199,667,164807349.89,194472672.80,68625578.61,41.63987750291711216400,6,f,f,2.38,8.92
+BR006,Gulu Branch,Gulu,Northern,HW-S006,Ear Muffs,Safety & PPE,Hearing Protection,196,196,664,15956662.63,18828861.89,6772571.49,42.44353375791087963900,7,f,f,2.37,0.86
+BR006,Gulu Branch,Gulu,Northern,HW-E006,Wall Switch Double,Electrical,Switches,184,179,662,8801563.13,10385844.49,3957953.02,44.96875113591328634800,8,f,f,2.37,0.48
+BR006,Gulu Branch,Gulu,Northern,HW-G003,Hand Saw,Garden & Outdoor,Hand Tools,218,214,655,16116261.76,19017188.86,6961157.94,43.19337848729505867700,9,f,f,2.34,0.87
+BR006,Gulu Branch,Gulu,Northern,HW-B002,Clay Brick,Building Materials,Masonry,199,194,654,405483.55,478470.63,172575.58,42.56043925826337467900,10,f,f,2.34,0.02
+BR006,Gulu Branch,Gulu,Northern,HW-H006,Tower Bolt 8 inch,Hardware & Fittings,Door Fittings,192,191,651,8332873.98,9832791.29,3527027.92,42.32666818753450055200,11,f,f,2.33,0.45
+BR006,Gulu Branch,Gulu,Northern,HW-PT005,Paint Brush Set 6 piece,Paints & Finishes,Accessories,202,200,650,10655626.24,12573639.01,4481969.80,42.06200273030597589700,12,f,f,2.32,0.58
+BR006,Gulu Branch,Gulu,Northern,HW-S001,Safety Helmet,Safety & PPE,Head Protection,192,190,613,18315090.33,21611806.65,7502930.25,40.96583808658725845300,13,f,f,2.19,0.99
+BR006,Gulu Branch,Gulu,Northern,HW-G004,Wheelbarrow,Garden & Outdoor,Equipment,175,174,608,68870669.45,81267389.98,27897772.21,40.50747935629366820400,14,f,f,2.17,3.73
+BR006,Gulu Branch,Gulu,Northern,HW-PT004,Paint Roller Set,Paints & Finishes,Accessories,195,192,602,13014952.19,15357643.57,5629335.22,43.25283057378637977200,15,f,f,2.15,0.70
+BR006,Gulu Branch,Gulu,Northern,HW-G002,Garden Spade,Garden & Outdoor,Hand Tools,191,187,601,20424012.05,24100334.23,8572221.62,41.97129143389826779900,16,f,f,2.15,1.11
+BR006,Gulu Branch,Gulu,Northern,HW-B004,Roofing Sheet 32g x 3m,Building Materials,Roofing,188,187,597,29836469.23,35207033.67,11853732.83,39.72900660136185959800,17,f,f,2.13,1.61
+BR006,Gulu Branch,Gulu,Northern,HW-P006,Water Pump 0.5 HP,Plumbing & Sanitation,Pumps,195,193,592,170701424.97,201427681.41,68953070.97,40.39396330881138748100,18,f,f,2.12,9.24
+BR006,Gulu Branch,Gulu,Northern,HW-H001,Door Hinges Pair,Hardware & Fittings,Hinges,177,175,591,9605869.58,11334926.13,4017503.34,41.82342167506296707400,19,f,f,2.11,0.52
+BR006,Gulu Branch,Gulu,Northern,HW-B003,Concrete Block 6 inch,Building Materials,Masonry,184,178,590,3390309.73,4000565.42,1333615.10,39.33608449396745824800,20,f,f,2.11,0.18
+BR006,Gulu Branch,Gulu,Northern,HW-P001,PVC Pipe 110mm x 4m,Plumbing & Sanitation,Pipes,183,178,585,28470981.92,33595758.72,11481929.76,40.32853447858885788700,21,f,f,2.09,1.54
+BR006,Gulu Branch,Gulu,Northern,HW-H004,Wood Screws Box 500 piece,Hardware & Fittings,Fasteners,183,179,585,12224752.55,14425207.97,5114654.71,41.83851320573355900000,22,f,f,2.09,0.66
+BR006,Gulu Branch,Gulu,Northern,HW-E003,Circuit Breaker 32A,Electrical,Protection,196,193,584,19173644.86,22624900.97,7959391.77,41.51214768040717741800,23,f,f,2.09,1.04
+BR006,Gulu Branch,Gulu,Northern,HW-S003,Safety Boots Size 42,Safety & PPE,Footwear,210,208,578,47919993.12,56545591.92,19101863.00,39.86199028068641759400,24,f,f,2.07,2.59
+BR006,Gulu Branch,Gulu,Northern,HW-E002,LED Bulb 9W,Electrical,Lighting,190,186,578,6480228.44,7646669.57,2749332.76,42.42647902702639908800,25,f,f,2.07,0.35
+BR006,Gulu Branch,Gulu,Northern,HW-T003,Angle Grinder 100mm,Power & Hand Tools,Power Tools,168,167,577,70371867.66,83038803.85,28588341.08,40.62467294192600941400,26,f,f,2.06,3.81
+BR006,Gulu Branch,Gulu,Northern,HW-PT006,Waterproof Sealant 5L,Paints & Finishes,Sealants,188,184,572,28992141.12,34210726.57,11793225.38,40.67731779859658740500,27,f,f,2.04,1.57
+BR006,Gulu Branch,Gulu,Northern,HW-S002,Work Gloves Pair,Safety & PPE,Hand Protection,191,186,572,6641594.28,7837081.27,3067634.04,46.18821792890366076400,28,f,f,2.04,0.36
+BR006,Gulu Branch,Gulu,Northern,HW-PT003,Primer Undercoat 20L,Paints & Finishes,Paint,178,177,570,76514526.46,90287141.27,31145201.96,40.70495290365808009200,29,f,f,2.04,4.14
+BR006,Gulu Branch,Gulu,Northern,HW-P005,Shower Head Set,Plumbing & Sanitation,Sanitaryware,177,173,559,24814139.87,29280685.08,10506680.20,42.34150470273785879200,30,f,f,2.00,1.34
+BR006,Gulu Branch,Gulu,Northern,HW-B001,Cement 50kg Bag,Building Materials,Cement,183,180,555,15811115.67,18657116.51,2233853.82,14.12837567331515196000,31,f,f,1.98,0.86
+BR006,Gulu Branch,Gulu,Northern,HW-E005,Extension Socket 4-gang,Electrical,Sockets,189,189,555,13244572.17,15628595.20,5684702.78,42.92099968979216940600,32,f,f,1.98,0.72
+BR006,Gulu Branch,Gulu,Northern,HW-G006,Electric Lawn Mower,Garden & Outdoor,Equipment,177,176,554,227199071.37,268094904.22,88067934.36,38.76245348581505516000,33,f,f,1.98,12.30
+BR006,Gulu Branch,Gulu,Northern,HW-G005,Pruning Shears,Garden & Outdoor,Hand Tools,195,191,554,11799790.09,13923752.38,4893254.49,41.46899608109893080300,34,f,f,1.98,0.64
+BR006,Gulu Branch,Gulu,Northern,HW-P004,Ceramic Wash Basin,Plumbing & Sanitation,Sanitaryware,195,194,548,101291975.89,119524531.67,41967685.51,41.43238903304209203700,35,f,f,1.96,5.48
+BR006,Gulu Branch,Gulu,Northern,HW-B006,Concrete Admixture 1L,Building Materials,Admixtures,201,200,548,12554769.54,14814628.12,4879862.74,38.86859670703282379800,36,f,f,1.96,0.68
+BR006,Gulu Branch,Gulu,Northern,HW-T006,Screwdriver Set 12 piece,Power & Hand Tools,Hand Tools,183,181,543,20902944.30,24665474.30,9531671.48,45.59965975702284199300,37,f,f,1.94,1.13
+BR006,Gulu Branch,Gulu,Northern,HW-P002,Copper Pipe 15mm x 3m,Plumbing & Sanitation,Pipes,172,170,542,51125794.80,60328437.82,20975019.73,41.02629565379392400200,38,f,f,1.94,2.77
+BR006,Gulu Branch,Gulu,Northern,HW-S005,Dust Mask Pack of 10,Safety & PPE,Respiratory,191,187,540,8444225.74,9964186.29,3280804.45,38.85263789738524920100,39,f,f,1.93,0.46
+BR006,Gulu Branch,Gulu,Northern,HW-E004,Distribution Board 12-way,Electrical,Protection,190,188,535,49419831.31,58315401.01,20557838.34,41.59835797707420381700,40,f,f,1.91,2.67
+BR006,Gulu Branch,Gulu,Northern,HW-H005,Door Handle Set,Hardware & Fittings,Door Fittings,180,176,524,18817692.70,22204877.40,7430516.81,39.48686445496051702400,41,f,f,1.87,1.02
+BR006,Gulu Branch,Gulu,Northern,HW-H003,Nails 4 inch 1kg,Hardware & Fittings,Fasteners,179,174,522,4550980.82,5370157.34,1807669.28,39.72043283627813663300,42,f,f,1.87,0.25
+BR006,Gulu Branch,Gulu,Northern,HW-T005,Tape Measure 5m,Power & Hand Tools,Measuring,185,185,502,10287011.75,12138673.82,4645358.15,45.15750796143496190700,43,f,f,1.79,0.56
+BR006,Gulu Branch,Gulu,Northern,HW-P003,Ball Valve 1/2 inch,Plumbing & Sanitation,Valves,178,175,493,11349955.41,13392947.40,4873019.75,42.93426338667880282000,44,f,t,1.76,0.61
+BR006,Gulu Branch,Gulu,Northern,HW-T004,Adjustable Wrench Set 8 inch,Power & Hand Tools,Hand Tools,195,193,491,28826311.99,34015048.23,12365418.26,42.89628955757375052300,45,f,t,1.75,1.56
+BR006,Gulu Branch,Gulu,Northern,HW-S004,Reflective Jacket,Safety & PPE,High Visibility,186,183,469,16698998.77,19704818.55,6746001.17,40.39763858249568575800,46,f,t,1.68,0.90
+BR006,Gulu Branch,Gulu,Northern,HW-G001,Garden Hose 15m,Garden & Outdoor,Irrigation,170,170,439,19237999.43,22700839.30,7889438.78,41.00966323814887440200,47,f,t,1.57,1.04
+BR006,Gulu Branch,Gulu,Northern,HW-PT001,Emulsion Paint White 20L,Paints & Finishes,Paint,178,175,414,81010265.55,95592113.35,32405945.90,40.00227092207081402400,48,f,t,1.48,4.38
