@@ -1,477 +1,811 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hardware business data warehouse dashboard: 6 branches, 10 years (2016-2025), OLAP sales, purchasing and inventory analytics in UGX.">
-<meta name="theme-color" content="#0f1419">
-<meta property="og:title" content="Hardware Business — Data Warehouse Dashboard">
-<meta property="og:description" content="6 branches · 10 years (2016-2025) · OLAP dashboard over a PostgreSQL star-schema warehouse.">
-<meta property="og:type" content="website">
-<title>Hardware Business — Data Warehouse Dashboard</title>
-<style>
-  :root { --bg:#0f1419; --card:#1a222c; --ink:#e8eef4; --muted:#93a5b5; --accent:#f5a524; --line:#2b3844; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:20px 24px; border-bottom:1px solid var(--line); }
-  h1 { font-size:20px; margin:0 0 4px; }
-  .sub { color:var(--muted); font-size:13px; }
-  main { padding:20px 24px 40px; display:grid; gap:20px; max-width:1200px; margin:0 auto; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
-  .card .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
-  .card .value { font-size:22px; font-weight:700; margin-top:4px; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; overflow-x:auto; }
-  h2 { font-size:15px; margin:0 0 12px; }
-  table { border-collapse:collapse; width:100%; font-size:13px; }
-  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
-  th { color:var(--muted); font-weight:600; }
-  .num { text-align:right; font-variant-numeric:tabular-nums; }
-  .bar-row { display:grid; grid-template-columns:180px 1fr 130px; gap:10px; align-items:center; font-size:13px; margin:6px 0; }
-  .bar-track { background:#243140; border-radius:6px; height:16px; overflow:hidden; }
-  .bar-fill { background:var(--accent); height:100%; }
-  .chart-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:14px; }
-  .chart { min-width:0; }
-  .chart svg { display:block; width:100%; height:auto; overflow:visible; }
-  .chart-empty { min-height:220px; display:grid; place-items:center; }
-  #error { display:none; background:#3a1d1d; border:1px solid #7a3333; color:#ffd9d9; border-radius:10px; padding:14px 16px; font-size:13px; }
-  .muted { color:var(--muted); font-size:12px; }
-  a { color:var(--accent); }
-  footer { font-size:12px; line-height:1.6; }
-  h3 { font-size:14px; margin:0 0 12px; }
-  select { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:13px; }
-  .pref-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; font-size:13px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Hardware business data warehouse dashboard: 6 branches, 10 years (2016-2025), OLAP sales, purchasing and inventory analytics in UGX.">
+  <meta name="theme-color" content="#0f1419">
+  <meta property="og:title" content="Hardware Business — Data Warehouse Dashboard">
+  <meta property="og:description"
+    content="6 branches · 10 years (2016-2025) · OLAP dashboard over a PostgreSQL star-schema warehouse.">
+  <meta property="og:type" content="website">
+  <title>Hardware Business — Data Warehouse Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a222c;
+      --ink: #e8eef4;
+      --muted: #93a5b5;
+      --accent: #f5a524;
+      --line: #2b3844;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      padding: 20px 24px 40px;
+      display: grid;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .card .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .card .value {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    h2 {
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 130px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    .bar-track {
+      background: #243140;
+      border-radius: 6px;
+      height: 16px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      background: var(--accent);
+      height: 100%;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+      gap: 14px;
+    }
+
+    .chart {
+      min-width: 0;
+    }
+
+    .chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-empty {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+    }
+
+    .warehouse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
+    }
+
+    .warehouse-group {
+      background: #151c24;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .warehouse-group h3 {
+      font-size: 13px;
+      margin: 0 0 8px;
+    }
+
+    .warehouse-group ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .warehouse-group li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .warehouse-group li span:last-child {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    #error {
+      display: none;
+      background: #3a1d1d;
+      border: 1px solid #7a3333;
+      color: #ffd9d9;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    footer {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin: 0 0 12px;
+    }
+
+    select {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .pref-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <h1>Hardware Business Data Warehouse</h1>
-  <div class="sub">6 branches &middot; 10 years (<span id="k-range">2016&ndash;2025</span>) &middot; OLAP dashboard served by Vercel functions over the warehouse views &amp; data marts</div>
-</header>
-<main>
-  <div id="error"></div>
+  <header>
+    <h1>Hardware Business Data Warehouse</h1>
+    <div class="sub">6 branches &middot; 10 years (<span id="k-range">2016&ndash;2025</span>) &middot; OLAP dashboard
+      served by Vercel functions over the warehouse views &amp; data marts</div>
+  </header>
+  <main>
+    <div id="error"></div>
 
-  <div class="cards">
-    <div class="card"><div class="label">Branches</div><div class="value" id="k-branches">&ndash;</div></div>
-    <div class="card"><div class="label">Sales lines</div><div class="value" id="k-lines">&ndash;</div></div>
-    <div class="card"><div class="label">Revenue (incl. VAT, UGX)</div><div class="value" id="k-revenue">&ndash;</div></div>
-    <div class="card"><div class="label">Stock problems now</div><div class="value" id="k-stock">&ndash;</div></div>
-  </div>
-
-  <div class="chart-grid">
-    <section class="chart">
-      <h2>Revenue trend by year</h2>
-      <div id="revenue-chart" class="muted">Loading&hellip;</div>
-    </section>
-    <section class="chart">
-      <h2>Sales transactions by year</h2>
-      <div id="transactions-chart" class="muted">Loading&hellip;</div>
-    </section>
-    <section class="chart">
-      <h2>Revenue share by category</h2>
-      <div id="category-chart" class="muted">Loading&hellip;</div>
-    </section>
-  </div>
-
-  <section>
-    <h2>Product preference by branch &mdash; most &amp; least bought</h2>
-    <p class="muted">Ranked by net units sold over all 10 years (2016&ndash;2025) in <span id="pref-branch-name">&ndash;</span>.
-      &ldquo;Least bought&rdquo; means the lowest units among products that sold at least once in that branch
-      (products with zero sales there are excluded). Pick a branch to redraw all four charts and the table.</p>
-    <div class="pref-controls">
-      <label for="pref-branch">Branch:</label>
-      <select id="pref-branch" aria-label="Select branch for product preference charts"></select>
+    <div class="cards">
+      <div class="card">
+        <div class="label">Branches</div>
+        <div class="value" id="k-branches">&ndash;</div>
+      </div>
+      <div class="card">
+        <div class="label">Sales lines</div>
+        <div class="value" id="k-lines">&ndash;</div>
+      </div>
+      <div class="card">
+        <div class="label">Revenue (incl. VAT, UGX)</div>
+        <div class="value" id="k-revenue">&ndash;</div>
+      </div>
+      <div class="card">
+        <div class="label">Stock problems now</div>
+        <div class="value" id="k-stock">&ndash;</div>
+      </div>
     </div>
+
+    <section>
+      <h2>Warehouse structure</h2>
+      <div id="warehouse-structure" class="muted">Loading catalog&hellip;</div>
+    </section>
+
     <div class="chart-grid">
       <section class="chart">
-        <h3>Most bought products &mdash; units sold (Top 5)</h3>
-        <div id="pref-top-bars" class="muted">Loading&hellip;</div>
+        <h2>Revenue trend by year</h2>
+        <div id="revenue-chart" class="muted">Loading&hellip;</div>
       </section>
       <section class="chart">
-        <h3>Top 5 share of units sold (pie)</h3>
-        <div id="pref-top-pie" class="muted">Loading&hellip;</div>
+        <h2>Sales transactions by year</h2>
+        <div id="transactions-chart" class="muted">Loading&hellip;</div>
       </section>
       <section class="chart">
-        <h3>Least bought products &mdash; units sold (Bottom 5)</h3>
-        <div id="pref-least-bars" class="muted">Loading&hellip;</div>
-      </section>
-      <section class="chart">
-        <h3>Category revenue share in branch (pie)</h3>
-        <div id="pref-category-pie" class="muted">Loading&hellip;</div>
+        <h2>Revenue share by category</h2>
+        <div id="category-chart" class="muted">Loading&hellip;</div>
       </section>
     </div>
-    <table><thead><tr><th>Preference</th><th>Product</th><th>Category</th><th class="num">Units sold</th><th class="num">Sales lines</th><th class="num">Revenue inc. VAT</th><th class="num">Share of branch units %</th></tr></thead>
-    <tbody id="pref-body"><tr><td colspan="7" class="muted">Loading&hellip;</td></tr></tbody></table>
-  </section>
 
-  <section>
-    <h2>Revenue by branch (all 10 years)</h2>
-    <div id="branch-bars" class="muted">Loading&hellip;</div>
-  </section>
+    <section>
+      <h2>Product preference by branch &mdash; most &amp; least bought</h2>
+      <p class="muted">Ranked by net units sold over all 10 years (2016&ndash;2025) in <span
+          id="pref-branch-name">&ndash;</span>.
+        &ldquo;Least bought&rdquo; means the lowest units among products that sold at least once in that branch
+        (products with zero sales there are excluded). Pick a branch to redraw all four charts and the table.</p>
+      <div class="pref-controls">
+        <label for="pref-branch">Branch:</label>
+        <select id="pref-branch" aria-label="Select branch for product preference charts"></select>
+      </div>
+      <div class="chart-grid">
+        <section class="chart">
+          <h3>Most bought products &mdash; units sold (Top 5)</h3>
+          <div id="pref-top-bars" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Top 5 share of units sold (pie)</h3>
+          <div id="pref-top-pie" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Least bought products &mdash; units sold (Bottom 5)</h3>
+          <div id="pref-least-bars" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Category revenue share in branch (pie)</h3>
+          <div id="pref-category-pie" class="muted">Loading&hellip;</div>
+        </section>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Preference</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th class="num">Units sold</th>
+            <th class="num">Sales lines</th>
+            <th class="num">Revenue inc. VAT</th>
+            <th class="num">Share of branch units %</th>
+          </tr>
+        </thead>
+        <tbody id="pref-body">
+          <tr>
+            <td colspan="7" class="muted">Loading&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <section>
-    <h2>Revenue by year</h2>
-    <table><thead><tr><th>Year</th><th class="num">Transactions</th><th class="num">Revenue inc. VAT</th><th class="num">Profit</th></tr></thead>
-    <tbody id="yearly-body"><tr><td colspan="4" class="muted">Loading&hellip;</td></tr></tbody></table>
-  </section>
+    <section>
+      <h2>Revenue by branch (all 10 years)</h2>
+      <div id="branch-bars" class="muted">Loading&hellip;</div>
+    </section>
 
-  <section>
-    <h2>Category profitability</h2>
-    <table><thead><tr><th>Category</th><th class="num">Revenue inc. VAT</th><th class="num">Profit</th><th class="num">Margin %</th></tr></thead>
-    <tbody id="category-body"><tr><td colspan="4" class="muted">Loading&hellip;</td></tr></tbody></table>
-  </section>
+    <section>
+      <h2>Revenue by year</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th class="num">Transactions</th>
+            <th class="num">Revenue inc. VAT</th>
+            <th class="num">Profit</th>
+          </tr>
+        </thead>
+        <tbody id="yearly-body">
+          <tr>
+            <td colspan="4" class="muted">Loading&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <section>
-    <h2>Top stock problems (latest snapshot)</h2>
-    <table><thead><tr><th>Branch</th><th>Product</th><th>Category</th><th class="num">On hand</th><th class="num">Reorder</th><th class="num">Stock value</th><th>Status</th></tr></thead>
-    <tbody id="stock-body"><tr><td colspan="7" class="muted">Loading&hellip;</td></tr></tbody></table>
-  </section>
+    <section>
+      <h2>Category profitability</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th class="num">Revenue inc. VAT</th>
+            <th class="num">Profit</th>
+            <th class="num">Margin %</th>
+          </tr>
+        </thead>
+        <tbody id="category-body">
+          <tr>
+            <td colspan="4" class="muted">Loading&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <p class="muted">Data pipeline: POS/ERP extracts &rarr; staging &rarr; ETL (SCD1/2/3, junk &amp; role-playing dimensions) &rarr; star-schema warehouse &rarr; data marts / OLAP aggregates &rarr; this dashboard. Metadata &amp; lineage live in the <code>meta</code> schema. SQL: <code>sql/08_bi_queries.sql</code> has the full OLAP query set (roll-up, drill-down, slice/dice, cube).</p>
+    <section>
+      <h2>Top stock problems (latest snapshot)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Branch</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th class="num">On hand</th>
+            <th class="num">Reorder</th>
+            <th class="num">Stock value</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="stock-body">
+          <tr>
+            <td colspan="7" class="muted">Loading&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <footer class="muted">
-    API:
-    <a href="/api/health">/api/health</a> ·
-    <a href="/api/version">/api/version</a> ·
-    <a href="/api/olap?action=branchSummary">/api/olap?action=branchSummary</a> ·
-    <a href="/api/olap?action=monthlyBranch&amp;year=2025&amp;branch=BR001">monthlyBranch slice</a>
-    — full reference in <code>docs/API.md</code> in the
-    <a href="https://github.com/htaremwabit24-dot/hardware-data-warehouse">GitHub repo</a>.
-    Amounts in UGX (VAT 18% included where stated); fiscal year starts 1 July.
-  </footer>
-  <noscript><p>This dashboard needs JavaScript to query the warehouse API; the underlying data and SQL are in the GitHub repository.</p></noscript>
-</main>
-<script>
-  const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('en-US', {maximumFractionDigits: 0});
-  const ugx = (n) => n == null ? '–' : 'UGX ' + fmt(n);
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const chartColors = ['#f5a524', '#55b6a9', '#7b9cff', '#dd79ad', '#9d83df', '#8ebc5a', '#e37d58', '#55a8d4'];
-  function svgNode(name, attrs, text) {
-    const node = document.createElementNS(svgNS, name);
-    Object.entries(attrs || {}).forEach(([key, value]) => node.setAttribute(key, value));
-    if (text != null) node.textContent = text;
-    return node;
-  }
-  function chartSvg(host, label, viewBox) {
-    host.replaceChildren();
-    const svg = svgNode('svg', { viewBox, role: 'img', 'aria-label': label });
-    host.appendChild(svg);
-    return svg;
-  }
-  function chartEmpty(host, message) {
-    host.className = 'chart-empty muted';
-    host.textContent = message;
-  }
-  function chartReady(host) {
-    host.className = '';
-  }
-  function compact(n) {
-    const value = Number(n) || 0;
-    if (value >= 1000000000) return (value / 1000000000).toFixed(1) + 'B';
-    if (value >= 1000000) return (value / 1000000).toFixed(1) + 'M';
-    if (value >= 1000) return (value / 1000).toFixed(0) + 'K';
-    return fmt(value);
-  }
-  function renderRevenueChart(rows) {
-    const host = document.getElementById('revenue-chart');
-    const data = rows.map(r => ({ year: r.calendar_year, value: Number(r.revenue_inc_tax) || 0 }));
-    if (!data.length) return chartEmpty(host, 'No yearly revenue data available.');
-    chartReady(host);
-    const svg = chartSvg(host, 'Line chart showing yearly revenue including VAT', '0 0 720 280');
-    const left = 72, right = 700, top = 20, bottom = 220;
-    const max = Math.max(...data.map(d => d.value), 1);
-    for (let i = 0; i <= 4; i++) {
-      const y = bottom - (bottom - top) * i / 4;
-      svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
-      svg.appendChild(svgNode('text', { x: left - 10, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
+    <p class="muted">Data pipeline: POS/ERP extracts &rarr; staging &rarr; ETL (SCD1/2/3, junk &amp; role-playing
+      dimensions) &rarr; star-schema warehouse &rarr; data marts / OLAP aggregates &rarr; this dashboard. Metadata &amp;
+      lineage live in the <code>meta</code> schema. SQL: <code>sql/08_bi_queries.sql</code> has the full OLAP query set
+      (roll-up, drill-down, slice/dice, cube).</p>
+
+    <footer class="muted">
+      API:
+      <a href="/api/health">/api/health</a> ·
+      <a href="/api/version">/api/version</a> ·
+      <a href="/api/olap?action=branchSummary">/api/olap?action=branchSummary</a> ·
+      <a href="/api/olap?action=monthlyBranch&amp;year=2025&amp;branch=BR001">monthlyBranch slice</a>
+      — full reference in <code>docs/API.md</code> in the
+      <a href="https://github.com/htaremwabit24-dot/hardware-data-warehouse">GitHub repo</a>.
+      Amounts in UGX (VAT 18% included where stated); fiscal year starts 1 July.
+    </footer>
+    <noscript>
+      <p>This dashboard needs JavaScript to query the warehouse API; the underlying data and SQL are in the GitHub
+        repository.</p>
+    </noscript>
+  </main>
+  <script>
+    const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    const ugx = (n) => n == null ? '–' : 'UGX ' + fmt(n);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const chartColors = ['#f5a524', '#55b6a9', '#7b9cff', '#dd79ad', '#9d83df', '#8ebc5a', '#e37d58', '#55a8d4'];
+    function svgNode(name, attrs, text) {
+      const node = document.createElementNS(svgNS, name);
+      Object.entries(attrs || {}).forEach(([key, value]) => node.setAttribute(key, value));
+      if (text != null) node.textContent = text;
+      return node;
     }
-    const points = data.map((d, i) => ({
-      x: data.length === 1 ? (left + right) / 2 : left + (right - left) * i / (data.length - 1),
-      y: bottom - (bottom - top) * d.value / max,
-      ...d
-    }));
-    svg.appendChild(svgNode('polyline', {
-      points: points.map(p => p.x + ',' + p.y).join(' '),
-      fill: 'none', stroke: '#f5a524', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
-    }));
-    points.forEach(p => {
-      const circle = svgNode('circle', { cx: p.x, cy: p.y, r: 4, fill: '#f5a524', stroke: '#1a222c', 'stroke-width': 2 });
-      circle.appendChild(svgNode('title', {}, p.year + ': ' + ugx(p.value)));
-      svg.appendChild(circle);
-      svg.appendChild(svgNode('text', { x: p.x, y: 246, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(p.year)));
-    });
-  }
-  function renderTransactionsChart(rows) {
-    const host = document.getElementById('transactions-chart');
-    const data = rows.map(r => ({ year: r.calendar_year, value: Number(r.transactions) || 0 }));
-    if (!data.length) return chartEmpty(host, 'No yearly transaction data available.');
-    chartReady(host);
-    const svg = chartSvg(host, 'Bar chart showing sales transactions by year', '0 0 720 280');
-    const left = 58, right = 700, top = 20, bottom = 220;
-    const max = Math.max(...data.map(d => d.value), 1);
-    for (let i = 0; i <= 4; i++) {
-      const y = bottom - (bottom - top) * i / 4;
-      svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
-      svg.appendChild(svgNode('text', { x: left - 9, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
+    function chartSvg(host, label, viewBox) {
+      host.replaceChildren();
+      const svg = svgNode('svg', { viewBox, role: 'img', 'aria-label': label });
+      host.appendChild(svg);
+      return svg;
     }
-    const step = (right - left) / data.length;
-    const width = Math.min(38, step * 0.62);
-    data.forEach((d, i) => {
-      const height = (bottom - top) * d.value / max;
-      const x = left + step * i + (step - width) / 2;
-      const rect = svgNode('rect', { x, y: bottom - height, width, height, rx: 3, fill: chartColors[0] });
-      rect.appendChild(svgNode('title', {}, d.year + ': ' + fmt(d.value) + ' transactions'));
-      svg.appendChild(rect);
-      svg.appendChild(svgNode('text', { x: x + width / 2, y: 246, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(d.year)));
-    });
-  }
-  function renderCategoryChart(rows) {
-    const host = document.getElementById('category-chart');
-    const data = rows.map(r => ({ name: String(r.category), value: Number(r.sales_inc_tax) || 0 }))
-      .filter(d => d.value > 0);
-    const total = data.reduce((sum, d) => sum + d.value, 0);
-    if (!data.length || !total) return chartEmpty(host, 'No category revenue data available.');
-    chartReady(host);
-    const svg = chartSvg(host, 'Pie chart showing revenue share by category', '0 0 520 240');
-    const cx = 126, cy = 120, radius = 78, stroke = 34;
-    const circumference = 2 * Math.PI * radius;
-    let offset = 0;
-    data.forEach((d, i) => {
-      const length = circumference * d.value / total;
-      const circle = svgNode('circle', {
-        cx, cy, r: radius, fill: 'none', stroke: chartColors[i % chartColors.length], 'stroke-width': stroke,
-        'stroke-dasharray': length + ' ' + (circumference - length), 'stroke-dashoffset': -offset,
-        transform: 'rotate(-90 ' + cx + ' ' + cy + ')'
-      });
-      circle.appendChild(svgNode('title', {}, d.name + ': ' + ugx(d.value) + ' (' + (d.value / total * 100).toFixed(1) + '%)'));
-      svg.appendChild(circle);
-      offset += length;
-
-      const y = 24 + i * Math.min(24, 192 / data.length);
-      svg.appendChild(svgNode('circle', { cx: 248, cy: y - 4, r: 5, fill: chartColors[i % chartColors.length] }));
-      const label = svgNode('text', { x: 262, y, fill: '#e8eef4', 'font-size': 12 }, d.name);
-      label.appendChild(svgNode('title', {}, d.name));
-      svg.appendChild(label);
-      svg.appendChild(svgNode('text', { x: 508, y, fill: '#93a5b5', 'font-size': 12, 'text-anchor': 'end' }, (d.value / total * 100).toFixed(1) + '%'));
-    });
-  }
-  // Generic donut pie: slices are { name, value (proportion), tooltip }.
-  function renderSharePie(hostId, slices, ariaLabel, emptyMsg) {
-    const host = document.getElementById(hostId);
-    const data = slices.filter(d => Number(d.value) > 0);
-    const total = data.reduce((sum, d) => sum + Number(d.value), 0);
-    if (!data.length || !total) return chartEmpty(host, emptyMsg);
-    chartReady(host);
-    const svg = chartSvg(host, ariaLabel, '0 0 520 240');
-    const cx = 126, cy = 120, radius = 78, stroke = 34;
-    const circumference = 2 * Math.PI * radius;
-    let offset = 0;
-    data.forEach((d, i) => {
-      const length = circumference * Number(d.value) / total;
-      const circle = svgNode('circle', {
-        cx, cy, r: radius, fill: 'none', stroke: chartColors[i % chartColors.length], 'stroke-width': stroke,
-        'stroke-dasharray': length + ' ' + (circumference - length), 'stroke-dashoffset': -offset,
-        transform: 'rotate(-90 ' + cx + ' ' + cy + ')'
-      });
-      circle.appendChild(svgNode('title', {}, d.tooltip || d.name));
-      svg.appendChild(circle);
-      offset += length;
-      const y = 24 + i * Math.min(24, 192 / data.length);
-      svg.appendChild(svgNode('circle', { cx: 248, cy: y - 4, r: 5, fill: chartColors[i % chartColors.length] }));
-      const label = svgNode('text', { x: 262, y, fill: '#e8eef4', 'font-size': 12 }, d.name);
-      label.appendChild(svgNode('title', {}, d.name));
-      svg.appendChild(label);
-      svg.appendChild(svgNode('text', { x: 508, y, fill: '#93a5b5', 'font-size': 12, 'text-anchor': 'end' }, (Number(d.value) / total * 100).toFixed(1) + '%'));
-    });
-  }
-  // Horizontal bar list (product name | bar | units), like the branch bars.
-  function renderProductBars(hostId, rows, emptyMsg) {
-    const host = document.getElementById(hostId);
-    if (!rows.length) { host.className = 'muted'; host.textContent = emptyMsg; return; }
-    host.className = '';
-    const max = Math.max(...rows.map(r => Number(r.net_quantity) || 0), 1);
-    host.innerHTML = rows.map(r =>
-      '<div class="bar-row" title="' + r.product_name + ' · ' + r.category + ' · ' + ugx(r.sales_inc_tax) + '">' +
-      '<span>' + r.product_name + '</span>' +
-      '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
-      (Math.max(Number(r.net_quantity) || 0, 0) / max * 100).toFixed(1) + '%"></span></span>' +
-      '<span class="num">' + fmt(r.net_quantity) + ' units</span></div>'
-    ).join('');
-  }
-  function productRow(r, preference) {
-    return '<tr><td>' + preference + '</td><td>' + r.product_name + '</td><td>' + r.category +
-      '</td><td class="num">' + fmt(r.net_quantity) + '</td><td class="num">' + fmt(r.sales_lines) +
-      '</td><td class="num">' + ugx(r.sales_inc_tax) + '</td><td class="num">' +
-      (r.qty_share_pct == null ? '–' : Number(r.qty_share_pct).toFixed(2)) + '</td></tr>';
-  }
-  function showError(msg) {
-    const el = document.getElementById('error');
-    el.style.display = 'block';
-    el.textContent = 'Could not load warehouse data: ' + msg;
-  }
-  async function fetchJson(url) {
-    const response = await fetch(url);
-    const contentType = response.headers.get('content-type') || '';
-    const body = await response.text();
-    if (!contentType.toLowerCase().includes('application/json')) {
-      if (contentType.toLowerCase().includes('text/html') || /^\s*</.test(body)) {
-        throw new Error('The server returned an HTML page for ' + url + ' (HTTP ' + response.status +
-          '). The warehouse API is not available at this deployment. Deploy the project on Vercel with the repository root as the project root so /api/* functions are published.');
+    function chartEmpty(host, message) {
+      host.className = 'chart-empty muted';
+      host.textContent = message;
+    }
+    function chartReady(host) {
+      host.className = '';
+    }
+    function compact(n) {
+      const value = Number(n) || 0;
+      if (value >= 1000000000) return (value / 1000000000).toFixed(1) + 'B';
+      if (value >= 1000000) return (value / 1000000).toFixed(1) + 'M';
+      if (value >= 1000) return (value / 1000).toFixed(0) + 'K';
+      return fmt(value);
+    }
+    function renderRevenueChart(rows) {
+      const host = document.getElementById('revenue-chart');
+      const data = rows.map(r => ({ year: r.calendar_year, value: Number(r.revenue_inc_tax) || 0 }));
+      if (!data.length) return chartEmpty(host, 'No yearly revenue data available.');
+      chartReady(host);
+      const svg = chartSvg(host, 'Line chart showing yearly revenue including VAT', '0 0 720 280');
+      const left = 72, right = 700, top = 20, bottom = 220;
+      const max = Math.max(...data.map(d => d.value), 1);
+      for (let i = 0; i <= 4; i++) {
+        const y = bottom - (bottom - top) * i / 4;
+        svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
+        svg.appendChild(svgNode('text', { x: left - 10, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
       }
-      throw new Error('The server returned a non-JSON response for ' + url + ' (HTTP ' + response.status + ').');
-    }
-    let data;
-    try {
-      data = JSON.parse(body);
-    } catch (error) {
-      throw new Error('The server returned invalid JSON for ' + url + ' (HTTP ' + response.status + ').');
-    }
-    if (!response.ok || !data.ok) {
-      throw new Error(data.error || ('Request to ' + url + ' failed (HTTP ' + response.status + ').'));
-    }
-    return data;
-  }
-  async function get(action) {
-    const data = await fetchJson('/api/olap?action=' + encodeURIComponent(action));
-    return data.rows;
-  }
-  async function getAction(action, extraQuery) {
-    const data = await fetchJson('/api/olap?action=' + encodeURIComponent(action) + (extraQuery || ''));
-    return data.rows;
-  }
-  // Redraws the whole product-preference section for one branch. Errors are
-  // shown inside the section only, so a failure here does not blank the
-  // rest of the dashboard that already loaded.
-  async function loadProductPreference(branchId) {
-    const sel = document.getElementById('pref-branch');
-    const opt = sel && branchId ? sel.querySelector('option[value="' + branchId + '"]') : null;
-    const branchLabel = opt ? opt.textContent : branchId;
-    document.getElementById('pref-branch-name').textContent = branchLabel;
-    ['pref-top-bars', 'pref-least-bars'].forEach(id => {
-      const el = document.getElementById(id);
-      el.className = 'muted'; el.textContent = 'Loading…';
-    });
-    ['pref-top-pie', 'pref-category-pie'].forEach(id => chartEmpty(document.getElementById(id), 'Loading…'));
-    document.getElementById('pref-body').innerHTML =
-      '<tr><td colspan="7" class="muted">Loading…</td></tr>';
-    try {
-      const suffix = '&branch=' + encodeURIComponent(branchId);
-      const [top, least, cats] = await Promise.all([
-        getAction('branchTopProducts', suffix),
-        getAction('branchLeastProducts', suffix),
-        getAction('branchCategoryShare', suffix)
-      ]);
-      renderProductBars('pref-top-bars', top, 'No product sales in this branch yet.');
-      renderProductBars('pref-least-bars', least, 'No product sales in this branch yet.');
-
-      // Pie of the Top 5's share of ALL units in the branch: slice values
-      // are qty_share_pct, plus an "All other products" remainder slice.
-      const topShares = top.map(r => Number(r.qty_share_pct) || 0);
-      const topShareTotal = topShares.reduce((s, v) => s + v, 0);
-      const pieSlices = top.map((r, i) => ({
-        name: r.product_name,
-        value: topShares[i],
-        tooltip: r.product_name + ': ' + topShares[i].toFixed(2) + '% of units (' + fmt(r.net_quantity) + ' units, ' + ugx(r.sales_inc_tax) + ')'
+      const points = data.map((d, i) => ({
+        x: data.length === 1 ? (left + right) / 2 : left + (right - left) * i / (data.length - 1),
+        y: bottom - (bottom - top) * d.value / max,
+        ...d
       }));
-      if (topShareTotal > 0 && topShareTotal < 100) {
-        pieSlices.push({
-          name: 'All other products',
-          value: 100 - topShareTotal,
-          tooltip: 'All other products: ' + (100 - topShareTotal).toFixed(2) + '% of units'
-        });
+      svg.appendChild(svgNode('polyline', {
+        points: points.map(p => p.x + ',' + p.y).join(' '),
+        fill: 'none', stroke: '#f5a524', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+      }));
+      points.forEach(p => {
+        const circle = svgNode('circle', { cx: p.x, cy: p.y, r: 4, fill: '#f5a524', stroke: '#1a222c', 'stroke-width': 2 });
+        circle.appendChild(svgNode('title', {}, p.year + ': ' + ugx(p.value)));
+        svg.appendChild(circle);
+        svg.appendChild(svgNode('text', { x: p.x, y: 246, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(p.year)));
+      });
+    }
+    function renderTransactionsChart(rows) {
+      const host = document.getElementById('transactions-chart');
+      const data = rows.map(r => ({ year: r.calendar_year, value: Number(r.transactions) || 0 }));
+      if (!data.length) return chartEmpty(host, 'No yearly transaction data available.');
+      chartReady(host);
+      const svg = chartSvg(host, 'Bar chart showing sales transactions by year', '0 0 720 280');
+      const left = 58, right = 700, top = 20, bottom = 220;
+      const max = Math.max(...data.map(d => d.value), 1);
+      for (let i = 0; i <= 4; i++) {
+        const y = bottom - (bottom - top) * i / 4;
+        svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
+        svg.appendChild(svgNode('text', { x: left - 9, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
       }
-      renderSharePie('pref-top-pie', pieSlices,
-        'Pie chart of the top 5 products share of units sold in ' + branchLabel,
-        'No product sales in this branch yet.');
+      const step = (right - left) / data.length;
+      const width = Math.min(38, step * 0.62);
+      data.forEach((d, i) => {
+        const height = (bottom - top) * d.value / max;
+        const x = left + step * i + (step - width) / 2;
+        const rect = svgNode('rect', { x, y: bottom - height, width, height, rx: 3, fill: chartColors[0] });
+        rect.appendChild(svgNode('title', {}, d.year + ': ' + fmt(d.value) + ' transactions'));
+        svg.appendChild(rect);
+        svg.appendChild(svgNode('text', { x: x + width / 2, y: 246, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(d.year)));
+      });
+    }
+    function renderCategoryChart(rows) {
+      const host = document.getElementById('category-chart');
+      const data = rows.map(r => ({ name: String(r.category), value: Number(r.sales_inc_tax) || 0 }))
+        .filter(d => d.value > 0);
+      const total = data.reduce((sum, d) => sum + d.value, 0);
+      if (!data.length || !total) return chartEmpty(host, 'No category revenue data available.');
+      chartReady(host);
+      const svg = chartSvg(host, 'Pie chart showing revenue share by category', '0 0 520 240');
+      const cx = 126, cy = 120, radius = 78, stroke = 34;
+      const circumference = 2 * Math.PI * radius;
+      let offset = 0;
+      data.forEach((d, i) => {
+        const length = circumference * d.value / total;
+        const circle = svgNode('circle', {
+          cx, cy, r: radius, fill: 'none', stroke: chartColors[i % chartColors.length], 'stroke-width': stroke,
+          'stroke-dasharray': length + ' ' + (circumference - length), 'stroke-dashoffset': -offset,
+          transform: 'rotate(-90 ' + cx + ' ' + cy + ')'
+        });
+        circle.appendChild(svgNode('title', {}, d.name + ': ' + ugx(d.value) + ' (' + (d.value / total * 100).toFixed(1) + '%)'));
+        svg.appendChild(circle);
+        offset += length;
 
-      const catTotal = cats.reduce((s, r) => s + (Number(r.sales_inc_tax) || 0), 0);
-      renderSharePie('pref-category-pie', cats.map(r => ({
-        name: String(r.category),
-        value: Number(r.sales_inc_tax) || 0,
-        tooltip: r.category + ': ' + ugx(r.sales_inc_tax) +
-          (catTotal ? ' (' + (Number(r.sales_inc_tax) / catTotal * 100).toFixed(1) + '%)' : '')
-      })), 'Pie chart of category revenue share in ' + branchLabel,
-        'No category revenue in this branch yet.');
-
-      document.getElementById('pref-body').innerHTML =
-        top.map(r => productRow(r, 'Most bought #' + r.qty_rank)).join('') +
-        least.map(r => productRow(r, 'Least bought #' + r.qty_rank)).join('') ||
-        '<tr><td colspan="7" class="muted">No product sales in this branch yet.</td></tr>';
-    } catch (e) {
+        const y = 24 + i * Math.min(24, 192 / data.length);
+        svg.appendChild(svgNode('circle', { cx: 248, cy: y - 4, r: 5, fill: chartColors[i % chartColors.length] }));
+        const label = svgNode('text', { x: 262, y, fill: '#e8eef4', 'font-size': 12 }, d.name);
+        label.appendChild(svgNode('title', {}, d.name));
+        svg.appendChild(label);
+        svg.appendChild(svgNode('text', { x: 508, y, fill: '#93a5b5', 'font-size': 12, 'text-anchor': 'end' }, (d.value / total * 100).toFixed(1) + '%'));
+      });
+    }
+    function renderWarehouseStructure(objects) {
+      const host = document.getElementById('warehouse-structure');
+      const groups = [
+        { title: 'Dimensions', items: objects.filter(o => o.schema_name === 'dw' && o.object_name.startsWith('dim_')) },
+        { title: 'Fact tables', items: objects.filter(o => o.schema_name === 'dw' && o.object_name.startsWith('fact_')) },
+        { title: 'Data marts', items: objects.filter(o => o.schema_name.startsWith('mart_')) },
+        { title: 'Metadata', items: objects.filter(o => o.schema_name === 'meta') },
+        { title: 'Factless fact tables', items: objects.filter(o => o.object_name.startsWith('factless_')) }
+      ];
+      host.className = 'warehouse-grid';
+      host.replaceChildren();
+      groups.forEach(group => {
+        const card = document.createElement('div');
+        card.className = 'warehouse-group';
+        const heading = document.createElement('h3');
+        heading.textContent = group.title + ' (' + group.items.length + ')';
+        card.appendChild(heading);
+        if (!group.items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'muted';
+          empty.textContent = group.title === 'Factless fact tables'
+            ? 'None are currently modeled in this warehouse.'
+            : 'No objects found.';
+          card.appendChild(empty);
+        } else {
+          const list = document.createElement('ul');
+          group.items.forEach(item => {
+            const row = document.createElement('li');
+            const name = document.createElement('span');
+            name.textContent = item.schema_name + '.' + item.object_name;
+            const type = document.createElement('span');
+            type.textContent = item.object_type;
+            row.append(name, type);
+            list.appendChild(row);
+          });
+          card.appendChild(list);
+        }
+        host.appendChild(card);
+      });
+    }
+    // Generic donut pie: slices are { name, value (proportion), tooltip }.
+    function renderSharePie(hostId, slices, ariaLabel, emptyMsg) {
+      const host = document.getElementById(hostId);
+      const data = slices.filter(d => Number(d.value) > 0);
+      const total = data.reduce((sum, d) => sum + Number(d.value), 0);
+      if (!data.length || !total) return chartEmpty(host, emptyMsg);
+      chartReady(host);
+      const svg = chartSvg(host, ariaLabel, '0 0 520 240');
+      const cx = 126, cy = 120, radius = 78, stroke = 34;
+      const circumference = 2 * Math.PI * radius;
+      let offset = 0;
+      data.forEach((d, i) => {
+        const length = circumference * Number(d.value) / total;
+        const circle = svgNode('circle', {
+          cx, cy, r: radius, fill: 'none', stroke: chartColors[i % chartColors.length], 'stroke-width': stroke,
+          'stroke-dasharray': length + ' ' + (circumference - length), 'stroke-dashoffset': -offset,
+          transform: 'rotate(-90 ' + cx + ' ' + cy + ')'
+        });
+        circle.appendChild(svgNode('title', {}, d.tooltip || d.name));
+        svg.appendChild(circle);
+        offset += length;
+        const y = 24 + i * Math.min(24, 192 / data.length);
+        svg.appendChild(svgNode('circle', { cx: 248, cy: y - 4, r: 5, fill: chartColors[i % chartColors.length] }));
+        const label = svgNode('text', { x: 262, y, fill: '#e8eef4', 'font-size': 12 }, d.name);
+        label.appendChild(svgNode('title', {}, d.name));
+        svg.appendChild(label);
+        svg.appendChild(svgNode('text', { x: 508, y, fill: '#93a5b5', 'font-size': 12, 'text-anchor': 'end' }, (Number(d.value) / total * 100).toFixed(1) + '%'));
+      });
+    }
+    // Horizontal bar list (product name | bar | units), like the branch bars.
+    function renderProductBars(hostId, rows, emptyMsg) {
+      const host = document.getElementById(hostId);
+      if (!rows.length) { host.className = 'muted'; host.textContent = emptyMsg; return; }
+      host.className = '';
+      const max = Math.max(...rows.map(r => Number(r.net_quantity) || 0), 1);
+      host.innerHTML = rows.map(r =>
+        '<div class="bar-row" title="' + r.product_name + ' · ' + r.category + ' · ' + ugx(r.sales_inc_tax) + '">' +
+        '<span>' + r.product_name + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+        (Math.max(Number(r.net_quantity) || 0, 0) / max * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="num">' + fmt(r.net_quantity) + ' units</span></div>'
+      ).join('');
+    }
+    function productRow(r, preference) {
+      return '<tr><td>' + preference + '</td><td>' + r.product_name + '</td><td>' + r.category +
+        '</td><td class="num">' + fmt(r.net_quantity) + '</td><td class="num">' + fmt(r.sales_lines) +
+        '</td><td class="num">' + ugx(r.sales_inc_tax) + '</td><td class="num">' +
+        (r.qty_share_pct == null ? '–' : Number(r.qty_share_pct).toFixed(2)) + '</td></tr>';
+    }
+    function showError(msg) {
+      const el = document.getElementById('error');
+      el.style.display = 'block';
+      el.textContent = 'Could not load warehouse data: ' + msg;
+    }
+    async function fetchJson(url) {
+      const response = await fetch(url);
+      const contentType = response.headers.get('content-type') || '';
+      const body = await response.text();
+      if (!contentType.toLowerCase().includes('application/json')) {
+        if (contentType.toLowerCase().includes('text/html') || /^\s*</.test(body)) {
+          throw new Error('The server returned an HTML page for ' + url + ' (HTTP ' + response.status +
+            '). The warehouse API is not available at this deployment. Deploy the project on Vercel with the repository root as the project root so /api/* functions are published.');
+        }
+        throw new Error('The server returned a non-JSON response for ' + url + ' (HTTP ' + response.status + ').');
+      }
+      let data;
+      try {
+        data = JSON.parse(body);
+      } catch (error) {
+        throw new Error('The server returned invalid JSON for ' + url + ' (HTTP ' + response.status + ').');
+      }
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || ('Request to ' + url + ' failed (HTTP ' + response.status + ').'));
+      }
+      return data;
+    }
+    async function get(action) {
+      const data = await fetchJson('/api/olap?action=' + encodeURIComponent(action));
+      return data.rows;
+    }
+    async function getAction(action, extraQuery) {
+      const data = await fetchJson('/api/olap?action=' + encodeURIComponent(action) + (extraQuery || ''));
+      return data.rows;
+    }
+    // Redraws the whole product-preference section for one branch. Errors are
+    // shown inside the section only, so a failure here does not blank the
+    // rest of the dashboard that already loaded.
+    async function loadProductPreference(branchId) {
+      const sel = document.getElementById('pref-branch');
+      const opt = sel && branchId ? sel.querySelector('option[value="' + branchId + '"]') : null;
+      const branchLabel = opt ? opt.textContent : branchId;
+      document.getElementById('pref-branch-name').textContent = branchLabel;
       ['pref-top-bars', 'pref-least-bars'].forEach(id => {
         const el = document.getElementById(id);
-        el.className = 'muted'; el.textContent = 'Could not load: ' + e.message;
+        el.className = 'muted'; el.textContent = 'Loading…';
       });
-      ['pref-top-pie', 'pref-category-pie'].forEach(id =>
-        chartEmpty(document.getElementById(id), 'Could not load: ' + e.message));
+      ['pref-top-pie', 'pref-category-pie'].forEach(id => chartEmpty(document.getElementById(id), 'Loading…'));
       document.getElementById('pref-body').innerHTML =
-        '<tr><td colspan="7" class="muted">Could not load product preference: ' + e.message + '</td></tr>';
-    }
-  }
-  async function init() {
-    try {
-      const health = await fetchJson('/api/health');
-      document.getElementById('k-branches').textContent = health.branches;
-      document.getElementById('k-lines').textContent = fmt(health.sales_lines);
-      const rangeEl = document.getElementById('k-range');
-      if (rangeEl && health.first_date && health.last_date) {
-        rangeEl.textContent = health.first_date + ' to ' + health.last_date;
+        '<tr><td colspan="7" class="muted">Loading…</td></tr>';
+      try {
+        const suffix = '&branch=' + encodeURIComponent(branchId);
+        const [top, least, cats] = await Promise.all([
+          getAction('branchTopProducts', suffix),
+          getAction('branchLeastProducts', suffix),
+          getAction('branchCategoryShare', suffix)
+        ]);
+        renderProductBars('pref-top-bars', top, 'No product sales in this branch yet.');
+        renderProductBars('pref-least-bars', least, 'No product sales in this branch yet.');
+
+        // Pie of the Top 5's share of ALL units in the branch: slice values
+        // are qty_share_pct, plus an "All other products" remainder slice.
+        const topShares = top.map(r => Number(r.qty_share_pct) || 0);
+        const topShareTotal = topShares.reduce((s, v) => s + v, 0);
+        const pieSlices = top.map((r, i) => ({
+          name: r.product_name,
+          value: topShares[i],
+          tooltip: r.product_name + ': ' + topShares[i].toFixed(2) + '% of units (' + fmt(r.net_quantity) + ' units, ' + ugx(r.sales_inc_tax) + ')'
+        }));
+        if (topShareTotal > 0 && topShareTotal < 100) {
+          pieSlices.push({
+            name: 'All other products',
+            value: 100 - topShareTotal,
+            tooltip: 'All other products: ' + (100 - topShareTotal).toFixed(2) + '% of units'
+          });
+        }
+        renderSharePie('pref-top-pie', pieSlices,
+          'Pie chart of the top 5 products share of units sold in ' + branchLabel,
+          'No product sales in this branch yet.');
+
+        const catTotal = cats.reduce((s, r) => s + (Number(r.sales_inc_tax) || 0), 0);
+        renderSharePie('pref-category-pie', cats.map(r => ({
+          name: String(r.category),
+          value: Number(r.sales_inc_tax) || 0,
+          tooltip: r.category + ': ' + ugx(r.sales_inc_tax) +
+            (catTotal ? ' (' + (Number(r.sales_inc_tax) / catTotal * 100).toFixed(1) + '%)' : '')
+        })), 'Pie chart of category revenue share in ' + branchLabel,
+          'No category revenue in this branch yet.');
+
+        document.getElementById('pref-body').innerHTML =
+          top.map(r => productRow(r, 'Most bought #' + r.qty_rank)).join('') +
+          least.map(r => productRow(r, 'Least bought #' + r.qty_rank)).join('') ||
+          '<tr><td colspan="7" class="muted">No product sales in this branch yet.</td></tr>';
+      } catch (e) {
+        ['pref-top-bars', 'pref-least-bars'].forEach(id => {
+          const el = document.getElementById(id);
+          el.className = 'muted'; el.textContent = 'Could not load: ' + e.message;
+        });
+        ['pref-top-pie', 'pref-category-pie'].forEach(id =>
+          chartEmpty(document.getElementById(id), 'Could not load: ' + e.message));
+        document.getElementById('pref-body').innerHTML =
+          '<tr><td colspan="7" class="muted">Could not load product preference: ' + e.message + '</td></tr>';
       }
-
-      const [branches, yearly, categories, stock] = await Promise.all([
-        get('branchSummary'), get('yearlyTrend'), get('category'), get('inventoryProblems')
-      ]);
-
-      renderRevenueChart(yearly);
-      renderTransactionsChart(yearly);
-      renderCategoryChart(categories);
-
-      const totalRevenue = yearly.reduce((s, r) => s + Number(r.revenue_inc_tax || 0), 0);
-      document.getElementById('k-revenue').textContent = ugx(totalRevenue);
-      document.getElementById('k-stock').textContent = stock.length;
-
-      const maxRev = Math.max(...branches.map(b => Number(b.sales_inc_tax || 0)), 1);
-      document.getElementById('branch-bars').innerHTML = branches.map(b =>
-        '<div class="bar-row"><span>' + b.branch_name + '</span>' +
-        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
-        (Number(b.sales_inc_tax) / maxRev * 100).toFixed(1) + '%"></span></span>' +
-        '<span class="num">' + ugx(b.sales_inc_tax) + '</span></div>'
-      ).join('');
-
-      const prefSel = document.getElementById('pref-branch');
-      branches.forEach(b => {
-        const o = document.createElement('option');
-        o.value = b.branch_id;
-        o.textContent = b.branch_name + ' (' + b.branch_id + ')';
-        prefSel.appendChild(o);
-      });
-      const initialBranch = branches.some(b => b.branch_id === 'BR001')
-        ? 'BR001' : (branches[0] && branches[0].branch_id) || 'BR001';
-      prefSel.value = initialBranch;
-      prefSel.addEventListener('change', () => loadProductPreference(prefSel.value));
-      await loadProductPreference(initialBranch);
-
-      document.getElementById('yearly-body').innerHTML = yearly.map(r =>
-        '<tr><td>' + r.calendar_year + '</td><td class="num">' + fmt(r.transactions) +
-        '</td><td class="num">' + ugx(r.revenue_inc_tax) + '</td><td class="num">' + ugx(r.profit_amount) + '</td></tr>'
-      ).join('');
-
-      document.getElementById('category-body').innerHTML = categories.map(r =>
-        '<tr><td>' + r.category + '</td><td class="num">' + ugx(r.sales_inc_tax) +
-        '</td><td class="num">' + ugx(r.profit_amount) + '</td><td class="num">' +
-        (r.margin_pct == null ? '–' : Number(r.margin_pct).toFixed(1)) + '</td></tr>'
-      ).join('');
-
-      document.getElementById('stock-body').innerHTML = stock.slice(0, 10).map(r =>
-        '<tr><td>' + r.branch_name + '</td><td>' + r.product_name + '</td><td>' + r.category +
-        '</td><td class="num">' + fmt(r.quantity_on_hand) + '</td><td class="num">' + fmt(r.reorder_level) +
-        '</td><td class="num">' + ugx(r.inventory_value) + '</td><td>' + r.stock_status + '</td></tr>'
-      ).join('') || '<tr><td colspan="7" class="muted">No stock problems in latest snapshot.</td></tr>';
-    } catch (e) {
-      showError(e.message);
     }
-  }
-  init();
-</script>
+    async function init() {
+      try {
+        const health = await fetchJson('/api/health');
+        document.getElementById('k-branches').textContent = health.branches;
+        document.getElementById('k-lines').textContent = fmt(health.sales_lines);
+        const rangeEl = document.getElementById('k-range');
+        if (rangeEl && health.first_date && health.last_date) {
+          rangeEl.textContent = health.first_date + ' to ' + health.last_date;
+        }
+
+        const [branches, yearly, categories, stock, warehouseCatalog] = await Promise.all([
+          get('branchSummary'), get('yearlyTrend'), get('category'), get('inventoryProblems'),
+          get('warehouseCatalog')
+        ]);
+
+        renderRevenueChart(yearly);
+        renderTransactionsChart(yearly);
+        renderCategoryChart(categories);
+        renderWarehouseStructure(warehouseCatalog);
+
+        const totalRevenue = yearly.reduce((s, r) => s + Number(r.revenue_inc_tax || 0), 0);
+        document.getElementById('k-revenue').textContent = ugx(totalRevenue);
+        document.getElementById('k-stock').textContent = stock.length;
+
+        const maxRev = Math.max(...branches.map(b => Number(b.sales_inc_tax || 0)), 1);
+        document.getElementById('branch-bars').innerHTML = branches.map(b =>
+          '<div class="bar-row"><span>' + b.branch_name + '</span>' +
+          '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+          (Number(b.sales_inc_tax) / maxRev * 100).toFixed(1) + '%"></span></span>' +
+          '<span class="num">' + ugx(b.sales_inc_tax) + '</span></div>'
+        ).join('');
+
+        const prefSel = document.getElementById('pref-branch');
+        branches.forEach(b => {
+          const o = document.createElement('option');
+          o.value = b.branch_id;
+          o.textContent = b.branch_name + ' (' + b.branch_id + ')';
+          prefSel.appendChild(o);
+        });
+        const initialBranch = branches.some(b => b.branch_id === 'BR001')
+          ? 'BR001' : (branches[0] && branches[0].branch_id) || 'BR001';
+        prefSel.value = initialBranch;
+        prefSel.addEventListener('change', () => loadProductPreference(prefSel.value));
+        await loadProductPreference(initialBranch);
+
+        document.getElementById('yearly-body').innerHTML = yearly.map(r =>
+          '<tr><td>' + r.calendar_year + '</td><td class="num">' + fmt(r.transactions) +
+          '</td><td class="num">' + ugx(r.revenue_inc_tax) + '</td><td class="num">' + ugx(r.profit_amount) + '</td></tr>'
+        ).join('');
+
+        document.getElementById('category-body').innerHTML = categories.map(r =>
+          '<tr><td>' + r.category + '</td><td class="num">' + ugx(r.sales_inc_tax) +
+          '</td><td class="num">' + ugx(r.profit_amount) + '</td><td class="num">' +
+          (r.margin_pct == null ? '–' : Number(r.margin_pct).toFixed(1)) + '</td></tr>'
+        ).join('');
+
+        document.getElementById('stock-body').innerHTML = stock.slice(0, 10).map(r =>
+          '<tr><td>' + r.branch_name + '</td><td>' + r.product_name + '</td><td>' + r.category +
+          '</td><td class="num">' + fmt(r.quantity_on_hand) + '</td><td class="num">' + fmt(r.reorder_level) +
+          '</td><td class="num">' + ugx(r.inventory_value) + '</td><td>' + r.stock_status + '</td></tr>'
+        ).join('') || '<tr><td colspan="7" class="muted">No stock problems in latest snapshot.</td></tr>';
+      } catch (e) {
+        showError(e.message);
+      }
+    }
+    init();
+  </script>
 </body>
+
 </html>
