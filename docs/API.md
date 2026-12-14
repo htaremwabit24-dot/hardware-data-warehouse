@@ -25,16 +25,19 @@ Deployed release identity (no database access). Use it to confirm Vercel is
 serving the release you just pushed.
 
 ```json
-{"ok":true,"name":"hardware-data-warehouse","version":"1.3.0","description":"…","checked_at":"…"}
+{"ok":true,"name":"hardware-data-warehouse","version":"1.4.0","description":"…","checked_at":"…"}
 ```
 
 ## GET /api/olap?action=<name>
 
 Allowlisted OLAP actions (`api/olap.js`). Unknown actions return `400` listing the
-valid ones. Only `monthlyBranch` takes parameters: `year` (2016–2025, default 2025)
-and `branch` (`BR001`–`BR006` or `ALL`, default `ALL`); invalid values fall back to
-the defaults. All input is validated/bound as parameters — no SQL is built from
-request text.
+valid ones. `monthlyBranch` takes `year` (2016–2025, default 2025) and `branch`
+(`BR001`–`BR006` or `ALL`, default `ALL`). The three product-preference actions
+(`branchTopProducts`, `branchLeastProducts`, `branchCategoryShare`) take the same
+`branch` parameter (default `ALL` = top/bottom 5 for every branch). Invalid values
+fall back to the defaults. All input is validated/bound as parameters — no SQL is
+built from request text. "Preference" is ranked by net units sold (`SUM(quantity_sold)`;
+returns are signed negative), over all 10 years.
 
 | Action | Source object | Contents |
 |---|---|---|
@@ -44,6 +47,9 @@ request text.
 | `topProducts` | `dw.vw_top_products` | top 10 products by profit |
 | `rollup` | `dw.fact_sales` with `ROLLUP(year, region, branch)` | subtotalled revenue (max 500 rows) |
 | `monthlyBranch?year=2025&branch=BR001` | `dw.mv_sales_monthly_branch_category` | monthly slice of the OLAP cube |
+| `branchTopProducts?branch=BR001` | `dw.fact_sales` ⋈ branch/product (view: `dw.vw_branch_product_performance`) | most-bought products per branch (top 5 by units) + `qty_share_pct` |
+| `branchLeastProducts?branch=BR001` | same as above | least-bought products per branch (bottom 5 by units, sold ≥1 only) + `qty_share_pct` |
+| `branchCategoryShare?branch=BR001` | same joins, grouped by category | category revenue share within branch (`revenue_share_pct`) |
 | `monthlyCategory` | `dw.mv_sales_monthly_branch_category` rolled up | year × category totals |
 | `paymentChannelMix` | `dw.vw_payment_channel_mix` | payment × channel revenue + share % |
 | `customerSegments` | `dw.vw_customer_segment_summary` | segment revenue, customers, avg basket |

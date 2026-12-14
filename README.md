@@ -151,10 +151,12 @@ in a SQL console, or `POST /api/refresh` with header `x-refresh-secret`
 (Vercel Cron can call it on a schedule; the endpoint is disabled without the secret).
 
 The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its existing branch and detail tables.
+It also has a per-branch **product preference** section (branch selector, all 10 years, ranked by net units sold): bar graphs of the most-bought (Top 5) and least-bought (Bottom 5, among products sold at least once there) products in the selected branch, a pie of the Top 5's share of that branch's units (plus “All other products”), a pie of category revenue share in the branch, and a combined most/least comparison table. Backed by the `branchTopProducts` / `branchLeastProducts` / `branchCategoryShare` API actions and `dw.vw_branch_product_performance` (SQL Q24–Q26 in `sql/08_bi_queries.sql`).
 
 API endpoints: `GET /api/health`, `GET /api/version`,
 `GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`
-and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001`,
+and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001` plus per-branch product preference
+`branchTopProducts|branchLeastProducts|branchCategoryShare` (each takes `&branch=BR001`, default ALL),
 `POST /api/refresh` (secret-protected). Full reference: [`docs/API.md`](docs/API.md).
 
 ### Hosting blockers deliberately removed

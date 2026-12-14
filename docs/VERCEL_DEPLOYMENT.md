@@ -98,10 +98,12 @@ auto-deploys). Env-var changes only apply to *new* deployments, hence the redepl
    {"ok":true,"service":"hardware-data-warehouse","branches":6,"sales_lines":90201,"purchase_lines":6000,"inventory_snapshots":34560,"first_date":"2016-01-01","last_date":"2025-12-31","checked_at":"..."}
    ```
 
-3. `<your-url>/api/version` → `{"ok":true,"name":"hardware-data-warehouse","version":"1.3.0",…}`
+3. `<your-url>/api/version` → `{"ok":true,"name":"hardware-data-warehouse","version":"1.4.0",…}`
 4. `<your-url>/api/olap?action=branchSummary` → 6 rows ordered by `revenue_rank`.
    Other actions: `yearlyTrend`, `category`, `topProducts`, `rollup`, `monthlyBranch&year=2025&branch=BR001`,
-   `supplierPerformance`, `customerSegments`, `paymentChannelMix`, `monthlyCategory`, `inventoryProblems`, `metadata`. See `docs/API.md`.
+   `supplierPerformance`, `customerSegments`, `paymentChannelMix`, `monthlyCategory`,
+   `branchTopProducts&branch=BR001`, `branchLeastProducts&branch=BR001`, `branchCategoryShare&branch=BR001`,
+   `inventoryProblems`, `metadata`. See `docs/API.md`.
 5. Refresh test (optional, proves `REFRESH_SECRET` works):
    `POST /api/refresh` with header `x-refresh-secret: <your secret>` → `{"ok":true,…}`.
    Without the header it must return `401`.
