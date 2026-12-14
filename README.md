@@ -1,5 +1,10 @@
 # Hardware Business Data Warehouse (6 branches, 10 years)
 
+GitHub: <https://github.com/htaremwabit24-dot/hardware-data-warehouse> ·
+Deploy guide: [`docs/VERCEL_DEPLOYMENT.md`](docs/VERCEL_DEPLOYMENT.md) ·
+Git workflow: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) ·
+API reference: [`docs/API.md`](docs/API.md)
+
 A PostgreSQL star-schema warehouse for a hardware shop with **six branches**
 (BR001 Kampala Road HQ, BR002 Ntinda, BR003 Mukono, BR004 Jinja, BR005 Mbarara,
 BR006 Gulu), holding **10 years of records (2016-2025)**:
@@ -145,6 +150,8 @@ Refreshing OLAP/marts after new data lands: `CALL etl.refresh_olap_mv(); CALL et
 in a SQL console, or `POST /api/refresh` with header `x-refresh-secret`
 (Vercel Cron can call it on a schedule; the endpoint is disabled without the secret).
 
+The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its existing branch and detail tables.
+
 API endpoints: `GET /api/health`, `GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|inventoryProblems|metadata`
 and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001`,
 `POST /api/refresh` (secret-protected).
@@ -179,6 +186,9 @@ time, so no build-time DATABASE_URL is needed); destructive schema reset in
 | `api/*.js`, `index.html` | Vercel dashboard + serverless OLAP API |
 | `scripts/migrate.mjs` | hosted-database build runner (`npm run migrate`) |
 | `docs/ERD.md`, `docs/DATA_DICTIONARY.md` | diagrams and column dictionary |
+| `docs/VERCEL_DEPLOYMENT.md` | step-by-step GitHub → Neon → Vercel import/deploy guide |
+| `docs/GIT_WORKFLOW.md` | how to make commits (daily loop, message format, undo) |
+| `docs/API.md` | HTTP API reference (`/api/health`, `/api/version`, `/api/olap`, `/api/refresh`) |
 
 ## Assumptions
 
