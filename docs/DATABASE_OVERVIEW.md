@@ -4,12 +4,15 @@ Generated 2026-12-15 from a local PostgreSQL 18.7 rebuild of `hardware_dw`
 (`psql -f sql/00_run_all.sql`, which includes `sql/12_powerbi_datasets.sql`;
 deterministic seed `setseed(0.42)`). Database size: **82 MB**.
 
-> ⚠️ The deployed Neon database is currently **empty** — the live site at
+> ✅ This exact build was loaded into the deployed Neon database on
+> 2026-12-15 (`psql <direct-url> -f sql/00_run_all.sql`, exit 0) and verified
+> there: identical counts and 2025 branch revenues to the local build
+> (82 MB). The live site confirms it —
 > <https://hardware-data-warehouse.vercel.app/api/health> returns
-> `Database unreachable: relation "dw.dim_branch" does not exist`.
-> This snapshot is the verified local build. Load it into Neon with the
-> commands in `docs/VERCEL_DEPLOYMENT.md` Step 2 (or `sql/00_run_all.sql`
-> against the Neon direct URL) to make the deployed site show this data.
+> `"branches":6, "sales_lines":90201` and `branchSummary` shows the Western
+> branches below. (The deployed *code* may lag this snapshot until the
+> Vercel project is redeployed from GitHub `main` — see
+> `docs/VERCEL_DEPLOYMENT.md`.)
 
 ## Branches (current seed)
 
