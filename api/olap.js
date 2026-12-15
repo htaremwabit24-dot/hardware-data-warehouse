@@ -48,7 +48,8 @@ const ACTIONS = {
             SELECT d.calendar_year, b.branch_id, b.branch_name,
                    COUNT(DISTINCT f.transaction_id) AS transactions,
                    SUM(f.sales_inc_tax) AS revenue_inc_tax,
-                   SUM(f.profit_amount) AS profit_amount
+                   SUM(f.profit_amount) AS profit_amount,
+                   SUM(f.quantity_sold) AS net_quantity
             FROM dw.fact_sales f
             JOIN dw.dim_date d USING (date_key)
             JOIN dw.dim_branch b USING (branch_key)
@@ -58,7 +59,7 @@ const ACTIONS = {
             SELECT *, LAG(revenue_inc_tax) OVER (PARTITION BY branch_id ORDER BY calendar_year) AS prev_revenue
             FROM agg)
           SELECT calendar_year, branch_id, branch_name, transactions,
-                 revenue_inc_tax, profit_amount,
+                 revenue_inc_tax, profit_amount, net_quantity,
                  round((revenue_inc_tax - prev_revenue) * 100.0 / NULLIF(prev_revenue, 0), 2) AS yoy_growth_pct,
                  round(revenue_inc_tax * 100.0 / NULLIF(SUM(revenue_inc_tax) OVER (PARTITION BY calendar_year), 0), 2) AS share_of_year_pct,
                  round(revenue_inc_tax * 100.0 / NULLIF(SUM(revenue_inc_tax) OVER (PARTITION BY branch_id), 0), 2) AS share_of_branch_10yr_pct
@@ -79,6 +80,20 @@ const ACTIONS = {
           GROUP BY 1, 2, 3, 4, 5
           ORDER BY d.month_number, b.branch_id`,
     params: (q) => [/^20(1[6-9]|2[0-5])$/.test((q && q.year) || '') ? Number(q.year) : 2025],
+  },
+  categoryYearlyTrend: {
+    // Revenue/units/transactions per category per year (80 rows), for the
+    // category comparison line chart on the dashboard.
+    sql: `SELECT d.calendar_year, p.category,
+                 COUNT(DISTINCT f.transaction_id) AS transactions,
+                 SUM(f.quantity_sold) AS net_quantity,
+                 SUM(f.sales_inc_tax) AS revenue_inc_tax,
+                 SUM(f.profit_amount) AS profit_amount
+          FROM dw.fact_sales f
+          JOIN dw.dim_date d USING (date_key)
+          JOIN dw.dim_product p USING (product_key)
+          WHERE p.category <> 'UNKNOWN'
+          GROUP BY 1, 2 ORDER BY 1, 2`,
   },
   category: {
     sql: `SELECT category, sales_inc_tax, profit_amount, margin_pct
