@@ -109,12 +109,12 @@ Top 5 is only ~12% of units everywhere — while category preference is consiste
 
 | Branch | Most bought (units) | Least bought (units) | Top-5 share of units |
 |---|---|---|---|
-| BR001 Kampala Road | Tape Measure 5m (1,907) | Hand Saw (1,392) | 11.93% |
-| BR002 Ntinda | Ceramic Wash Basin (1,393) | Nails 4 inch 1kg (968) | 11.82% |
-| BR003 Mukono | Cement 50kg Bag (1,109) | Concrete Admixture 1L (693) | 12.21% |
-| BR004 Jinja | Paint Roller Set (970) | Copper Cable 2.5mm2 x 100m (618) | 12.45% |
-| BR005 Mbarara | Dust Mask Pack of 10 (860) | Cement 50kg Bag (473) | 12.48% |
-| BR006 Gulu | Claw Hammer 16oz (742) | Emulsion Paint White 20L (414) | 12.52% |
+| BR001 Mbarara | Tape Measure 5m (1,907) | Hand Saw (1,392) | 11.93% |
+| BR002 Ntungamo | Ceramic Wash Basin (1,393) | Nails 4 inch 1kg (968) | 11.82% |
+| BR003 Sheema | Cement 50kg Bag (1,109) | Concrete Admixture 1L (693) | 12.21% |
+| BR004 Kabale | Paint Roller Set (970) | Copper Cable 2.5mm2 x 100m (618) | 12.45% |
+| BR005 Ibanda | Dust Mask Pack of 10 (860) | Cement 50kg Bag (473) | 12.48% |
+| BR006 Isingiro | Claw Hammer 16oz (742) | Emulsion Paint White 20L (414) | 12.52% |
 
 Category revenue leader in **every** branch: **Plumbing & Sanitation**
 (e.g. BR001 UGX 1,229,909,040 = 20.88% of branch revenue), followed by

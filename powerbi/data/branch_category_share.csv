@@ -1,49 +1,49 @@
 branch_id,branch_name,city,region,category,sales_lines,net_quantity,sales_ex_tax,sales_inc_tax,profit_amount,revenue_share_pct_of_branch,qty_share_pct_of_branch
-BR001,Kampala Road (Head Office),Kampala,Central,Plumbing & Sanitation,6,9397,1042295796.43,1229909039.86,425575020.71,20.88,12.30
-BR001,Kampala Road (Head Office),Kampala,Central,Garden & Outdoor,6,9292,988506724.55,1166437935.45,396654049.95,19.80,12.16
-BR001,Kampala Road (Head Office),Kampala,Central,Paints & Finishes,6,9873,799460938.59,943363907.59,322736894.36,16.01,12.92
-BR001,Kampala Road (Head Office),Kampala,Central,Power & Hand Tools,6,9544,768287882.95,906579702.20,323444977.64,15.39,12.49
-BR001,Kampala Road (Head Office),Kampala,Central,Electrical,6,9444,634958450.47,749250971.92,264949832.38,12.72,12.36
-BR001,Kampala Road (Head Office),Kampala,Central,Safety & PPE,6,9261,307982741.24,363419634.88,125624786.91,6.17,12.12
-BR001,Kampala Road (Head Office),Kampala,Central,Building Materials,6,9799,271909323.83,320853002.04,88952271.59,5.45,12.82
-BR001,Kampala Road (Head Office),Kampala,Central,Hardware & Fittings,6,9809,179590761.49,211917098.67,73399949.85,3.60,12.84
-BR002,Ntinda Branch,Kampala,Central,Plumbing & Sanitation,6,7508,817453057.24,964594607.54,333076853.45,21.60,13.18
-BR002,Ntinda Branch,Kampala,Central,Garden & Outdoor,6,6754,732628978.20,864502194.54,294340013.88,19.36,11.86
-BR002,Ntinda Branch,Kampala,Central,Paints & Finishes,6,7471,588588245.02,694534129.23,237684680.39,15.55,13.12
-BR002,Ntinda Branch,Kampala,Central,Power & Hand Tools,6,6991,580341209.40,684802627.40,242681829.40,15.33,12.27
-BR002,Ntinda Branch,Kampala,Central,Electrical,6,7439,518741155.82,612114564.22,213055304.61,13.71,13.06
-BR002,Ntinda Branch,Kampala,Central,Safety & PPE,6,6771,227812644.41,268818920.75,92547911.09,6.02,11.89
-BR002,Ntinda Branch,Kampala,Central,Building Materials,6,7389,195559161.16,230759810.32,63857228.05,5.17,12.97
-BR002,Ntinda Branch,Kampala,Central,Hardware & Fittings,6,6631,123904367.65,146207153.72,50837772.84,3.27,11.64
-BR003,Mukono Branch,Mukono,Central,Plumbing & Sanitation,6,5555,642983199.65,758720175.57,262251605.07,22.56,12.85
-BR003,Mukono Branch,Mukono,Central,Garden & Outdoor,6,5065,543887347.66,641787070.45,219160692.13,19.08,11.71
-BR003,Mukono Branch,Mukono,Central,Paints & Finishes,6,5634,452075502.34,533449092.80,182268537.66,15.86,13.03
-BR003,Mukono Branch,Mukono,Central,Power & Hand Tools,6,5242,415689896.84,490514078.41,173615889.26,14.58,12.12
-BR003,Mukono Branch,Mukono,Central,Electrical,6,5174,358187282.94,422660993.82,149883011.34,12.57,11.96
-BR003,Mukono Branch,Mukono,Central,Safety & PPE,6,5631,197244315.29,232748291.90,79456219.34,6.92,13.02
-BR003,Mukono Branch,Mukono,Central,Building Materials,6,5603,143086530.59,168842106.31,45394000.08,5.02,12.96
-BR003,Mukono Branch,Mukono,Central,Hardware & Fittings,6,5339,97338236.54,114859119.32,39888423.42,3.41,12.35
-BR004,Jinja Branch,Jinja,Eastern,Plumbing & Sanitation,6,4944,571702816.52,674609323.62,234509263.66,22.25,13.32
-BR004,Jinja Branch,Jinja,Eastern,Garden & Outdoor,6,4716,566493286.71,668462078.46,227431932.97,22.05,12.71
-BR004,Jinja Branch,Jinja,Eastern,Power & Hand Tools,6,4618,389058714.31,459089283.02,163479333.69,15.14,12.45
-BR004,Jinja Branch,Jinja,Eastern,Paints & Finishes,6,4822,381591131.14,450277535.00,156196153.14,14.85,13.00
-BR004,Jinja Branch,Jinja,Eastern,Electrical,6,4436,293349013.36,346151835.84,120166713.52,11.42,11.95
-BR004,Jinja Branch,Jinja,Eastern,Safety & PPE,6,4594,159765413.74,188523188.21,65284780.33,6.22,12.38
-BR004,Jinja Branch,Jinja,Eastern,Building Materials,6,4535,122334638.44,144354873.42,40468835.46,4.76,12.22
-BR004,Jinja Branch,Jinja,Eastern,Hardware & Fittings,6,4441,84986694.65,100284299.66,34784399.98,3.31,11.97
-BR005,Mbarara Branch,Mbarara,Western,Plumbing & Sanitation,6,4008,486530361.18,574105826.19,201643431.58,21.83,12.17
-BR005,Mbarara Branch,Mbarara,Western,Garden & Outdoor,6,4123,445118278.53,525239568.51,178376224.09,19.97,12.52
-BR005,Mbarara Branch,Mbarara,Western,Power & Hand Tools,6,4184,336319731.71,396857283.49,140763804.83,15.09,12.70
-BR005,Mbarara Branch,Mbarara,Western,Paints & Finishes,6,4140,325669725.65,384290276.30,130864555.86,14.61,12.57
-BR005,Mbarara Branch,Mbarara,Western,Electrical,6,4185,303063033.45,357614379.67,127083244.05,13.60,12.70
-BR005,Mbarara Branch,Mbarara,Western,Safety & PPE,6,4421,151919599.41,179265127.54,61626579.51,6.82,13.42
-BR005,Mbarara Branch,Mbarara,Western,Building Materials,6,3825,101641845.98,119937378.30,34308164.00,4.56,11.61
-BR005,Mbarara Branch,Mbarara,Western,Hardware & Fittings,6,4056,78693713.42,92858581.95,32210309.40,3.53,12.31
-BR006,Gulu Branch,Gulu,Northern,Plumbing & Sanitation,6,3319,387754272.86,457550042.10,158757405.92,20.99,11.86
-BR006,Gulu Branch,Gulu,Northern,Garden & Outdoor,6,3411,363647804.15,429104408.97,144281779.40,19.68,12.19
-BR006,Gulu Branch,Gulu,Northern,Power & Hand Tools,6,3563,301990336.46,356348597.06,125675894.69,16.35,12.73
-BR006,Gulu Branch,Gulu,Northern,Electrical,6,3581,261927189.80,309074084.04,109534797.28,14.18,12.79
-BR006,Gulu Branch,Gulu,Northern,Paints & Finishes,6,3477,252718457.00,298207779.39,102408183.22,13.68,12.42
-BR006,Gulu Branch,Gulu,Northern,Safety & PPE,6,3436,113976564.87,134492346.57,46471804.40,6.17,12.28
-BR006,Gulu Branch,Gulu,Northern,Building Materials,6,3637,99703553.28,117650192.99,32899964.52,5.40,12.99
-BR006,Gulu Branch,Gulu,Northern,Hardware & Fittings,6,3564,65840311.19,77691567.22,26777276.42,3.56,12.73
+BR001,Mbarara Branch,Mbarara,Western,Plumbing & Sanitation,6,9397,1042295796.43,1229909039.86,425575020.71,20.88,12.30
+BR001,Mbarara Branch,Mbarara,Western,Garden & Outdoor,6,9292,988506724.55,1166437935.45,396654049.95,19.80,12.16
+BR001,Mbarara Branch,Mbarara,Western,Paints & Finishes,6,9873,799460938.59,943363907.59,322736894.36,16.01,12.92
+BR001,Mbarara Branch,Mbarara,Western,Power & Hand Tools,6,9544,768287882.95,906579702.20,323444977.64,15.39,12.49
+BR001,Mbarara Branch,Mbarara,Western,Electrical,6,9444,634958450.47,749250971.92,264949832.38,12.72,12.36
+BR001,Mbarara Branch,Mbarara,Western,Safety & PPE,6,9261,307982741.24,363419634.88,125624786.91,6.17,12.12
+BR001,Mbarara Branch,Mbarara,Western,Building Materials,6,9799,271909323.83,320853002.04,88952271.59,5.45,12.82
+BR001,Mbarara Branch,Mbarara,Western,Hardware & Fittings,6,9809,179590761.49,211917098.67,73399949.85,3.60,12.84
+BR002,Ntungamo Branch,Ntungamo,Western,Plumbing & Sanitation,6,7508,817453057.24,964594607.54,333076853.45,21.60,13.18
+BR002,Ntungamo Branch,Ntungamo,Western,Garden & Outdoor,6,6754,732628978.20,864502194.54,294340013.88,19.36,11.86
+BR002,Ntungamo Branch,Ntungamo,Western,Paints & Finishes,6,7471,588588245.02,694534129.23,237684680.39,15.55,13.12
+BR002,Ntungamo Branch,Ntungamo,Western,Power & Hand Tools,6,6991,580341209.40,684802627.40,242681829.40,15.33,12.27
+BR002,Ntungamo Branch,Ntungamo,Western,Electrical,6,7439,518741155.82,612114564.22,213055304.61,13.71,13.06
+BR002,Ntungamo Branch,Ntungamo,Western,Safety & PPE,6,6771,227812644.41,268818920.75,92547911.09,6.02,11.89
+BR002,Ntungamo Branch,Ntungamo,Western,Building Materials,6,7389,195559161.16,230759810.32,63857228.05,5.17,12.97
+BR002,Ntungamo Branch,Ntungamo,Western,Hardware & Fittings,6,6631,123904367.65,146207153.72,50837772.84,3.27,11.64
+BR003,Sheema Branch,Sheema,Western,Plumbing & Sanitation,6,5555,642983199.65,758720175.57,262251605.07,22.56,12.85
+BR003,Sheema Branch,Sheema,Western,Garden & Outdoor,6,5065,543887347.66,641787070.45,219160692.13,19.08,11.71
+BR003,Sheema Branch,Sheema,Western,Paints & Finishes,6,5634,452075502.34,533449092.80,182268537.66,15.86,13.03
+BR003,Sheema Branch,Sheema,Western,Power & Hand Tools,6,5242,415689896.84,490514078.41,173615889.26,14.58,12.12
+BR003,Sheema Branch,Sheema,Western,Electrical,6,5174,358187282.94,422660993.82,149883011.34,12.57,11.96
+BR003,Sheema Branch,Sheema,Western,Safety & PPE,6,5631,197244315.29,232748291.90,79456219.34,6.92,13.02
+BR003,Sheema Branch,Sheema,Western,Building Materials,6,5603,143086530.59,168842106.31,45394000.08,5.02,12.96
+BR003,Sheema Branch,Sheema,Western,Hardware & Fittings,6,5339,97338236.54,114859119.32,39888423.42,3.41,12.35
+BR004,Kabale Branch,Kabale,Western,Plumbing & Sanitation,6,4944,571702816.52,674609323.62,234509263.66,22.25,13.32
+BR004,Kabale Branch,Kabale,Western,Garden & Outdoor,6,4716,566493286.71,668462078.46,227431932.97,22.05,12.71
+BR004,Kabale Branch,Kabale,Western,Power & Hand Tools,6,4618,389058714.31,459089283.02,163479333.69,15.14,12.45
+BR004,Kabale Branch,Kabale,Western,Paints & Finishes,6,4822,381591131.14,450277535.00,156196153.14,14.85,13.00
+BR004,Kabale Branch,Kabale,Western,Electrical,6,4436,293349013.36,346151835.84,120166713.52,11.42,11.95
+BR004,Kabale Branch,Kabale,Western,Safety & PPE,6,4594,159765413.74,188523188.21,65284780.33,6.22,12.38
+BR004,Kabale Branch,Kabale,Western,Building Materials,6,4535,122334638.44,144354873.42,40468835.46,4.76,12.22
+BR004,Kabale Branch,Kabale,Western,Hardware & Fittings,6,4441,84986694.65,100284299.66,34784399.98,3.31,11.97
+BR005,Ibanda Branch,Ibanda,Western,Plumbing & Sanitation,6,4008,486530361.18,574105826.19,201643431.58,21.83,12.17
+BR005,Ibanda Branch,Ibanda,Western,Garden & Outdoor,6,4123,445118278.53,525239568.51,178376224.09,19.97,12.52
+BR005,Ibanda Branch,Ibanda,Western,Power & Hand Tools,6,4184,336319731.71,396857283.49,140763804.83,15.09,12.70
+BR005,Ibanda Branch,Ibanda,Western,Paints & Finishes,6,4140,325669725.65,384290276.30,130864555.86,14.61,12.57
+BR005,Ibanda Branch,Ibanda,Western,Electrical,6,4185,303063033.45,357614379.67,127083244.05,13.60,12.70
+BR005,Ibanda Branch,Ibanda,Western,Safety & PPE,6,4421,151919599.41,179265127.54,61626579.51,6.82,13.42
+BR005,Ibanda Branch,Ibanda,Western,Building Materials,6,3825,101641845.98,119937378.30,34308164.00,4.56,11.61
+BR005,Ibanda Branch,Ibanda,Western,Hardware & Fittings,6,4056,78693713.42,92858581.95,32210309.40,3.53,12.31
+BR006,Isingiro Branch,Isingiro,Western,Plumbing & Sanitation,6,3319,387754272.86,457550042.10,158757405.92,20.99,11.86
+BR006,Isingiro Branch,Isingiro,Western,Garden & Outdoor,6,3411,363647804.15,429104408.97,144281779.40,19.68,12.19
+BR006,Isingiro Branch,Isingiro,Western,Power & Hand Tools,6,3563,301990336.46,356348597.06,125675894.69,16.35,12.73
+BR006,Isingiro Branch,Isingiro,Western,Electrical,6,3581,261927189.80,309074084.04,109534797.28,14.18,12.79
+BR006,Isingiro Branch,Isingiro,Western,Paints & Finishes,6,3477,252718457.00,298207779.39,102408183.22,13.68,12.42
+BR006,Isingiro Branch,Isingiro,Western,Safety & PPE,6,3436,113976564.87,134492346.57,46471804.40,6.17,12.28
+BR006,Isingiro Branch,Isingiro,Western,Building Materials,6,3637,99703553.28,117650192.99,32899964.52,5.40,12.99
+BR006,Isingiro Branch,Isingiro,Western,Hardware & Fittings,6,3564,65840311.19,77691567.22,26777276.42,3.56,12.73
