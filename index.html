@@ -264,6 +264,13 @@
       border-radius: 2px;
       margin-right: 5px;
     }
+
+    #rec-product-list li,
+    #rec-branch-list li {
+      margin: 6px 0;
+      font-size: 13px;
+      line-height: 1.55;
+    }
   </style>
 </head>
 
@@ -373,6 +380,63 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section>
+      <h2>Seasonal peaks, slow sellers &amp; branch contributions</h2>
+      <p class="muted">Monthly line graphs for the products that record the most sales in certain months
+        (Top 5 by annual units — look for their peak months) and the products that are not normally sold
+        much in each branch (Bottom 5 by annual units). Months with no sales of a product plot as 0.
+        Pick a year and branch (or All branches) to redraw both graphs and the recommendations.</p>
+      <div class="pref-controls">
+        <label for="prod-branch">Branch:</label>
+        <select id="prod-branch" aria-label="Select branch for monthly product lines"></select>
+        <label for="prod-year">Year:</label>
+        <select id="prod-year" aria-label="Select year for monthly product lines"></select>
+      </div>
+      <div class="chart-grid">
+        <section class="chart">
+          <h3>Top 5 products &mdash; units by month (peak months)</h3>
+          <div id="prod-top-chart" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Least sold products &mdash; units by month (Bottom 5)</h3>
+          <div id="prod-bottom-chart" class="muted">Loading&hellip;</div>
+        </section>
+      </div>
+      <h3>Recommendations &mdash; products</h3>
+      <ul id="rec-product-list">
+        <li class="muted">Loading&hellip;</li>
+      </ul>
+
+      <h3>Branch contributions to the business &mdash; highest to lowest</h3>
+      <p class="muted">10-year revenue, profit and transactions per branch ranked highest to lowest,
+        with each branch&rsquo;s share of total revenue and the cumulative share.</p>
+      <div id="contrib-bars" class="muted">Loading&hellip;</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="num">Rank</th>
+            <th>Branch</th>
+            <th class="num">Revenue inc. VAT</th>
+            <th class="num">Share %</th>
+            <th class="num">Cumulative %</th>
+            <th class="num">Profit</th>
+            <th class="num">Profit share %</th>
+            <th class="num">Margin %</th>
+            <th class="num">Transactions</th>
+          </tr>
+        </thead>
+        <tbody id="contrib-body">
+          <tr>
+            <td colspan="9" class="muted">Loading&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Recommendations &mdash; branches</h3>
+      <ul id="rec-branch-list">
+        <li class="muted">Loading&hellip;</li>
+      </ul>
     </section>
 
     <section>
@@ -801,6 +865,160 @@
         'Line chart comparing yearly revenue by product category, 2016 to 2025',
         'No yearly category sales data available.');
     }
+    // Branch contributions ranked highest to lowest (revenue share +
+    // cumulative share), with data-derived branch recommendations.
+    function renderBranchContributions(branches) {
+      const barsHost = document.getElementById('contrib-bars');
+      const body = document.getElementById('contrib-body');
+      const recList = document.getElementById('rec-branch-list');
+      const sorted = (branches || []).slice().sort((a, b) =>
+        (Number(a.revenue_rank) || 0) - (Number(b.revenue_rank) || 0) ||
+        (Number(b.sales_inc_tax) || 0) - (Number(a.sales_inc_tax) || 0));
+      if (!sorted.length) {
+        barsHost.className = 'muted';
+        barsHost.textContent = 'No branch contribution data available.';
+        body.innerHTML = '<tr><td colspan="9" class="muted">No branch contribution data available.</td></tr>';
+        recList.innerHTML = '<li class="muted">No branch data to base recommendations on.</li>';
+        return;
+      }
+      const totalRev = sorted.reduce((s, b) => s + (Number(b.sales_inc_tax) || 0), 0) || 1;
+      const totalProfit = sorted.reduce((s, b) => s + (Number(b.profit_amount) || 0), 0) || 1;
+      const shareOf = b => (Number(b.sales_inc_tax) || 0) / totalRev * 100;
+      const maxShare = Math.max(...sorted.map(shareOf), 1);
+      barsHost.className = '';
+      barsHost.innerHTML = sorted.map(b =>
+        '<div class="bar-row" title="' + b.branch_name + ' (' + b.branch_id + ') · ' + ugx(b.sales_inc_tax) + '">' +
+        '<span>' + b.branch_name + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+        (shareOf(b) / maxShare * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="num">' + shareOf(b).toFixed(2) + '%</span></div>'
+      ).join('');
+      let cumulative = 0;
+      let rank80 = sorted.length - 1;
+      body.innerHTML = sorted.map((b, i) => {
+        cumulative += shareOf(b);
+        if (cumulative >= 80 && rank80 === sorted.length - 1) rank80 = i;
+        const row = '<tr><td class="num">' + (i + 1) + '</td><td>' + b.branch_name + ' (' + b.branch_id + ')</td>' +
+          '<td class="num">' + ugx(b.sales_inc_tax) + '</td>' +
+          '<td class="num">' + shareOf(b).toFixed(2) + '</td>' +
+          '<td class="num">' + cumulative.toFixed(2) + '</td>' +
+          '<td class="num">' + ugx(b.profit_amount) + '</td>' +
+          '<td class="num">' + ((Number(b.profit_amount) || 0) / totalProfit * 100).toFixed(2) + '</td>' +
+          '<td class="num">' + (b.margin_pct == null ? '–' : Number(b.margin_pct).toFixed(1)) + '</td>' +
+          '<td class="num">' + fmt(b.transactions) + '</td></tr>';
+        return row;
+      }).join('');
+      const top = sorted[0];
+      const second = sorted[1];
+      const last = sorted[sorted.length - 1];
+      const recs = [
+        top.branch_name + ' is the largest contributor at ' + shareOf(top).toFixed(2) +
+          '% of 10-year revenue (' + ugx(top.sales_inc_tax) + '). Protect availability there first: deepest stock and staffing cover for its fast-moving lines.',
+      ];
+      if (second) {
+        recs.push('The top two branches (' + top.branch_name + ' and ' + second.branch_name + ') together contribute ' +
+          (shareOf(top) + shareOf(second)).toFixed(2) + '% of revenue — results are concentrated, so plan contingency cover if either slows.');
+      }
+      recs.push('Cumulative share reaches 80% by rank ' + (rank80 + 1) + ' (' + sorted[rank80].branch_name +
+        ') — promotions, availability fixes and slow-line reviews in branches up to that rank pay back fastest.');
+      if (last !== top) {
+        recs.push(last.branch_name + ' contributes least (' + shareOf(last).toFixed(2) + '%, ' +
+          ugx(last.sales_inc_tax) + '). Review its range against the top-selling products above, fix display/pricing on its slow lines, and reorder smaller until its mix matches demand.');
+      }
+      recList.replaceChildren(...recs.map(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }));
+    }
+    // Monthly lines for the Top 5 / Bottom 5 products in a year+branch scope,
+    // with peak-month and slow-seller recommendations derived from the rows.
+    async function loadProductMonthly(year, branchId) {
+      const topHost = document.getElementById('prod-top-chart');
+      const bottomHost = document.getElementById('prod-bottom-chart');
+      const recList = document.getElementById('rec-product-list');
+      chartEmpty(topHost, 'Loading…');
+      chartEmpty(bottomHost, 'Loading…');
+      recList.innerHTML = '<li class="muted">Loading…</li>';
+      const sel = document.getElementById('prod-branch');
+      const opt = sel && branchId ? sel.querySelector('option[value="' + branchId + '"]') : null;
+      const branchLabel = opt ? opt.textContent : branchId;
+      try {
+        const rows = await getAction('productMonthlySales',
+          '&year=' + encodeURIComponent(year) + '&branch=' + encodeURIComponent(branchId));
+        const months = [...new Set(rows.map(r => Number(r.month_number)))].sort((a, b) => a - b);
+        const labels = months.map(m => {
+          const row = rows.find(r => Number(r.month_number) === m);
+          return row ? String(row.month_name).slice(0, 3) : String(m);
+        });
+        const byKey = new Map(rows.map(r => [r.product_group + '|' + r.product_sku + '|' + r.month_number, r]));
+        const productsOf = group => {
+          const seen = new Map();
+          rows.filter(r => r.product_group === group).forEach(r => {
+            if (!seen.has(r.product_sku)) seen.set(r.product_sku, r);
+          });
+          return [...seen.values()];
+        };
+        const buildSeries = (group, ascending) => {
+          const prods = productsOf(group).sort((a, b) => ascending
+            ? Number(a.annual_units) - Number(b.annual_units)
+            : Number(b.annual_units) - Number(a.annual_units));
+          return prods.map(p => ({
+            name: p.product_name,
+            values: months.map(m => {
+              const r = byKey.get(group + '|' + p.product_sku + '|' + m);
+              return r ? Number(r.net_quantity) || 0 : 0;
+            }),
+            tooltips: months.map(m => {
+              const r = byKey.get(group + '|' + p.product_sku + '|' + m);
+              return r ? p.product_name + ' ' + r.month_name + ' ' + year + ': ' + fmt(r.net_quantity) +
+                ' units · ' + ugx(r.revenue_inc_tax) : p.product_name + ': 0 units';
+            }),
+            annualUnits: Number(p.annual_units) || 0,
+            category: p.category
+          }));
+        };
+        const topSeries = buildSeries('top', false);
+        const bottomSeries = buildSeries('bottom', true);
+        renderMultiLineChart('prod-top-chart', topSeries, labels,
+          'Line chart of monthly units for the top 5 selling products in ' + branchLabel + ' in ' + year,
+          'No monthly product sales available.');
+        renderMultiLineChart('prod-bottom-chart', bottomSeries, labels,
+          'Line chart of monthly units for the least sold products in ' + branchLabel + ' in ' + year,
+          'No monthly product sales available.');
+
+        const recs = [];
+        const peaks = topSeries.map(s => {
+          const peakIdx = s.values.indexOf(Math.max(...s.values));
+          return { name: s.name, month: labels[peakIdx], units: s.values[peakIdx], annual: s.annualUnits,
+                   min: Math.min(...s.values), max: Math.max(...s.values) };
+        });
+        if (peaks.length) {
+          recs.push('Stock up before peak months: ' + peaks.slice(0, 3).map(p =>
+            p.name + ' peaked in ' + p.month + ' (' + fmt(p.units) + ' units in ' + year + ')').join('; ') +
+            '. Time reorders/promotions to land before those months in ' + branchLabel + '.');
+          const volatile = peaks.reduce((a, b) => (b.max / Math.max(b.min, 1)) > (a.max / Math.max(a.min, 1)) ? b : a);
+          recs.push(volatile.name + ' is volatile (' + fmt(volatile.min) + '–' + fmt(volatile.max) +
+            ' units/month in ' + year + ') — hold safety stock instead of ordering a fixed amount every month.');
+        }
+        if (bottomSeries.length) {
+          const names = bottomSeries.map(s => s.name + ' (' + fmt(s.annualUnits) + ' units)').join(', ');
+          const lo = Math.min(...bottomSeries.map(s => s.annualUnits));
+          const hi = Math.max(...bottomSeries.map(s => s.annualUnits));
+          recs.push('Slow sellers in ' + branchLabel + ' (' + year + '): ' + names + ' — only ' + fmt(lo) + '–' +
+            fmt(hi) + ' units/year. Check display and pricing, bundle them with top sellers, reorder smaller/less often, and delist only after a promotion test.');
+        }
+        recList.replaceChildren(...(recs.length ? recs : ['No product recommendations available for this selection.']).map(text => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          return li;
+        }));
+      } catch (e) {
+        chartEmpty(topHost, 'Could not load monthly product lines: ' + e.message);
+        chartEmpty(bottomHost, 'Could not load monthly product lines: ' + e.message);
+        recList.innerHTML = '<li>Could not load product recommendations: ' + e.message + '</li>';
+      }
+    }
     async function loadMonthlyBranchCompare(year) {
       const host = document.getElementById('cmp-monthly-chart');
       chartEmpty(host, 'Loading…');
@@ -1102,6 +1320,7 @@
         renderWarehouseStructure(warehouseCatalog);
         renderTrendComparison(yearlyBranch, branches, yearly);
         renderCategoryYearlyTrend(categoryYearly);
+        renderBranchContributions(branches);
 
         const totalRevenue = yearly.reduce((s, r) => s + Number(r.revenue_inc_tax || 0), 0);
         document.getElementById('k-revenue').textContent = ugx(totalRevenue);
@@ -1146,6 +1365,31 @@
         cmpYearSelect.value = String(lastYear);
         cmpYearSelect.addEventListener('change', () => loadMonthlyBranchCompare(cmpYearSelect.value));
         await loadMonthlyBranchCompare(cmpYearSelect.value);
+
+        const prodBranchSelect = document.getElementById('prod-branch');
+        const allOption = document.createElement('option');
+        allOption.value = 'ALL';
+        allOption.textContent = 'All branches';
+        prodBranchSelect.appendChild(allOption);
+        branchOptions.forEach(b => {
+          const option = document.createElement('option');
+          option.value = b.branch_id;
+          option.textContent = b.branch_name + ' (' + b.branch_id + ')';
+          prodBranchSelect.appendChild(option);
+        });
+        prodBranchSelect.value = 'ALL';
+        const prodYearSelect = document.getElementById('prod-year');
+        for (let year = firstYear; year <= lastYear; year++) {
+          const option = document.createElement('option');
+          option.value = String(year);
+          option.textContent = String(year);
+          prodYearSelect.appendChild(option);
+        }
+        prodYearSelect.value = String(lastYear);
+        const reloadProductMonthly = () => loadProductMonthly(prodYearSelect.value, prodBranchSelect.value);
+        prodBranchSelect.addEventListener('change', reloadProductMonthly);
+        prodYearSelect.addEventListener('change', reloadProductMonthly);
+        await loadProductMonthly(prodYearSelect.value, prodBranchSelect.value);
         prefSel.addEventListener('change', () => {
           loadProductPreference(prefSel.value);
           loadBranchDailyTrend(prefSel.value, yearSelect.value);
