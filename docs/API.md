@@ -25,7 +25,7 @@ Deployed release identity (no database access). Use it to confirm Vercel is
 serving the release you just pushed.
 
 ```json
-{"ok":true,"name":"hardware-data-warehouse","version":"1.5.0","description":"…","checked_at":"…"}
+{"ok":true,"name":"hardware-data-warehouse","version":"1.6.0","description":"…","checked_at":"…"}
 ```
 
 ## GET /api/olap?action=<name>
