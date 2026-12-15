@@ -39,6 +39,47 @@ const ACTIONS = {
           FROM dw.fact_sales f JOIN dw.dim_date d USING (date_key)
           GROUP BY 1 ORDER BY 1`,
   },
+  yearlyBranchTrend: {
+    // Sales trend compared across years AND branches: one row per
+    // year x branch (60 rows) with YoY growth and within-year / within-branch
+    // revenue shares. Powers the multi-line year chart, branch/year pies
+    // and the year x branch pivot table on the dashboard.
+    sql: `WITH agg AS (
+            SELECT d.calendar_year, b.branch_id, b.branch_name,
+                   COUNT(DISTINCT f.transaction_id) AS transactions,
+                   SUM(f.sales_inc_tax) AS revenue_inc_tax,
+                   SUM(f.profit_amount) AS profit_amount
+            FROM dw.fact_sales f
+            JOIN dw.dim_date d USING (date_key)
+            JOIN dw.dim_branch b USING (branch_key)
+            WHERE b.branch_id <> 'UNKNOWN'
+            GROUP BY 1, 2, 3),
+          with_prev AS (
+            SELECT *, LAG(revenue_inc_tax) OVER (PARTITION BY branch_id ORDER BY calendar_year) AS prev_revenue
+            FROM agg)
+          SELECT calendar_year, branch_id, branch_name, transactions,
+                 revenue_inc_tax, profit_amount,
+                 round((revenue_inc_tax - prev_revenue) * 100.0 / NULLIF(prev_revenue, 0), 2) AS yoy_growth_pct,
+                 round(revenue_inc_tax * 100.0 / NULLIF(SUM(revenue_inc_tax) OVER (PARTITION BY calendar_year), 0), 2) AS share_of_year_pct,
+                 round(revenue_inc_tax * 100.0 / NULLIF(SUM(revenue_inc_tax) OVER (PARTITION BY branch_id), 0), 2) AS share_of_branch_10yr_pct
+          FROM with_prev ORDER BY calendar_year, branch_id`,
+  },
+  monthlyBranchCompare: {
+    // Monthly revenue for every branch in one year (72 rows), for the
+    // month-by-month comparison lines. Year validated like monthlyBranch.
+    sql: `SELECT d.calendar_year, d.month_number, d.month_name,
+                 b.branch_id, b.branch_name,
+                 COUNT(DISTINCT f.transaction_id) AS transactions,
+                 SUM(f.sales_inc_tax) AS revenue_inc_tax,
+                 SUM(f.profit_amount) AS profit_amount
+          FROM dw.fact_sales f
+          JOIN dw.dim_date d USING (date_key)
+          JOIN dw.dim_branch b USING (branch_key)
+          WHERE d.calendar_year = $1 AND b.branch_id <> 'UNKNOWN'
+          GROUP BY 1, 2, 3, 4, 5
+          ORDER BY d.month_number, b.branch_id`,
+    params: (q) => [/^20(1[6-9]|2[0-5])$/.test((q && q.year) || '') ? Number(q.year) : 2025],
+  },
   category: {
     sql: `SELECT category, sales_inc_tax, profit_amount, margin_pct
           FROM dw.vw_category_profitability ORDER BY sales_inc_tax DESC`,
