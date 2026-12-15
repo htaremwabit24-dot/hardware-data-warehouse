@@ -343,6 +343,24 @@
         <h3>Monthly revenue by branch</h3>
         <div id="cmp-monthly-chart" class="muted">Loading&hellip;</div>
       </section>
+      <div class="chart-grid">
+        <section class="chart">
+          <h3>Transactions by year per branch (line)</h3>
+          <div id="cmp-yearly-tx-chart" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Profit by year per branch (line)</h3>
+          <div id="cmp-yearly-profit-chart" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Units sold by year per branch (line)</h3>
+          <div id="cmp-yearly-units-chart" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Revenue by year per category (line)</h3>
+          <div id="cmp-category-chart" class="muted">Loading&hellip;</div>
+        </section>
+      </div>
       <table>
         <thead>
           <tr id="cmp-pivot-head">
@@ -698,20 +716,40 @@
       const branchIds = [...new Set(yearlyBranch.map(r => r.branch_id))].sort();
       const byBranchYear = new Map();
       yearlyBranch.forEach(r => byBranchYear.set(r.branch_id + '|' + r.calendar_year, r));
-      const series = branchIds.map(id => {
+      const makeSeries = (getValue, getTooltip) => branchIds.map(id => {
         const rows = years.map(y => byBranchYear.get(id + '|' + y));
         const name = rows.find(r => r) ? rows.find(r => r).branch_name : id;
         return {
           name,
-          values: rows.map(r => r ? Number(r.revenue_inc_tax) : 0),
-          tooltips: rows.map(r => r ? name + ' ' + r.calendar_year + ': ' + ugx(r.revenue_inc_tax) +
-            ' · ' + fmt(r.transactions) + ' transactions' +
-            (r.yoy_growth_pct == null ? '' : ' · YoY ' + Number(r.yoy_growth_pct).toFixed(1) + '%') : '')
+          values: rows.map(r => r ? getValue(r) : 0),
+          tooltips: rows.map(r => r ? getTooltip(r, name) : '')
         };
       });
+      const series = makeSeries(r => Number(r.revenue_inc_tax) || 0,
+        (r, name) => name + ' ' + r.calendar_year + ': ' + ugx(r.revenue_inc_tax) +
+          ' · ' + fmt(r.transactions) + ' transactions' +
+          (r.yoy_growth_pct == null ? '' : ' · YoY ' + Number(r.yoy_growth_pct).toFixed(1) + '%'));
       renderMultiLineChart('cmp-yearly-chart', series, years.map(String),
         'Line chart comparing yearly revenue for all six branches, 2016 to 2025',
         'No yearly branch sales data available.');
+      renderMultiLineChart('cmp-yearly-tx-chart',
+        makeSeries(r => Number(r.transactions) || 0,
+          (r, name) => name + ' ' + r.calendar_year + ': ' + fmt(r.transactions) + ' transactions · ' + ugx(r.revenue_inc_tax)),
+        years.map(String),
+        'Line chart comparing yearly transactions for all six branches, 2016 to 2025',
+        'No yearly branch transaction data available.');
+      renderMultiLineChart('cmp-yearly-profit-chart',
+        makeSeries(r => Number(r.profit_amount) || 0,
+          (r, name) => name + ' ' + r.calendar_year + ': profit ' + ugx(r.profit_amount) + ' · revenue ' + ugx(r.revenue_inc_tax)),
+        years.map(String),
+        'Line chart comparing yearly profit for all six branches, 2016 to 2025',
+        'No yearly branch profit data available.');
+      renderMultiLineChart('cmp-yearly-units-chart',
+        makeSeries(r => Number(r.net_quantity) || 0,
+          (r, name) => name + ' ' + r.calendar_year + ': ' + fmt(r.net_quantity) + ' units · ' + ugx(r.revenue_inc_tax)),
+        years.map(String),
+        'Line chart comparing yearly units sold for all six branches, 2016 to 2025',
+        'No yearly branch units data available.');
 
       const grandTotal = branches.reduce((s, b) => s + (Number(b.sales_inc_tax) || 0), 0);
       renderSharePie('cmp-branch-pie', branches.map(b => ({
@@ -743,6 +781,25 @@
           '<td class="num">' + (last && last.yoy_growth_pct != null ? Number(last.yoy_growth_pct).toFixed(1) : '–') + '</td>' +
           '<td class="num">' + (firstToLatest == null ? '–' : '+' + firstToLatest.toFixed(0) + '%') + '</td></tr>';
       }).join('') || '<tr><td class="muted">No yearly branch sales data available.</td></tr>';
+    }
+    // Category lines: revenue by year for each product category.
+    function renderCategoryYearlyTrend(rows) {
+      const years = [...new Set(rows.map(r => Number(r.calendar_year)))].sort((a, b) => a - b);
+      const byCatYear = new Map(rows.map(r => [r.category + '|' + r.calendar_year, r]));
+      const totals = new Map();
+      rows.forEach(r => totals.set(r.category, (totals.get(r.category) || 0) + (Number(r.revenue_inc_tax) || 0)));
+      const cats = [...totals.keys()].sort((a, b) => totals.get(b) - totals.get(a));
+      const series = cats.map(c => ({
+        name: c,
+        values: years.map(y => { const r = byCatYear.get(c + '|' + y); return r ? Number(r.revenue_inc_tax) : 0; }),
+        tooltips: years.map(y => {
+          const r = byCatYear.get(c + '|' + y);
+          return r ? c + ' ' + y + ': ' + ugx(r.revenue_inc_tax) + ' · ' + fmt(r.net_quantity) + ' units · ' + fmt(r.transactions) + ' transactions' : '';
+        })
+      }));
+      renderMultiLineChart('cmp-category-chart', series, years.map(String),
+        'Line chart comparing yearly revenue by product category, 2016 to 2025',
+        'No yearly category sales data available.');
     }
     async function loadMonthlyBranchCompare(year) {
       const host = document.getElementById('cmp-monthly-chart');
@@ -1034,9 +1091,9 @@
           rangeEl.textContent = health.first_date + ' to ' + health.last_date;
         }
 
-        const [branches, yearly, categories, stock, warehouseCatalog, yearlyBranch] = await Promise.all([
+        const [branches, yearly, categories, stock, warehouseCatalog, yearlyBranch, categoryYearly] = await Promise.all([
           get('branchSummary'), get('yearlyTrend'), get('category'), get('inventoryProblems'),
-          get('warehouseCatalog'), get('yearlyBranchTrend')
+          get('warehouseCatalog'), get('yearlyBranchTrend'), get('categoryYearlyTrend')
         ]);
 
         renderRevenueChart(yearly);
@@ -1044,6 +1101,7 @@
         renderCategoryChart(categories);
         renderWarehouseStructure(warehouseCatalog);
         renderTrendComparison(yearlyBranch, branches, yearly);
+        renderCategoryYearlyTrend(categoryYearly);
 
         const totalRevenue = yearly.reduce((s, r) => s + Number(r.revenue_inc_tax || 0), 0);
         document.getElementById('k-revenue').textContent = ugx(totalRevenue);
