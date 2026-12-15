@@ -98,7 +98,7 @@ auto-deploys). Env-var changes only apply to *new* deployments, hence the redepl
    {"ok":true,"service":"hardware-data-warehouse","branches":6,"sales_lines":90201,"purchase_lines":6000,"inventory_snapshots":34560,"first_date":"2016-01-01","last_date":"2025-12-31","checked_at":"..."}
    ```
 
-3. `<your-url>/api/version` → `{"ok":true,"name":"hardware-data-warehouse","version":"1.7.0",…}`
+3. `<your-url>/api/version` → `{"ok":true,"name":"hardware-data-warehouse","version":"1.8.0",…}`
 4. `<your-url>/api/olap?action=branchSummary` → 6 rows ordered by `revenue_rank`.
    Other actions: `yearlyTrend`, `category`, `topProducts`, `rollup`, `monthlyBranch&year=2025&branch=BR001`,
    `supplierPerformance`, `customerSegments`, `paymentChannelMix`, `monthlyCategory`,

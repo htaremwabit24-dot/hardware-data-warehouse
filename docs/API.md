@@ -25,7 +25,7 @@ Deployed release identity (no database access). Use it to confirm Vercel is
 serving the release you just pushed.
 
 ```json
-{"ok":true,"name":"hardware-data-warehouse","version":"1.7.0","description":"…","checked_at":"…"}
+{"ok":true,"name":"hardware-data-warehouse","version":"1.8.0","description":"…","checked_at":"…"}
 ```
 
 ## GET /api/olap?action=<name>
@@ -47,7 +47,8 @@ zero-sales days included.
 |---|---|---|
 | `branchSummary` (default) | `dw.vw_branch_performance_summary` | branch revenue, profit, margin %, share %, rank |
 | `yearlyTrend` | `dw.fact_sales` ⋈ `dw.dim_date` | transactions, revenue inc. tax, profit per year |
-| `yearlyBranchTrend` | `dw.fact_sales` ⋈ date/branch | year × branch revenue/profit/transactions + `yoy_growth_pct`, `share_of_year_pct`, `share_of_branch_10yr_pct` (60 rows) |
+| `yearlyBranchTrend` | `dw.fact_sales` ⋈ date/branch | year × branch revenue/profit/transactions/units + `yoy_growth_pct`, `share_of_year_pct`, `share_of_branch_10yr_pct` (60 rows) |
+| `categoryYearlyTrend` | `dw.fact_sales` ⋈ date/product | year × category revenue/profit/transactions/units (80 rows) |
 | `monthlyBranchCompare?year=2025` | `dw.fact_sales` ⋈ date/branch | month × branch revenue for one year (72 rows) |
 | `category` | `dw.vw_category_profitability` | category revenue/profit/margin |
 | `topProducts` | `dw.vw_top_products` | top 10 products by profit |

@@ -66,3 +66,9 @@ SUM ( monthly_branch_sales[sales_inc_tax] )
 -- Same sum, used with calendar_year on the axis (yearly branch compare):
 Yearly Revenue =
 SUM ( monthly_branch_sales[sales_inc_tax] )
+
+Monthly Transactions =
+SUM ( monthly_branch_sales[transactions] )
+
+Monthly Profit =
+SUM ( monthly_branch_sales[profit_amount] )

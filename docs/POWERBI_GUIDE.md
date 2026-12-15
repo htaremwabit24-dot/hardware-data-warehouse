@@ -106,6 +106,17 @@ On the **Branch Overview** page (or the Product Preference page):
    Columns `calendar_year`, Values `Yearly Revenue`
    (Format → Cell elements → Background color for a heatmap effect).
 
+6. **More yearly lines (transactions / profit / units):** duplicate the
+   yearly line chart and swap Values to `Monthly Transactions` /
+   `Monthly Profit` (measures in `powerbi/measures.dax`); for units, sum
+   `net_quantity` from `monthly_branch_sales` (add a `Monthly Units`
+   measure the same way). Axis/Legend stay `calendar_year` × `branch_name`.
+7. **Category yearly lines:** the monthly table has no category, so import
+   the fact-based query once — Get Data → PostgreSQL database → **SQL
+   statement** (paste the `categoryYearlyTrend` query from
+   `docs/API.md` / `api/olap.js`), Load — then Line chart: Axis
+   `calendar_year`, Legend `category`, Values `revenue_inc_tax`.
+
 Verified pattern in this data: every branch grows strongly — 2025 revenue
 is ×8–×11 its 2016 level (BR001 Mbarara UGX 134M → 1,461M, +51.4% in 2025
 alone; BR003 Sheema +50.4% in 2025) — and BR001 stays the largest branch
