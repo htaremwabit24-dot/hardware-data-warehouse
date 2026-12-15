@@ -154,10 +154,11 @@ in a SQL console, or `POST /api/refresh` with header `x-refresh-secret`
 
 The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its branch and detail tables.
 The branch selector provides the selected branch's daily revenue trend by year, a complete products-sold table, and product preference charts: most-bought (Top 5) and least-bought (Bottom 5, among products sold at least once), the Top 5 share of units, category revenue share, and a most/least comparison table. Backed by the `branchDailyTrend`, `branchProducts`, `branchTopProducts`, `branchLeastProducts`, and `branchCategoryShare` API actions.
+The dashboard also compares sales trends across years and branches: revenue-by-year lines for all six branches, branch-share and year-share pies of 10-year revenue, monthly revenue lines per branch for a chosen year, and a year×branch pivot table with YoY growth (`yearlyBranchTrend` / `monthlyBranchCompare` actions).
 The same graphs are generated in **Power BI Desktop** from `powerbi/data/*.csv` (`dw.vw_powerbi_*` views in `sql/12_powerbi_datasets.sql`, DAX in `powerbi/measures.dax`) — build steps in [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md).
 
 API endpoints: `GET /api/health`, `GET /api/version`,
-`GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`,
+`GET /api/olap?action=branchSummary|yearlyTrend|yearlyBranchTrend|monthlyBranchCompare|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`,
 `GET /api/olap?action=warehouseCatalog` for warehouse dimensions, facts, data
 marts, and metadata objects (no factless fact table is currently modeled),
 and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001`

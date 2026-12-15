@@ -59,6 +59,10 @@ SUM ( branch_category[sales_inc_tax] )
 Category Revenue Share % =
 MAX ( branch_category[revenue_share_pct_of_branch] ) / 100
 
--- ── Monthly trend (monthly_branch_sales) ─────────────────────────────────
+-- ── Monthly / yearly trend (monthly_branch_sales) ────────────────────────
 Monthly Revenue =
+SUM ( monthly_branch_sales[sales_inc_tax] )
+
+-- Same sum, used with calendar_year on the axis (yearly branch compare):
+Yearly Revenue =
 SUM ( monthly_branch_sales[sales_inc_tax] )

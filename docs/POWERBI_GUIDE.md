@@ -87,6 +87,31 @@ Add a page named **Product Preference by Branch**, then:
    sort by `Total Units Sold` descending. Optional: select `Total Units Sold`
    → Format → Cell elements → Data bars.
 
+## 4a. Trend comparison visuals (years × branches)
+
+On the **Branch Overview** page (or the Product Preference page):
+
+1. **Yearly lines per branch:** Line chart → Axis `calendar_year`,
+   Legend `branch_name`, Values `Yearly Revenue` (from
+   `monthly_branch_sales`). All six branches share one axis — the
+   comparison the web dashboard draws from `yearlyBranchTrend`.
+2. **Branch share pie:** Donut chart → Legend `branch_name`,
+   Values `sales_inc_tax` (from `branch_summary`).
+3. **Year share pie:** Donut chart → Legend `calendar_year`,
+   Values `Yearly Revenue` (from `monthly_branch_sales`).
+4. **Monthly lines per branch:** Line chart → Axis `month_date`,
+   Legend `branch_name`, Values `Monthly Revenue`, with a slicer on
+   `calendar_year` (2025 by default) — mirrors `monthlyBranchCompare`.
+5. **Year × branch pivot:** Matrix visual → Rows `branch_name`,
+   Columns `calendar_year`, Values `Yearly Revenue`
+   (Format → Cell elements → Background color for a heatmap effect).
+
+Verified pattern in this data: every branch grows strongly — 2025 revenue
+is ×8–×11 its 2016 level (BR001 Mbarara UGX 134M → 1,461M, +51.4% in 2025
+alone; BR003 Sheema +50.4% in 2025) — and BR001 stays the largest branch
+in every year, with the same branch order (BR001 > BR002 > … > BR006)
+throughout 2016–2025.
+
 ## 4. Page 2 — “Branch Overview” (optional)
 
 - Line chart: Axis `month_date` (`monthly_branch_sales`), Values
