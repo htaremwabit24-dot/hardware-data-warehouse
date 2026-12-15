@@ -62,6 +62,11 @@ zero-sales days included.
 | `supplierPerformance` | `dw.vw_supplier_performance` | supplier spend, orders, rating, avg unit cost |
 | `inventoryProblems` | `dw.vw_inventory_current` | out-of-stock / below-reorder lines (max 100) |
 | `metadata` | `meta.vw_etl_run_history` | last 10 ETL runs |
+| `warehouseCatalog` | PostgreSQL catalog (`pg_class`, `pg_namespace`) | dimensions, warehouse facts, data mart objects, and metadata objects with object types |
+
+The dashboard also checks for objects named `factless_*`. No factless fact
+tables are currently modeled; the dashboard labels this explicitly rather
+than presenting a nonexistent table.
 
 Example: `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001`
 → `{"ok":true,"action":"monthlyBranch","rows":[{calendar_year, month_number, month_name, branch_id, …}]}`

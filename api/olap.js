@@ -189,6 +189,21 @@ const ACTIONS = {
     sql: `SELECT procedure_name, status, rows_affected, started_at, finished_at
           FROM meta.vw_etl_run_history LIMIT 10`,
   },
+  warehouseCatalog: {
+    sql: `SELECT n.nspname AS schema_name, c.relname AS object_name,
+                 CASE c.relkind
+                   WHEN 'r' THEN 'table'
+                   WHEN 'p' THEN 'partitioned table'
+                   WHEN 'v' THEN 'view'
+                   WHEN 'm' THEN 'materialized view'
+                 END AS object_type
+          FROM pg_catalog.pg_class c
+          JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+          WHERE n.nspname IN ('dw', 'meta', 'mart_sales', 'mart_inventory',
+                              'mart_purchasing', 'mart_finance')
+            AND c.relkind IN ('r', 'p', 'v', 'm')
+          ORDER BY n.nspname, c.relname`,
+  },
 };
 
 module.exports = async (req, res) => {

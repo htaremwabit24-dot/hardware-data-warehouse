@@ -4,7 +4,8 @@ GitHub: <https://github.com/htaremwabit24-dot/hardware-data-warehouse> ·
 Deploy guide: [`docs/VERCEL_DEPLOYMENT.md`](docs/VERCEL_DEPLOYMENT.md) ·
 Git workflow: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) ·
 API reference: [`docs/API.md`](docs/API.md) ·
-Power BI report guide: [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md)
+Power BI report guide: [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md) ·
+Database overview: [`docs/DATABASE_OVERVIEW.md`](docs/DATABASE_OVERVIEW.md)
 
 A PostgreSQL star-schema warehouse for a hardware shop with **six branches**
 (BR001 Mbarara, BR002 Ntungamo, BR003 Sheema, BR004 Kabale, BR005 Ibanda,
@@ -156,8 +157,11 @@ The branch selector provides the selected branch's daily revenue trend by year, 
 The same graphs are generated in **Power BI Desktop** from `powerbi/data/*.csv` (`dw.vw_powerbi_*` views in `sql/12_powerbi_datasets.sql`, DAX in `powerbi/measures.dax`) — build steps in [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md).
 
 API endpoints: `GET /api/health`, `GET /api/version`,
-`GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`
-and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001` plus per-branch product preference
+`GET /api/olap?action=branchSummary|yearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`,
+`GET /api/olap?action=warehouseCatalog` for warehouse dimensions, facts, data
+marts, and metadata objects (no factless fact table is currently modeled),
+and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001`
+plus per-branch product preference
 `branchTopProducts|branchLeastProducts|branchCategoryShare|branchProducts` (each takes `&branch=BR001`, default ALL),
 `branchDailyTrend` (takes `&branch=BR001&year=2025`),
 `POST /api/refresh` (secret-protected). Full reference: [`docs/API.md`](docs/API.md).
@@ -198,6 +202,7 @@ time, so no build-time DATABASE_URL is needed); destructive schema reset in
 | `docs/VERCEL_DEPLOYMENT.md` | step-by-step GitHub → Neon → Vercel import/deploy guide |
 | `docs/GIT_WORKFLOW.md` | how to make commits (daily loop, message format, undo) |
 | `docs/API.md` | HTTP API reference (`/api/health`, `/api/version`, `/api/olap`, `/api/refresh`) |
+| `docs/DATABASE_OVERVIEW.md` | generated snapshot of every schema/table/view/routine in the warehouse |
 
 ## Assumptions
 
