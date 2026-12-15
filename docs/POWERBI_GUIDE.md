@@ -117,6 +117,16 @@ On the **Branch Overview** page (or the Product Preference page):
    `docs/API.md` / `api/olap.js`), Load — then Line chart: Axis
    `calendar_year`, Legend `category`, Values `revenue_inc_tax`.
 
+8. **Peak/slow product monthly lines:** import the `productMonthlySales`
+   SQL statement (Get Data → PostgreSQL → SQL statement, `year`/`branch`
+   literals edited as needed) → two Line charts (Axis `month_name`,
+   Legend `product_name`, Values `net_quantity`) filtered by
+   `product_group` = top / bottom. Findings & recommendations:
+   `docs/RECOMMENDATIONS.md`.
+9. **Branch contributions ranked:** Bar chart / table from
+   `branch_summary` sorted descending by `sales_inc_tax`
+   (BR001 Mbarara 27.32% → BR006 Isingiro 10.11% of 10-year revenue).
+
 Verified pattern in this data: every branch grows strongly — 2025 revenue
 is ×8–×11 its 2016 level (BR001 Mbarara UGX 134M → 1,461M, +51.4% in 2025
 alone; BR003 Sheema +50.4% in 2025) — and BR001 stays the largest branch

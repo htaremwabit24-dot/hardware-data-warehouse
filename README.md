@@ -155,10 +155,11 @@ in a SQL console, or `POST /api/refresh` with header `x-refresh-secret`
 The dashboard visualizes yearly revenue as a line chart, yearly transactions as a bar chart, and category revenue shares as a pie chart, alongside its branch and detail tables.
 The branch selector provides the selected branch's daily revenue trend by year, a complete products-sold table, and product preference charts: most-bought (Top 5) and least-bought (Bottom 5, among products sold at least once), the Top 5 share of units, category revenue share, and a most/least comparison table. Backed by the `branchDailyTrend`, `branchProducts`, `branchTopProducts`, `branchLeastProducts`, and `branchCategoryShare` API actions.
 The dashboard also compares sales trends across years and branches: revenue-by-year lines for all six branches, branch-share and year-share pies of 10-year revenue, monthly revenue lines per branch for a chosen year, and a year×branch pivot table with YoY growth (`yearlyBranchTrend` / `monthlyBranchCompare` actions), plus additional line graphs for transactions, profit and units sold by year per branch and revenue by year per category (`categoryYearlyTrend`).
+A further section shows monthly line graphs for the Top 5 products that record the most sales in certain months and the Bottom 5 products that are not normally sold much in each branch, with data-generated recommendations, alongside a highest-to-lowest branch-contributions ranking (revenue/profit share and cumulative share) — see [`docs/RECOMMENDATIONS.md`](docs/RECOMMENDATIONS.md).
 The same graphs are generated in **Power BI Desktop** from `powerbi/data/*.csv` (`dw.vw_powerbi_*` views in `sql/12_powerbi_datasets.sql`, DAX in `powerbi/measures.dax`) — build steps in [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md).
 
 API endpoints: `GET /api/health`, `GET /api/version`,
-`GET /api/olap?action=branchSummary|yearlyTrend|yearlyBranchTrend|monthlyBranchCompare|categoryYearlyTrend|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`,
+`GET /api/olap?action=branchSummary|yearlyTrend|yearlyBranchTrend|monthlyBranchCompare|categoryYearlyTrend|productMonthlySales|category|topProducts|rollup|monthlyCategory|paymentChannelMix|customerSegments|supplierPerformance|inventoryProblems|metadata`,
 `GET /api/olap?action=warehouseCatalog` for warehouse dimensions, facts, data
 marts, and metadata objects (no factless fact table is currently modeled),
 and slice example `GET /api/olap?action=monthlyBranch&year=2025&branch=BR001`
@@ -204,6 +205,7 @@ time, so no build-time DATABASE_URL is needed); destructive schema reset in
 | `docs/GIT_WORKFLOW.md` | how to make commits (daily loop, message format, undo) |
 | `docs/API.md` | HTTP API reference (`/api/health`, `/api/version`, `/api/olap`, `/api/refresh`) |
 | `docs/DATABASE_OVERVIEW.md` | generated snapshot of every schema/table/view/routine in the warehouse |
+| `docs/RECOMMENDATIONS.md` | seasonal peaks, slow sellers per branch, branch contributions ranked, and recommendations |
 
 ## Assumptions
 
