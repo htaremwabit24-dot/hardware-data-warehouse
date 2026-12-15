@@ -95,6 +95,45 @@ const ACTIONS = {
           WHERE p.category <> 'UNKNOWN'
           GROUP BY 1, 2 ORDER BY 1, 2`,
   },
+  productMonthlySales: {
+    // Monthly units/revenue lines for the 5 most-bought and 5 least-bought
+    // products in the selected year (and branch, or ALL branches): shows
+    // which products spike in certain months and which barely sell.
+    // Params: $1 year (2016-2025, default 2025), $2 branch BR001..BR006|ALL.
+    sql: `WITH monthly AS (
+            SELECT d.month_number, d.month_name, p.product_sku,
+                   MAX(p.product_name) AS product_name,
+                   MAX(p.category) AS category,
+                   SUM(f.quantity_sold) AS net_quantity,
+                   SUM(f.sales_inc_tax) AS revenue_inc_tax
+            FROM dw.fact_sales f
+            JOIN dw.dim_date d USING (date_key)
+            JOIN dw.dim_product p USING (product_key)
+            JOIN dw.dim_branch b USING (branch_key)
+            WHERE d.calendar_year = $1 AND p.product_sku <> 'UNKNOWN'
+              AND b.branch_id <> 'UNKNOWN' AND ($2 = 'ALL' OR b.branch_id = $2)
+            GROUP BY 1, 2, 3),
+          annual AS (
+            SELECT product_sku, MAX(product_name) AS product_name,
+                   MAX(category) AS category,
+                   SUM(net_quantity) AS annual_units,
+                   SUM(revenue_inc_tax) AS annual_revenue
+            FROM monthly GROUP BY 1),
+          ranked AS (
+            SELECT *, ROW_NUMBER() OVER (ORDER BY annual_units DESC, annual_revenue DESC) AS top_rank,
+                   ROW_NUMBER() OVER (ORDER BY annual_units ASC, annual_revenue ASC) AS bottom_rank
+            FROM annual)
+          SELECT m.month_number, m.month_name, m.product_sku, m.product_name, m.category,
+                 CASE WHEN r.top_rank <= 5 THEN 'top' ELSE 'bottom' END AS product_group,
+                 r.annual_units, r.annual_revenue, m.net_quantity, m.revenue_inc_tax
+          FROM monthly m JOIN ranked r USING (product_sku)
+          WHERE r.top_rank <= 5 OR r.bottom_rank <= 5
+          ORDER BY product_group DESC, r.annual_units DESC, m.month_number`,
+    params: (q) => [
+      /^20(1[6-9]|2[0-5])$/.test((q && q.year) || '') ? Number(q.year) : 2025,
+      branchParam(q),
+    ],
+  },
   category: {
     sql: `SELECT category, sales_inc_tax, profit_amount, margin_pct
           FROM dw.vw_category_profitability ORDER BY sales_inc_tax DESC`,
