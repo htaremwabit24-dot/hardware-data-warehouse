@@ -248,6 +248,22 @@
       margin-bottom: 14px;
       font-size: 13px;
     }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .legend .sw {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+    }
   </style>
 </head>
 
@@ -298,6 +314,48 @@
         <div id="category-chart" class="muted">Loading&hellip;</div>
       </section>
     </div>
+
+    <section>
+      <h2>Sales trends compared &mdash; different years &amp; branches</h2>
+      <p class="muted">Every branch on the same axes: yearly revenue lines per branch, one branch's share of
+        10-year revenue, each year's share of the 10-year total, monthly revenue lines per branch for a
+        chosen year, and a year-by-branch revenue pivot with growth.</p>
+
+      <section class="chart">
+        <h3>Revenue by year per branch (all branches, 2016&ndash;2025)</h3>
+        <div id="cmp-yearly-chart" class="muted">Loading&hellip;</div>
+      </section>
+      <div class="chart-grid">
+        <section class="chart">
+          <h3>Branch share of 10-year revenue (pie)</h3>
+          <div id="cmp-branch-pie" class="muted">Loading&hellip;</div>
+        </section>
+        <section class="chart">
+          <h3>Year share of 10-year revenue (pie)</h3>
+          <div id="cmp-year-pie" class="muted">Loading&hellip;</div>
+        </section>
+      </div>
+      <div class="pref-controls">
+        <label for="cmp-year">Compare monthly sales in year:</label>
+        <select id="cmp-year" aria-label="Select year for monthly branch comparison"></select>
+      </div>
+      <section class="chart">
+        <h3>Monthly revenue by branch</h3>
+        <div id="cmp-monthly-chart" class="muted">Loading&hellip;</div>
+      </section>
+      <table>
+        <thead>
+          <tr id="cmp-pivot-head">
+            <th>Branch</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-pivot-body">
+          <tr>
+            <td class="muted">Loading&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
     <section>
       <h2>Branch details &mdash; products sold &amp; daily sales trends</h2>
@@ -584,6 +642,140 @@
         }
       });
     }
+    // Multi-series line chart. series: [{ name, values[], tooltips[] (optional) }]
+    // aligned to xLabels. One coloured line per series + HTML legend below.
+    function renderMultiLineChart(hostId, series, xLabels, ariaLabel, emptyMsg) {
+      const host = document.getElementById(hostId);
+      const usable = series.filter(s => s.values.some(v => Number(v) > 0));
+      if (!usable.length || !xLabels.length) return chartEmpty(host, emptyMsg);
+      chartReady(host);
+      const svg = chartSvg(host, ariaLabel, '0 0 720 300');
+      const left = 72, right = 700, top = 20, bottom = 230;
+      const max = Math.max(...usable.flatMap(s => s.values.map(v => Number(v) || 0)), 1);
+      for (let i = 0; i <= 4; i++) {
+        const y = bottom - (bottom - top) * i / 4;
+        svg.appendChild(svgNode('line', { x1: left, y1: y, x2: right, y2: y, stroke: '#2b3844' }));
+        svg.appendChild(svgNode('text', { x: left - 10, y: y + 4, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'end' }, compact(max * i / 4)));
+      }
+      const xAt = i => xLabels.length === 1 ? (left + right) / 2 : left + (right - left) * i / (xLabels.length - 1);
+      xLabels.forEach((label, i) => {
+        svg.appendChild(svgNode('text', { x: xAt(i), y: 256, fill: '#93a5b5', 'font-size': 11, 'text-anchor': 'middle' }, String(label)));
+      });
+      usable.forEach((s, si) => {
+        const color = chartColors[si % chartColors.length];
+        const points = s.values.map((v, i) => ({
+          x: xAt(i), y: bottom - (bottom - top) * (Number(v) || 0) / max,
+          value: Number(v) || 0, label: xLabels[i],
+          tooltip: (s.tooltips && s.tooltips[i]) || (s.name + ' ' + xLabels[i] + ': ' + ugx(v))
+        }));
+        svg.appendChild(svgNode('polyline', {
+          points: points.map(p => p.x + ',' + p.y).join(' '),
+          fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+        }));
+        points.forEach(p => {
+          const circle = svgNode('circle', { cx: p.x, cy: p.y, r: 3.5, fill: color, stroke: '#1a222c', 'stroke-width': 1.5 });
+          circle.appendChild(svgNode('title', {}, p.tooltip));
+          svg.appendChild(circle);
+        });
+      });
+      const legend = document.createElement('div');
+      legend.className = 'legend';
+      usable.forEach((s, si) => {
+        const item = document.createElement('span');
+        const sw = document.createElement('span');
+        sw.className = 'sw';
+        sw.style.background = chartColors[si % chartColors.length];
+        item.appendChild(sw);
+        item.appendChild(document.createTextNode(s.name));
+        legend.appendChild(item);
+      });
+      host.appendChild(legend);
+    }
+    // Builds the "years × branches" comparison from already-fetched data:
+    // multi-line yearly chart, branch-share pie, year-share pie, pivot table.
+    function renderTrendComparison(yearlyBranch, branches, yearly) {
+      const years = [...new Set(yearlyBranch.map(r => Number(r.calendar_year)))].sort((a, b) => a - b);
+      const branchIds = [...new Set(yearlyBranch.map(r => r.branch_id))].sort();
+      const byBranchYear = new Map();
+      yearlyBranch.forEach(r => byBranchYear.set(r.branch_id + '|' + r.calendar_year, r));
+      const series = branchIds.map(id => {
+        const rows = years.map(y => byBranchYear.get(id + '|' + y));
+        const name = rows.find(r => r) ? rows.find(r => r).branch_name : id;
+        return {
+          name,
+          values: rows.map(r => r ? Number(r.revenue_inc_tax) : 0),
+          tooltips: rows.map(r => r ? name + ' ' + r.calendar_year + ': ' + ugx(r.revenue_inc_tax) +
+            ' · ' + fmt(r.transactions) + ' transactions' +
+            (r.yoy_growth_pct == null ? '' : ' · YoY ' + Number(r.yoy_growth_pct).toFixed(1) + '%') : '')
+        };
+      });
+      renderMultiLineChart('cmp-yearly-chart', series, years.map(String),
+        'Line chart comparing yearly revenue for all six branches, 2016 to 2025',
+        'No yearly branch sales data available.');
+
+      const grandTotal = branches.reduce((s, b) => s + (Number(b.sales_inc_tax) || 0), 0);
+      renderSharePie('cmp-branch-pie', branches.map(b => ({
+        name: b.branch_name,
+        value: Number(b.sales_inc_tax) || 0,
+        tooltip: b.branch_name + ': ' + ugx(b.sales_inc_tax) +
+          (grandTotal ? ' (' + (Number(b.sales_inc_tax) / grandTotal * 100).toFixed(1) + '%)' : '')
+      })), 'Pie chart of branch share of revenue over 10 years', 'No branch revenue data available.');
+
+      const yearTotal = yearly.reduce((s, y) => s + (Number(y.revenue_inc_tax) || 0), 0);
+      renderSharePie('cmp-year-pie', yearly.map(y => ({
+        name: String(y.calendar_year),
+        value: Number(y.revenue_inc_tax) || 0,
+        tooltip: y.calendar_year + ': ' + ugx(y.revenue_inc_tax) +
+          (yearTotal ? ' (' + (Number(y.revenue_inc_tax) / yearTotal * 100).toFixed(1) + '%)' : '')
+      })), 'Pie chart of each year share of 10-year revenue', 'No yearly revenue data available.');
+
+      const head = document.getElementById('cmp-pivot-head');
+      head.innerHTML = '<th>Branch</th>' + years.map(y => '<th class="num">' + y + '</th>').join('') +
+        '<th class="num">Latest YoY %</th><th class="num">First→Latest %</th>';
+      document.getElementById('cmp-pivot-body').innerHTML = series.map((s, si) => {
+        const id = branchIds[si];
+        const last = byBranchYear.get(id + '|' + years[years.length - 1]);
+        const first = byBranchYear.get(id + '|' + years[0]);
+        const firstToLatest = first && Number(first.revenue_inc_tax) > 0
+          ? (Number(last.revenue_inc_tax) / Number(first.revenue_inc_tax) - 1) * 100 : null;
+        return '<tr><td>' + s.name + '</td>' + s.values.map((v, i) =>
+          '<td class="num" title="' + ugx(v) + '">' + compact(v) + '</td>').join('') +
+          '<td class="num">' + (last && last.yoy_growth_pct != null ? Number(last.yoy_growth_pct).toFixed(1) : '–') + '</td>' +
+          '<td class="num">' + (firstToLatest == null ? '–' : '+' + firstToLatest.toFixed(0) + '%') + '</td></tr>';
+      }).join('') || '<tr><td class="muted">No yearly branch sales data available.</td></tr>';
+    }
+    async function loadMonthlyBranchCompare(year) {
+      const host = document.getElementById('cmp-monthly-chart');
+      chartEmpty(host, 'Loading…');
+      try {
+        const rows = await getAction('monthlyBranchCompare', '&year=' + encodeURIComponent(year));
+        const months = [...new Set(rows.map(r => Number(r.month_number)))].sort((a, b) => a - b);
+        const labels = months.map(m => {
+          const row = rows.find(r => Number(r.month_number) === m);
+          return row ? String(row.month_name).slice(0, 3) : String(m);
+        });
+        const branchIds = [...new Set(rows.map(r => r.branch_id))].sort();
+        const byKey = new Map(rows.map(r => [r.branch_id + '|' + r.month_number, r]));
+        const series = branchIds.map(id => {
+          const sample = rows.find(r => r.branch_id === id);
+          const name = sample ? sample.branch_name : id;
+          return {
+            name,
+            values: months.map(m => { const r = byKey.get(id + '|' + m); return r ? Number(r.revenue_inc_tax) : 0; }),
+            tooltips: months.map(m => {
+              const r = byKey.get(id + '|' + m);
+              return r ? name + ' ' + r.month_name + ' ' + year + ': ' + ugx(r.revenue_inc_tax) +
+                ' · ' + fmt(r.transactions) + ' transactions' : '';
+            })
+          };
+        });
+        renderMultiLineChart('cmp-monthly-chart', series, labels,
+          'Line chart comparing monthly revenue by branch in ' + year,
+          'No monthly sales data available for ' + year + '.');
+      } catch (e) {
+        chartEmpty(host, 'Could not load monthly comparison: ' + e.message);
+      }
+    }
     function renderCategoryChart(rows) {
       const host = document.getElementById('category-chart');
       const data = rows.map(r => ({ name: String(r.category), value: Number(r.sales_inc_tax) || 0 }))
@@ -842,15 +1034,16 @@
           rangeEl.textContent = health.first_date + ' to ' + health.last_date;
         }
 
-        const [branches, yearly, categories, stock, warehouseCatalog] = await Promise.all([
+        const [branches, yearly, categories, stock, warehouseCatalog, yearlyBranch] = await Promise.all([
           get('branchSummary'), get('yearlyTrend'), get('category'), get('inventoryProblems'),
-          get('warehouseCatalog')
+          get('warehouseCatalog'), get('yearlyBranchTrend')
         ]);
 
         renderRevenueChart(yearly);
         renderTransactionsChart(yearly);
         renderCategoryChart(categories);
         renderWarehouseStructure(warehouseCatalog);
+        renderTrendComparison(yearlyBranch, branches, yearly);
 
         const totalRevenue = yearly.reduce((s, r) => s + Number(r.revenue_inc_tax || 0), 0);
         document.getElementById('k-revenue').textContent = ugx(totalRevenue);
@@ -885,6 +1078,16 @@
           yearSelect.appendChild(option);
         }
         yearSelect.value = String(lastYear);
+        const cmpYearSelect = document.getElementById('cmp-year');
+        for (let year = firstYear; year <= lastYear; year++) {
+          const option = document.createElement('option');
+          option.value = String(year);
+          option.textContent = String(year);
+          cmpYearSelect.appendChild(option);
+        }
+        cmpYearSelect.value = String(lastYear);
+        cmpYearSelect.addEventListener('change', () => loadMonthlyBranchCompare(cmpYearSelect.value));
+        await loadMonthlyBranchCompare(cmpYearSelect.value);
         prefSel.addEventListener('change', () => {
           loadProductPreference(prefSel.value);
           loadBranchDailyTrend(prefSel.value, yearSelect.value);
